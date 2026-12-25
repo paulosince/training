@@ -36,7 +36,7 @@ Uma tela simples, com preparação e execução no mesmo contexto, sem navegaç�
 
 Elementos:
 - Nome do exercício e progresso no treino.
-- GIF ou vídeo em loop demonstrando o movimento, ocupando a maior parte da área útil.
+- Animação Rive (`.riv`) em loop demonstrando o movimento, ocupando a maior parte da área útil. As demonstrações vêm do catálogo de exercícios descrito em `TRAINING_FORMAT.md`.
 - Botão principal Iniciar, transformando-se em Pausar ou Continuar conforme o estado.
 - Cronômetro regressivo quando aplicável.
 - Repetições e séries quando aplicáveis.
@@ -77,13 +77,14 @@ Decisões:
 - Possibilidade de elaborar treinos em conjunto no ChatGPT e cadastrá-los no Neon.
 - Testar a API a partir do ChatGPT quando a infraestrutura estiver disponível.
 - Integração com IA para o treinador conversacional.
+- Demonstrações dos exercícios em arquivos `.riv` (Rive), referenciados pelo catálogo de exercícios (25/12/2026).
 
 Propostas técnicas a validar:
 - SwiftUI para interface nativa e SwiftData para persistência local, se adequado.
 - Backend intermediário seguro (Cloudflare Workers como candidato) para Neon e OpenAI API.
 - Avaliar Sign in with Apple conforme requisitos aplicáveis à distribuição.
 - Sincronização offline e estratégia de resolução de conflitos.
-- GIF/MP4 para demonstrações; Rive como possibilidade para animações do personagem, sem compromisso de dependência.
+- Rive como possibilidade também para animações do personagem.
 
 Não expor credenciais, tokens ou strings de conexão no aplicativo ou no GitHub. O repositório é público. Não registrar dados pessoais de saúde, conversas privadas ou treinos individualizados sensíveis em arquivos públicos.
 

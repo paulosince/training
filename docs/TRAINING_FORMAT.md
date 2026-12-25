@@ -107,6 +107,8 @@ Decisões aprovadas:
 - O catálogo é ele mesmo um arquivo JSON de configuração, fácil de estender.
 - Ele cresce pelo repositório: exercícios novos entram na próxima versão do app.
 - Cada entrada tem código, nome, tipo (tempo ou repetições) e o arquivo da demonstração.
+- As demonstrações são arquivos `.riv` (Rive). O catálogo JSON referencia esses arquivos.
+- O catálogo JSON e o conjunto de `.riv` são atualizados juntos. Adicionar um exercício é incluir a entrada no JSON e o `.riv` correspondente, já revisado.
 - As demonstrações precisam de revisão técnica antes do uso real, como já diz `PRODUCT.md`.
 
 ### 3.2 Campos
@@ -125,7 +127,7 @@ Entrada:
 | `codigo` | texto | sim | Identificador estável, citado pelos planos. |
 | `nome` | texto | sim | Nome exibido na tela de execução. |
 | `tipo` | `"tempo"` ou `"repeticoes"` | sim | Define se o plano informa `duracao_s` ou `repeticoes`. |
-| `demonstracao` | texto | sim | Nome do arquivo de demonstração (GIF ou vídeo) incluído no app. |
+| `demonstracao` | texto | sim | Nome do arquivo `.riv` (Rive) da demonstração, incluído no app. |
 
 Proposta a validar: códigos em minúsculas, sem acentos, com `_` entre palavras. Um código, uma vez publicado, não muda de significado nem é reaproveitado para outro exercício, para que planos antigos continuem válidos.
 
@@ -139,19 +141,19 @@ Proposta a validar: códigos em minúsculas, sem acentos, com `_` entre palavras
       "codigo": "elevacao_bracos",
       "nome": "Elevação dos braços",
       "tipo": "repeticoes",
-      "demonstracao": "elevacao_bracos.mp4"
+      "demonstracao": "elevacao_bracos.riv"
     },
     {
       "codigo": "rotacao_ombros",
       "nome": "Rotação dos ombros",
       "tipo": "tempo",
-      "demonstracao": "rotacao_ombros.mp4"
+      "demonstracao": "rotacao_ombros.riv"
     },
     {
       "codigo": "marcha_no_lugar",
       "nome": "Marcha no lugar",
       "tipo": "tempo",
-      "demonstracao": "marcha_no_lugar.mp4"
+      "demonstracao": "marcha_no_lugar.riv"
     }
   ]
 }
