@@ -37,7 +37,7 @@ final class JourneyScheduleTests: XCTestCase {
     }
 
     func testPhasesFollowInOrderAcrossMonths() {
-        let start = Day(year: 2026, month: 12, day: 20)
+        let start = Day(year: 2026, month: 12, day: 24)
         let schedule = JourneySchedule(plan: plan([8, 8]), start: start, today: start, completed: [],
                                        restWeekdays: rest, through: Day(year: 2027, month: 3, day: 1),
                                        calendar: calendar)
