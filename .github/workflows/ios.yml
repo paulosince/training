@@ -55,7 +55,28 @@ jobs:
             -scheme Training \
             -destination "id=${{ steps.sim.outputs.udid }}" \
             -resultBundlePath TestResults.xcresult \
+            -derivedDataPath build \
             CODE_SIGNING_ALLOWED=NO
+
+      - name: Screenshot of the Journey
+        if: success()
+        run: |
+          UDID="${{ steps.sim.outputs.udid }}"
+          APP=$(find build/Build/Products -path "*iphonesimulator*" -name Training.app -maxdepth 3 | head -1)
+          xcrun simctl status_bar "$UDID" override --time "9:41" --batteryState charged --batteryLevel 100 || true
+          xcrun simctl install "$UDID" "$APP"
+          xcrun simctl launch --terminate-running-process "$UDID" io.github.paulosince.training \
+            -AppleLanguages "(pt-BR)" -AppleLocale pt_BR
+          sleep 6
+          mkdir -p screenshots
+          xcrun simctl io "$UDID" screenshot screenshots/journey.png
+
+      - name: Upload screenshots
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: Screenshots
+          path: screenshots
 
       - name: Upload test results
         if: always()
