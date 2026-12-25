@@ -35,28 +35,32 @@ private struct RiveDemonstration: View {
     }
 }
 
-/// Substituto provisório: a capivara se exercitando (ou descansando), sem
-/// mostrar técnica de exercício, até existir o `.riv` revisado.
+/// Substituto provisório: a capivara parada, com um anel que pulsa no ritmo do
+/// exercício, sem mostrar técnica e sem animar a personagem (a referência
+/// ainda não foi aprovada), até existir o `.riv` revisado.
 private struct ProvisionalDemonstration: View {
     let resting: Bool
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    @State private var up = false
+    @State private var pulse = false
 
     var body: some View {
         VStack(spacing: 12) {
-            ZStack(alignment: .topTrailing) {
+            ZStack {
+                Circle()
+                    .stroke(Color.accentColor.opacity(resting ? 0.15 : 0.35), lineWidth: 6)
+                    .frame(width: 250, height: 250)
+                    .scaleEffect(animating && pulse ? 1.06 : 0.96)
+                    .opacity(animating && pulse ? 0.4 : 1)
                 Theme.capybara
                     .resizable()
                     .scaledToFit()
-                    .frame(maxWidth: 240, maxHeight: 240)
-                    .scaleEffect(resting ? 0.92 : 1)
-                    .rotationEffect(.degrees(resting ? -5 : 0))
-                    .offset(y: animating && up ? -10 : 0)
+                    .frame(width: 220, height: 220)
+                    .saturation(resting ? 0.6 : 1)
                 if resting {
                     Image(systemName: "moon.zzz.fill")
                         .font(.system(size: 34, weight: .semibold))
-                        .foregroundStyle(.indigo.opacity(0.7))
-                        .offset(x: 6, y: -6)
+                        .foregroundStyle(.indigo.opacity(0.75))
+                        .offset(x: 95, y: -95)
                         .transition(.opacity)
                 }
             }
@@ -66,16 +70,16 @@ private struct ProvisionalDemonstration: View {
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel(resting ? "Capivara descansando" : "Capivara se exercitando. Demonstração provisória.")
-        .onAppear { startBobbing() }
-        .onChange(of: resting) { startBobbing() }
+        .accessibilityLabel(resting ? "Descanso" : "Demonstração provisória do exercício")
+        .onAppear { startPulse() }
+        .onChange(of: resting) { startPulse() }
     }
 
     private var animating: Bool { !resting && !reduceMotion }
 
-    private func startBobbing() {
-        up = false
+    private func startPulse() {
+        pulse = false
         guard animating else { return }
-        withAnimation(.easeInOut(duration: 0.55).repeatForever(autoreverses: true)) { up = true }
+        withAnimation(.easeInOut(duration: 0.8).repeatForever(autoreverses: true)) { pulse = true }
     }
 }

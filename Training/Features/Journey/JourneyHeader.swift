@@ -11,7 +11,6 @@ struct JourneyHeader: View {
     var calendar: Calendar = .current
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    @State private var bob = false
 
     var body: some View {
         ZStack {
@@ -25,12 +24,7 @@ struct JourneyHeader: View {
                 .resizable()
                 .scaledToFit()
                 .frame(width: 92, height: 92)
-                .offset(y: bob ? -3 : 3)
                 .accessibilityLabel("Capivara treinadora")
-        }
-        .onAppear {
-            guard !reduceMotion else { return }
-            withAnimation(.easeInOut(duration: 1.6).repeatForever(autoreverses: true)) { bob = true }
         }
         .padding(.horizontal, 20)
         .padding(.vertical, 10)
