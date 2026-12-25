@@ -28,4 +28,8 @@ Swift e SwiftUI; componentes reutilizáveis, estado centralizado, reatividade, c
 
 As demonstrações de exercícios precisam de revisão técnica. Não armazenar dados pessoais de saúde neste repositório público.
 
-Status: especificação inicial; implementação e testes ainda não realizados.
+## Como compilar
+
+O projeto Xcode é gerado pelo [XcodeGen](https://github.com/yonaskolb/XcodeGen) a partir de `project.yml` e não fica no repositório. O GitHub Actions (`.github/workflows/ios.yml`) gera o projeto, compila e roda os testes em simulador de iPhone a cada push.
+
+Status: fundação inicial (três abas vazias, splash e primeira proposta da capivara) em revisão; conteúdo das telas ainda não implementado.
