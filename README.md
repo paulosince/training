@@ -6,9 +6,9 @@ Aplicativo iOS nativo de exercícios sem máquinas ou equipamentos especializado
 
 - Jornada: calendário vertical móvel de 12 meses, começando no mês atual. Fases independentes das fronteiras mensais; cores suaves para pendências e vibrantes para exercícios realizados.
 - Header lúdico, streak grande alinhado à esquerda e personagem treinador animado no centro.
-- Três congelamentos renovados semanalmente. Recuperação de streak mediante desafio seguro; regra exata ainda aberta.
+- Três congelamentos renovados semanalmente, aos domingos. Se o streak zerar, recuperação uma única vez com dois treinos no mesmo dia, com intervalo mínimo de 4 horas entre eles, em até 1 semana.
 - Treino: demonstração animada em loop (Rive, `.riv`, vinda do catálogo de exercícios), início, pausa, retomada, tempo, repetições, séries, voltas e descanso quando aplicáveis. Interface simples, sem distrações.
-- Personal contextual: dúvidas, mudança de treino e congelamento. Não é uma aba permanente. Design da conversa em aberto.
+- Personal: a tela de personal fica fora por enquanto. Ainda em aberto se o botão de dúvidas na execução do treino permanece.
 - Login Google; avaliar alternativa Apple conforme requisitos de distribuição.
 - Neon para persistência; integração com OpenAI API por backend seguro. Treinos elaborados no ChatGPT também poderão ser cadastrados no Neon.
 
