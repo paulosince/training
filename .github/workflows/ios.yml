@@ -42,6 +42,11 @@ jobs:
           echo "udid=$UDID" >> "$GITHUB_OUTPUT"
           xcrun simctl list devices available | grep "$UDID"
 
+      - name: Boot the simulator
+        # UI tests launch the app; on a cold simulator the launch can fail with
+        # "Failed to get background assertion". Boot it and wait until it is ready.
+        run: xcrun simctl bootstatus "${{ steps.sim.outputs.udid }}" -b
+
       - name: Build and test
         run: |
           set -o pipefail
