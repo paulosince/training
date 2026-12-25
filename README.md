@@ -30,6 +30,6 @@ As demonstrações de exercícios precisam de revisão técnica. Não armazenar 
 
 ## Como compilar
 
-O projeto Xcode é gerado pelo [XcodeGen](https://github.com/yonaskolb/XcodeGen) a partir de `project.yml` e não fica no repositório. O GitHub Actions (`.github/workflows/ios.yml`) gera o projeto, compila e roda os testes em simulador de iPhone a cada push.
+O projeto Xcode é gerado pelo [XcodeGen](https://github.com/yonaskolb/XcodeGen) a partir de `project.yml` e não fica no repositório. Para instalar num iPhone, copie `Config/Local.xcconfig.example` para `Config/Local.xcconfig` e coloque o seu Team ID; esse arquivo fica fora do Git e sobrevive a cada `xcodegen generate`. O GitHub Actions (`.github/workflows/ios.yml`) gera o projeto, compila e roda os testes em simulador de iPhone a cada push.
 
 Status: fundação inicial (três abas vazias, splash e primeira proposta da capivara) em revisão; conteúdo das telas ainda não implementado.
