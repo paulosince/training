@@ -11,12 +11,11 @@ struct RootView: View {
         @Bindable var appState = appState
 
         ZStack {
-            TabView(selection: $appState.selectedTab) {
-                ForEach(AppTab.allCases) { tab in
-                    screen(for: tab)
-                        .tabItem { Label(tab.title, systemImage: tab.systemImage) }
-                        .tag(tab)
-                }
+            TabPager(selection: $appState.selectedTab) { tab in
+                screen(for: tab)
+            }
+            .safeAreaInset(edge: .bottom, spacing: 0) {
+                AppTabBar(selection: $appState.selectedTab)
             }
 
             if appState.isShowingSplash {

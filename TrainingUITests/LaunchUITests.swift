@@ -14,11 +14,18 @@ final class LaunchUITests: XCTestCase {
         let gone = XCTNSPredicateExpectation(predicate: NSPredicate(format: "exists == false"), object: splash)
         XCTAssertEqual(XCTWaiter().wait(for: [gone], timeout: 5), .completed, "A splash não saiu em 5 segundos")
 
-        for title in ["Jornada", "Treino", "Perfil"] {
-            XCTAssertTrue(app.tabBars.buttons[title].isHittable, "Aba \(title) não está acessível")
+        for tab in ["journey", "workout", "profile"] {
+            XCTAssertTrue(app.buttons["tab.\(tab)"].isHittable, "Aba \(tab) não está acessível")
         }
+        XCTAssertTrue(app.buttons["tab.journey"].isSelected)
 
-        app.tabBars.buttons["Perfil"].tap()
-        XCTAssertTrue(app.tabBars.buttons["Perfil"].isSelected)
+        app.buttons["tab.profile"].tap()
+        XCTAssertTrue(app.buttons["tab.profile"].isSelected)
+        XCTAssertFalse(app.buttons["tab.journey"].isSelected)
+
+        // Arrastar para a direita volta uma aba, e a barra acompanha.
+        app.swipeRight()
+        let workoutSelected = XCTNSPredicateExpectation(predicate: NSPredicate(format: "isSelected == true"), object: app.buttons["tab.workout"])
+        XCTAssertEqual(XCTWaiter().wait(for: [workoutSelected], timeout: 3), .completed, "O arraste não trocou para a aba Treino")
     }
 }
