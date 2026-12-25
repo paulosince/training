@@ -42,43 +42,62 @@ def sd_torus_xz(p, c, R, r, sx=1.0, sz=1.0, tilt=0.0, sy=1.0):
     d = np.sqrt(qx * qx + qz * qz) - R
     return np.sqrt(d * d + (q[..., 1] / sy) ** 2) * min(1.0, sy) - r
 
-FUR, FUR_D, BAND, BAND2, EYE, NOSE, BLUSH, BELLY = range(8)
+FUR, FUR_D, BAND, BAND2, EYE, NOSE, BLUSH, BELLY, WHITE, PAW = range(10)
+
+def sd_capsule(p, a, b, r):
+    pa = p - a; ba = b - a
+    h = np.clip((pa @ ba) / (ba @ ba), 0, 1)
+    return length(pa - h[..., None] * ba) - r
+
+ARM_R = [np.array(v, float) for v in ((0.72, -0.55, 0.3), (1.45, -0.45, 0.72), (1.42, 0.12, 0.92))]
+ARM_L = [np.array(v, float) for v in ((-0.78, -0.7, 0.1), (-0.62, -1.15, 0.62), (-0.18, -1.12, 0.92))]
 
 def scene(p, want_mat=False):
-    # body (shoulders)
-    body = sd_ellipsoid(p, np.array([0, -1.7, -0.65]), np.array([1.7, 1.35, 1.3]))
-    # skull + muzzle
+    body = sd_ellipsoid(p, np.array([0, -1.3, -0.35]), np.array([1.08, 1.15, 0.98]))
     skull = sd_ellipsoid(p, np.array([0, 0.42, -0.05]), np.array([0.92, 0.82, 0.95]))
-    muzzle = sd_rbox(p, np.array([0, 0.12, 0.82]), (0.62, 0.48, 0.62), 0.36)
+    muzzle = sd_rbox(p, np.array([0, 0.12, 0.8]), (0.62, 0.48, 0.6), 0.36)
     head = smin(skull, muzzle, 0.35)
-    fur = smin(body, head, 0.85)
-    # ears
+    fur = smin(body, head, 0.45)
     for sx in (-1, 1):
         ear = sd_ellipsoid(p, np.array([0.56 * sx, 1.17, -0.42]), np.array([0.24, 0.2, 0.13]))
         fur = smin(fur, ear, 0.08)
-    # nostril dents and mouth groove (pressed into clay)
+    # arms: raised waving arm (viewer left) and arm across the belly
+    arms = 1e9
+    for A in (ARM_R, ARM_L):
+        arms = np.minimum(arms, smin(sd_capsule(p, A[0], A[1], 0.2), sd_capsule(p, A[1], A[2], 0.18), 0.06))
+    bicep = sd_ellipsoid(p, np.array([1.1, -0.42, 0.55]), np.array([0.25, 0.2, 0.22]))
+    arms = smin(arms, bicep, 0.08)
+    fur = smin(fur, arms, 0.12)
+    paws = np.minimum(sd_ellipsoid(p, ARM_R[2] + np.array([0, 0.05, 0]), np.array([0.22, 0.2, 0.2])), sd_sphere(p, ARM_L[2], 0.2))
+    # feet
     for sx in (-1, 1):
-        dent = sd_ellipsoid(p, np.array([0.12 * sx, 0.53, 1.37]), np.array([0.07, 0.035, 0.08]))
+        foot = sd_ellipsoid(p, np.array([0.5 * sx, -2.35, 0.25]), np.array([0.3, 0.17, 0.36]))
+        fur = smin(fur, foot, 0.1)
+    for sx in (-1, 1):
+        dent = sd_ellipsoid(p, np.array([0.13 * sx, 0.53, 1.35]), np.array([0.065, 0.03, 0.07]))
         fur = smax(fur, -dent, 0.03)
-    mq = p - np.array([0, 0.08, 1.44])
-    mouth = sd_torus_xz(np.stack([mq[..., 0], mq[..., 2], mq[..., 1]], -1), np.zeros(3), 0.17, 0.036, 1.0, 1.0, 0)
-    mouth = np.where(p[..., 1] < 0.0, mouth, 1.0)  # lower half arc only
-    fur = smax(fur, -mouth, 0.02)
-    # clay surface irregularity
+    mq = p - np.array([0, 0.16, 1.42])
+    mouth = sd_torus_xz(np.stack([mq[..., 0], mq[..., 2], mq[..., 1]], -1), np.zeros(3), 0.22, 0.04, 1.0, 1.0, 0)
+    mouth = np.where(p[..., 1] < 0.08, mouth, 1.0)
+    fur = smax(fur, -mouth, 0.025)
     d = fur + (fbm(p) - 0.5) * 0.012
-    # eyes
-    eyes = np.minimum(sd_sphere(p, np.array([-0.45, 0.81, 0.57]), 0.125), sd_sphere(p, np.array([0.45, 0.81, 0.57]), 0.125))
-    # nose pad
-    nose = sd_ellipsoid(p, np.array([0, 0.5, 1.3]), np.array([0.24, 0.07, 0.1]))
-    # headband
-    band = sd_torus_xz(p, np.array([0, 1.0, -0.06]), 0.71, 0.085, 1.0, 1.03, 0.12, 1.7)
-    band = band + (fbm(p * 1.3) - 0.5) * 0.01
-    D = np.minimum(np.minimum(d, eyes), np.minimum(nose, band))
+    eyes = np.minimum(sd_sphere(p, np.array([-0.42, 0.74, 0.66]), 0.145), sd_sphere(p, np.array([0.42, 0.74, 0.66]), 0.145))
+    glints = np.minimum(sd_sphere(p, np.array([-0.38, 0.8, 0.79]), 0.042), sd_sphere(p, np.array([0.47, 0.8, 0.79]), 0.042))
+    nose = sd_ellipsoid(p, np.array([0, 0.5, 1.28]), np.array([0.22, 0.07, 0.1]))
+    band = sd_torus_xz(p, np.array([0, 1.1, -0.08]), 0.62, 0.08, 1.0, 1.03, 0.18, 1.6)
+    ax = ARM_R[2] - ARM_R[1]; ax = ax / np.linalg.norm(ax)
+    q = p - (ARM_R[1] + (ARM_R[2] - ARM_R[1]) * 0.62)
+    along = q @ ax; radial = length(q - along[..., None] * ax)
+    wrist = np.sqrt((radial - 0.19) ** 2 + (along / 1.5) ** 2) - 0.06
+    band = np.minimum(band, wrist) + (fbm(p * 1.3) - 0.5) * 0.01
+    D = np.minimum(np.minimum(np.minimum(d, eyes), np.minimum(nose, band)), np.minimum(glints, paws))
     if not want_mat:
         return D
     m = np.full(p.shape[:-1], FUR)
+    m = np.where(paws <= D + 1e-4, PAW, m)
     m = np.where(nose <= D + 1e-4, NOSE, m)
     m = np.where(eyes <= D + 1e-4, EYE, m)
+    m = np.where(glints <= D + 1e-4, WHITE, m)
     m = np.where(band <= D + 1e-4, BAND, m)
     return D, m
 
@@ -116,7 +135,7 @@ def ao(p, n):
         occ += (h - scene(p + n * h)) * sca; sca *= 0.75
     return np.clip(1 - 2.2 * occ, 0, 1)
 
-def render(S, out, bg_top, bg_bot, cam=(2.7, 1.9, 3.9), target=(0.1, 0.2, 0.3), fov=0.43, shift=(0, 0)):
+def render(S, out, bg_top, bg_bot, cam=(3.3, 1.5, 5.2), target=(0.15, -0.45, 0.3), fov=0.40, shift=(0, 0)):
     ys, xs = np.mgrid[0:S, 0:S]
     u = (xs + 0.5) / S * 2 - 1 + shift[0]; v = 1 - (ys + 0.5) / S * 2 + shift[1]
     ro = np.array(cam, float); ta = np.array(target, float)
@@ -134,13 +153,13 @@ def render(S, out, bg_top, bg_bot, cam=(2.7, 1.9, 3.9), target=(0.1, 0.2, 0.3), 
     D, m = scene(p, True)
     n = normal(p)
     base = np.zeros((len(idx), 3))
-    pal = {FUR: (0.70, 0.47, 0.30), BAND: (0.96, 0.42, 0.36), EYE: (0.10, 0.07, 0.06), NOSE: (0.40, 0.25, 0.17)}
+    pal = {FUR: (0.72, 0.49, 0.31), BAND: (0.96, 0.42, 0.36), EYE: (0.10, 0.07, 0.06), NOSE: (0.42, 0.26, 0.18), WHITE: (1.0, 1.0, 1.0), PAW: (0.64, 0.43, 0.28)}
     for k, c in pal.items(): base[m == k] = c
     # fur tone variation: lighter muzzle/belly, darker top
     fm = (m == FUR)
     muz = np.clip((p[:, 2] - 0.65) * 1.6, 0, 1) * np.clip((0.55 - p[:, 1]) * 2.0 + 0.6, 0, 1)
     base[fm] = base[fm] * (1 - 0.25 * muz[fm, None]) + np.array([0.86, 0.68, 0.50]) * 0.25 * muz[fm, None]
-    belly = np.clip(1 - length((p[:, [0, 1]] - [0, -1.25]) / [0.7, 0.45]), 0, 1)
+    belly = np.clip(1 - length((p[:, [0, 1]] - [0, -1.45]) / [0.62, 0.62]), 0, 1)
     belly = belly * (p[:, 2] > -0.2)
     base[fm] = base[fm] * (1 - 0.6 * belly[fm, None]) + np.array([0.88, 0.72, 0.55]) * 0.6 * belly[fm, None]
     # ear inner darker
@@ -149,12 +168,12 @@ def render(S, out, bg_top, bg_bot, cam=(2.7, 1.9, 3.9), target=(0.1, 0.2, 0.3), 
         base[fm] = base[fm] * (1 - 0.7 * ei[fm, None]) + np.array([0.48, 0.30, 0.22]) * 0.7 * ei[fm, None]
     # cheeks blush
     for sx in (-1, 1):
-        bl = np.clip(1 - length((p - [0.6 * sx, 0.3, 0.9]) / 0.2), 0, 1) ** 1.5
-        base[fm] = base[fm] * (1 - 0.5 * bl[fm, None]) + np.array([0.95, 0.55, 0.48]) * 0.5 * bl[fm, None]
+        bl = np.clip(1 - length((p - [0.6 * sx, 0.35, 0.85]) / 0.24), 0, 1) ** 1.2
+        base[fm] = base[fm] * (1 - 0.65 * bl[fm, None]) + np.array([0.97, 0.56, 0.50]) * 0.65 * bl[fm, None]
     # headband stripe
     bm = (m == BAND)
-    qb = rotx(p - np.array([0, 1.0, -0.06]), 0.12)
-    stripe = bm & (np.abs(qb[:, 1]) < 0.035)
+    qb = rotx(p - np.array([0, 1.1, -0.08]), 0.18)
+    stripe = bm & (np.abs(qb[:, 1]) < 0.03) & (p[:, 1] > 0.7)
     base[stripe] = (0.98, 0.95, 0.90)
     # lighting
     L1 = np.array([-0.55, 0.75, 0.6]); L1 /= np.linalg.norm(L1)
@@ -167,7 +186,7 @@ def render(S, out, bg_top, bg_bot, cam=(2.7, 1.9, 3.9), target=(0.1, 0.2, 0.3), 
     sky = 0.5 + 0.5 * n[:, 1]
     fres = (1 - np.clip((n * V).sum(-1), 0, 1)) ** 3
     H = L1 + V; H /= length(H)[:, None]
-    gloss = np.where(m == EYE, 120.0, 14.0); spa = np.where(m == EYE, 0.9, 0.10)
+    gloss = np.where(m == EYE, 120.0, 14.0); spa = np.where(m == EYE, 0.6, 0.10)
     spec = np.clip((n * H).sum(-1), 0, 1) ** gloss * spa * sh
     light = (dif1[:, None] * np.array([1.0, 0.95, 0.88]) * 1.05 + dif2[:, None] * np.array([0.6, 0.68, 0.75]) * 0.42
              + sky[:, None] * np.array([0.55, 0.6, 0.65]) * 0.35 * a[:, None])
@@ -181,4 +200,4 @@ def render(S, out, bg_top, bg_bot, cam=(2.7, 1.9, 3.9), target=(0.1, 0.2, 0.3), 
 
 if __name__ == '__main__':
     S = int(sys.argv[1]); out = sys.argv[2]
-    render(S, out, (0.84, 0.94, 0.88), (0.66, 0.86, 0.76), shift=(-0.06, -0.04))
+    render(S, out, (0.84, 0.94, 0.88), (0.66, 0.86, 0.76), shift=(0.0, 0.0))

@@ -43,6 +43,7 @@ targets:
     scheme:
       testTargets:
         - TrainingTests
+        - TrainingUITests
   TrainingTests:
     type: bundle.unit-test
     platform: iOS
@@ -54,3 +55,15 @@ targets:
       base:
         GENERATE_INFOPLIST_FILE: YES
         PRODUCT_BUNDLE_IDENTIFIER: io.github.paulosince.training.tests
+  TrainingUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - TrainingUITests
+    dependencies:
+      - target: Training
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.paulosince.training.uitests
+        TEST_TARGET_NAME: Training
