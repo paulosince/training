@@ -1,0 +1,1626 @@
+{
+ "formato": 1,
+ "nome": "Plano de exemplo",
+ "fases": [
+  {
+   "nome": "Fase 1",
+   "treinos": [
+    {
+     "nome": "Treino A",
+     "exercicios": [
+      {
+       "codigo": "rotacao_ombros",
+       "series": 2,
+       "duracao_s": 30,
+       "descanso_s": 20
+      },
+      {
+       "codigo": "elevacao_bracos",
+       "series": 2,
+       "repeticoes": 8,
+       "descanso_s": 30
+      }
+     ]
+    },
+    {
+     "nome": "Treino B",
+     "voltas": 2,
+     "descanso_entre_voltas_s": 45,
+     "exercicios": [
+      {
+       "codigo": "marcha_no_lugar",
+       "duracao_s": 40
+      },
+      {
+       "codigo": "elevacao_bracos",
+       "repeticoes": 8
+      }
+     ]
+    },
+    {
+     "nome": "Treino A",
+     "exercicios": [
+      {
+       "codigo": "rotacao_ombros",
+       "series": 2,
+       "duracao_s": 30,
+       "descanso_s": 20
+      },
+      {
+       "codigo": "elevacao_bracos",
+       "series": 2,
+       "repeticoes": 8,
+       "descanso_s": 30
+      }
+     ]
+    },
+    {
+     "nome": "Treino B",
+     "voltas": 2,
+     "descanso_entre_voltas_s": 45,
+     "exercicios": [
+      {
+       "codigo": "marcha_no_lugar",
+       "duracao_s": 40
+      },
+      {
+       "codigo": "elevacao_bracos",
+       "repeticoes": 8
+      }
+     ]
+    },
+    {
+     "nome": "Treino A",
+     "exercicios": [
+      {
+       "codigo": "rotacao_ombros",
+       "series": 2,
+       "duracao_s": 30,
+       "descanso_s": 20
+      },
+      {
+       "codigo": "elevacao_bracos",
+       "series": 2,
+       "repeticoes": 8,
+       "descanso_s": 30
+      }
+     ]
+    },
+    {
+     "nome": "Treino B",
+     "voltas": 2,
+     "descanso_entre_voltas_s": 45,
+     "exercicios": [
+      {
+       "codigo": "marcha_no_lugar",
+       "duracao_s": 40
+      },
+      {
+       "codigo": "elevacao_bracos",
+       "repeticoes": 8
+      }
+     ]
+    },
+    {
+     "nome": "Treino A",
+     "exercicios": [
+      {
+       "codigo": "rotacao_ombros",
+       "series": 2,
+       "duracao_s": 30,
+       "descanso_s": 20
+      },
+      {
+       "codigo": "elevacao_bracos",
+       "series": 2,
+       "repeticoes": 8,
+       "descanso_s": 30
+      }
+     ]
+    },
+    {
+     "nome": "Treino B",
+     "voltas": 2,
+     "descanso_entre_voltas_s": 45,
+     "exercicios": [
+      {
+       "codigo": "marcha_no_lugar",
+       "duracao_s": 40
+      },
+      {
+       "codigo": "elevacao_bracos",
+       "repeticoes": 8
+      }
+     ]
+    },
+    {
+     "nome": "Treino A",
+     "exercicios": [
+      {
+       "codigo": "rotacao_ombros",
+       "series": 2,
+       "duracao_s": 30,
+       "descanso_s": 20
+      },
+      {
+       "codigo": "elevacao_bracos",
+       "series": 2,
+       "repeticoes": 8,
+       "descanso_s": 30
+      }
+     ]
+    },
+    {
+     "nome": "Treino B",
+     "voltas": 2,
+     "descanso_entre_voltas_s": 45,
+     "exercicios": [
+      {
+       "codigo": "marcha_no_lugar",
+       "duracao_s": 40
+      },
+      {
+       "codigo": "elevacao_bracos",
+       "repeticoes": 8
+      }
+     ]
+    },
+    {
+     "nome": "Treino A",
+     "exercicios": [
+      {
+       "codigo": "rotacao_ombros",
+       "series": 2,
+       "duracao_s": 30,
+       "descanso_s": 20
+      },
+      {
+       "codigo": "elevacao_bracos",
+       "series": 2,
+       "repeticoes": 8,
+       "descanso_s": 30
+      }
+     ]
+    },
+    {
+     "nome": "Treino B",
+     "voltas": 2,
+     "descanso_entre_voltas_s": 45,
+     "exercicios": [
+      {
+       "codigo": "marcha_no_lugar",
+       "duracao_s": 40
+      },
+      {
+       "codigo": "elevacao_bracos",
+       "repeticoes": 8
+      }
+     ]
+    },
+    {
+     "nome": "Treino A",
+     "exercicios": [
+      {
+       "codigo": "rotacao_ombros",
+       "series": 2,
+       "duracao_s": 30,
+       "descanso_s": 20
+      },
+      {
+       "codigo": "elevacao_bracos",
+       "series": 2,
+       "repeticoes": 8,
+       "descanso_s": 30
+      }
+     ]
+    },
+    {
+     "nome": "Treino B",
+     "voltas": 2,
+     "descanso_entre_voltas_s": 45,
+     "exercicios": [
+      {
+       "codigo": "marcha_no_lugar",
+       "duracao_s": 40
+      },
+      {
+       "codigo": "elevacao_bracos",
+       "repeticoes": 8
+      }
+     ]
+    },
+    {
+     "nome": "Treino A",
+     "exercicios": [
+      {
+       "codigo": "rotacao_ombros",
+       "series": 2,
+       "duracao_s": 30,
+       "descanso_s": 20
+      },
+      {
+       "codigo": "elevacao_bracos",
+       "series": 2,
+       "repeticoes": 8,
+       "descanso_s": 30
+      }
+     ]
+    },
+    {
+     "nome": "Treino B",
+     "voltas": 2,
+     "descanso_entre_voltas_s": 45,
+     "exercicios": [
+      {
+       "codigo": "marcha_no_lugar",
+       "duracao_s": 40
+      },
+      {
+       "codigo": "elevacao_bracos",
+       "repeticoes": 8
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "nome": "Fase 2",
+   "treinos": [
+    {
+     "nome": "Treino A",
+     "exercicios": [
+      {
+       "codigo": "rotacao_ombros",
+       "series": 2,
+       "duracao_s": 30,
+       "descanso_s": 20
+      },
+      {
+       "codigo": "elevacao_bracos",
+       "series": 2,
+       "repeticoes": 8,
+       "descanso_s": 30
+      }
+     ]
+    },
+    {
+     "nome": "Treino B",
+     "voltas": 2,
+     "descanso_entre_voltas_s": 45,
+     "exercicios": [
+      {
+       "codigo": "marcha_no_lugar",
+       "duracao_s": 40
+      },
+      {
+       "codigo": "elevacao_bracos",
+       "repeticoes": 8
+      }
+     ]
+    },
+    {
+     "nome": "Treino A",
+     "exercicios": [
+      {
+       "codigo": "rotacao_ombros",
+       "series": 2,
+       "duracao_s": 30,
+       "descanso_s": 20
+      },
+      {
+       "codigo": "elevacao_bracos",
+       "series": 2,
+       "repeticoes": 8,
+       "descanso_s": 30
+      }
+     ]
+    },
+    {
+     "nome": "Treino B",
+     "voltas": 2,
+     "descanso_entre_voltas_s": 45,
+     "exercicios": [
+      {
+       "codigo": "marcha_no_lugar",
+       "duracao_s": 40
+      },
+      {
+       "codigo": "elevacao_bracos",
+       "repeticoes": 8
+      }
+     ]
+    },
+    {
+     "nome": "Treino A",
+     "exercicios": [
+      {
+       "codigo": "rotacao_ombros",
+       "series": 2,
+       "duracao_s": 30,
+       "descanso_s": 20
+      },
+      {
+       "codigo": "elevacao_bracos",
+       "series": 2,
+       "repeticoes": 8,
+       "descanso_s": 30
+      }
+     ]
+    },
+    {
+     "nome": "Treino B",
+     "voltas": 2,
+     "descanso_entre_voltas_s": 45,
+     "exercicios": [
+      {
+       "codigo": "marcha_no_lugar",
+       "duracao_s": 40
+      },
+      {
+       "codigo": "elevacao_bracos",
+       "repeticoes": 8
+      }
+     ]
+    },
+    {
+     "nome": "Treino A",
+     "exercicios": [
+      {
+       "codigo": "rotacao_ombros",
+       "series": 2,
+       "duracao_s": 30,
+       "descanso_s": 20
+      },
+      {
+       "codigo": "elevacao_bracos",
+       "series": 2,
+       "repeticoes": 8,
+       "descanso_s": 30
+      }
+     ]
+    },
+    {
+     "nome": "Treino B",
+     "voltas": 2,
+     "descanso_entre_voltas_s": 45,
+     "exercicios": [
+      {
+       "codigo": "marcha_no_lugar",
+       "duracao_s": 40
+      },
+      {
+       "codigo": "elevacao_bracos",
+       "repeticoes": 8
+      }
+     ]
+    },
+    {
+     "nome": "Treino A",
+     "exercicios": [
+      {
+       "codigo": "rotacao_ombros",
+       "series": 2,
+       "duracao_s": 30,
+       "descanso_s": 20
+      },
+      {
+       "codigo": "elevacao_bracos",
+       "series": 2,
+       "repeticoes": 8,
+       "descanso_s": 30
+      }
+     ]
+    },
+    {
+     "nome": "Treino B",
+     "voltas": 2,
+     "descanso_entre_voltas_s": 45,
+     "exercicios": [
+      {
+       "codigo": "marcha_no_lugar",
+       "duracao_s": 40
+      },
+      {
+       "codigo": "elevacao_bracos",
+       "repeticoes": 8
+      }
+     ]
+    },
+    {
+     "nome": "Treino A",
+     "exercicios": [
+      {
+       "codigo": "rotacao_ombros",
+       "series": 2,
+       "duracao_s": 30,
+       "descanso_s": 20
+      },
+      {
+       "codigo": "elevacao_bracos",
+       "series": 2,
+       "repeticoes": 8,
+       "descanso_s": 30
+      }
+     ]
+    },
+    {
+     "nome": "Treino B",
+     "voltas": 2,
+     "descanso_entre_voltas_s": 45,
+     "exercicios": [
+      {
+       "codigo": "marcha_no_lugar",
+       "duracao_s": 40
+      },
+      {
+       "codigo": "elevacao_bracos",
+       "repeticoes": 8
+      }
+     ]
+    },
+    {
+     "nome": "Treino A",
+     "exercicios": [
+      {
+       "codigo": "rotacao_ombros",
+       "series": 2,
+       "duracao_s": 30,
+       "descanso_s": 20
+      },
+      {
+       "codigo": "elevacao_bracos",
+       "series": 2,
+       "repeticoes": 8,
+       "descanso_s": 30
+      }
+     ]
+    },
+    {
+     "nome": "Treino B",
+     "voltas": 2,
+     "descanso_entre_voltas_s": 45,
+     "exercicios": [
+      {
+       "codigo": "marcha_no_lugar",
+       "duracao_s": 40
+      },
+      {
+       "codigo": "elevacao_bracos",
+       "repeticoes": 8
+      }
+     ]
+    },
+    {
+     "nome": "Treino A",
+     "exercicios": [
+      {
+       "codigo": "rotacao_ombros",
+       "series": 2,
+       "duracao_s": 30,
+       "descanso_s": 20
+      },
+      {
+       "codigo": "elevacao_bracos",
+       "series": 2,
+       "repeticoes": 8,
+       "descanso_s": 30
+      }
+     ]
+    },
+    {
+     "nome": "Treino B",
+     "voltas": 2,
+     "descanso_entre_voltas_s": 45,
+     "exercicios": [
+      {
+       "codigo": "marcha_no_lugar",
+       "duracao_s": 40
+      },
+      {
+       "codigo": "elevacao_bracos",
+       "repeticoes": 8
+      }
+     ]
+    },
+    {
+     "nome": "Treino A",
+     "exercicios": [
+      {
+       "codigo": "rotacao_ombros",
+       "series": 2,
+       "duracao_s": 30,
+       "descanso_s": 20
+      },
+      {
+       "codigo": "elevacao_bracos",
+       "series": 2,
+       "repeticoes": 8,
+       "descanso_s": 30
+      }
+     ]
+    },
+    {
+     "nome": "Treino B",
+     "voltas": 2,
+     "descanso_entre_voltas_s": 45,
+     "exercicios": [
+      {
+       "codigo": "marcha_no_lugar",
+       "duracao_s": 40
+      },
+      {
+       "codigo": "elevacao_bracos",
+       "repeticoes": 8
+      }
+     ]
+    },
+    {
+     "nome": "Treino A",
+     "exercicios": [
+      {
+       "codigo": "rotacao_ombros",
+       "series": 2,
+       "duracao_s": 30,
+       "descanso_s": 20
+      },
+      {
+       "codigo": "elevacao_bracos",
+       "series": 2,
+       "repeticoes": 8,
+       "descanso_s": 30
+      }
+     ]
+    },
+    {
+     "nome": "Treino B",
+     "voltas": 2,
+     "descanso_entre_voltas_s": 45,
+     "exercicios": [
+      {
+       "codigo": "marcha_no_lugar",
+       "duracao_s": 40
+      },
+      {
+       "codigo": "elevacao_bracos",
+       "repeticoes": 8
+      }
+     ]
+    },
+    {
+     "nome": "Treino A",
+     "exercicios": [
+      {
+       "codigo": "rotacao_ombros",
+       "series": 2,
+       "duracao_s": 30,
+       "descanso_s": 20
+      },
+      {
+       "codigo": "elevacao_bracos",
+       "series": 2,
+       "repeticoes": 8,
+       "descanso_s": 30
+      }
+     ]
+    },
+    {
+     "nome": "Treino B",
+     "voltas": 2,
+     "descanso_entre_voltas_s": 45,
+     "exercicios": [
+      {
+       "codigo": "marcha_no_lugar",
+       "duracao_s": 40
+      },
+      {
+       "codigo": "elevacao_bracos",
+       "repeticoes": 8
+      }
+     ]
+    },
+    {
+     "nome": "Treino A",
+     "exercicios": [
+      {
+       "codigo": "rotacao_ombros",
+       "series": 2,
+       "duracao_s": 30,
+       "descanso_s": 20
+      },
+      {
+       "codigo": "elevacao_bracos",
+       "series": 2,
+       "repeticoes": 8,
+       "descanso_s": 30
+      }
+     ]
+    },
+    {
+     "nome": "Treino B",
+     "voltas": 2,
+     "descanso_entre_voltas_s": 45,
+     "exercicios": [
+      {
+       "codigo": "marcha_no_lugar",
+       "duracao_s": 40
+      },
+      {
+       "codigo": "elevacao_bracos",
+       "repeticoes": 8
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "nome": "Fase 3",
+   "treinos": [
+    {
+     "nome": "Treino A",
+     "exercicios": [
+      {
+       "codigo": "rotacao_ombros",
+       "series": 2,
+       "duracao_s": 30,
+       "descanso_s": 20
+      },
+      {
+       "codigo": "elevacao_bracos",
+       "series": 2,
+       "repeticoes": 8,
+       "descanso_s": 30
+      }
+     ]
+    },
+    {
+     "nome": "Treino B",
+     "voltas": 2,
+     "descanso_entre_voltas_s": 45,
+     "exercicios": [
+      {
+       "codigo": "marcha_no_lugar",
+       "duracao_s": 40
+      },
+      {
+       "codigo": "elevacao_bracos",
+       "repeticoes": 8
+      }
+     ]
+    },
+    {
+     "nome": "Treino A",
+     "exercicios": [
+      {
+       "codigo": "rotacao_ombros",
+       "series": 2,
+       "duracao_s": 30,
+       "descanso_s": 20
+      },
+      {
+       "codigo": "elevacao_bracos",
+       "series": 2,
+       "repeticoes": 8,
+       "descanso_s": 30
+      }
+     ]
+    },
+    {
+     "nome": "Treino B",
+     "voltas": 2,
+     "descanso_entre_voltas_s": 45,
+     "exercicios": [
+      {
+       "codigo": "marcha_no_lugar",
+       "duracao_s": 40
+      },
+      {
+       "codigo": "elevacao_bracos",
+       "repeticoes": 8
+      }
+     ]
+    },
+    {
+     "nome": "Treino A",
+     "exercicios": [
+      {
+       "codigo": "rotacao_ombros",
+       "series": 2,
+       "duracao_s": 30,
+       "descanso_s": 20
+      },
+      {
+       "codigo": "elevacao_bracos",
+       "series": 2,
+       "repeticoes": 8,
+       "descanso_s": 30
+      }
+     ]
+    },
+    {
+     "nome": "Treino B",
+     "voltas": 2,
+     "descanso_entre_voltas_s": 45,
+     "exercicios": [
+      {
+       "codigo": "marcha_no_lugar",
+       "duracao_s": 40
+      },
+      {
+       "codigo": "elevacao_bracos",
+       "repeticoes": 8
+      }
+     ]
+    },
+    {
+     "nome": "Treino A",
+     "exercicios": [
+      {
+       "codigo": "rotacao_ombros",
+       "series": 2,
+       "duracao_s": 30,
+       "descanso_s": 20
+      },
+      {
+       "codigo": "elevacao_bracos",
+       "series": 2,
+       "repeticoes": 8,
+       "descanso_s": 30
+      }
+     ]
+    },
+    {
+     "nome": "Treino B",
+     "voltas": 2,
+     "descanso_entre_voltas_s": 45,
+     "exercicios": [
+      {
+       "codigo": "marcha_no_lugar",
+       "duracao_s": 40
+      },
+      {
+       "codigo": "elevacao_bracos",
+       "repeticoes": 8
+      }
+     ]
+    },
+    {
+     "nome": "Treino A",
+     "exercicios": [
+      {
+       "codigo": "rotacao_ombros",
+       "series": 2,
+       "duracao_s": 30,
+       "descanso_s": 20
+      },
+      {
+       "codigo": "elevacao_bracos",
+       "series": 2,
+       "repeticoes": 8,
+       "descanso_s": 30
+      }
+     ]
+    },
+    {
+     "nome": "Treino B",
+     "voltas": 2,
+     "descanso_entre_voltas_s": 45,
+     "exercicios": [
+      {
+       "codigo": "marcha_no_lugar",
+       "duracao_s": 40
+      },
+      {
+       "codigo": "elevacao_bracos",
+       "repeticoes": 8
+      }
+     ]
+    },
+    {
+     "nome": "Treino A",
+     "exercicios": [
+      {
+       "codigo": "rotacao_ombros",
+       "series": 2,
+       "duracao_s": 30,
+       "descanso_s": 20
+      },
+      {
+       "codigo": "elevacao_bracos",
+       "series": 2,
+       "repeticoes": 8,
+       "descanso_s": 30
+      }
+     ]
+    },
+    {
+     "nome": "Treino B",
+     "voltas": 2,
+     "descanso_entre_voltas_s": 45,
+     "exercicios": [
+      {
+       "codigo": "marcha_no_lugar",
+       "duracao_s": 40
+      },
+      {
+       "codigo": "elevacao_bracos",
+       "repeticoes": 8
+      }
+     ]
+    },
+    {
+     "nome": "Treino A",
+     "exercicios": [
+      {
+       "codigo": "rotacao_ombros",
+       "series": 2,
+       "duracao_s": 30,
+       "descanso_s": 20
+      },
+      {
+       "codigo": "elevacao_bracos",
+       "series": 2,
+       "repeticoes": 8,
+       "descanso_s": 30
+      }
+     ]
+    },
+    {
+     "nome": "Treino B",
+     "voltas": 2,
+     "descanso_entre_voltas_s": 45,
+     "exercicios": [
+      {
+       "codigo": "marcha_no_lugar",
+       "duracao_s": 40
+      },
+      {
+       "codigo": "elevacao_bracos",
+       "repeticoes": 8
+      }
+     ]
+    },
+    {
+     "nome": "Treino A",
+     "exercicios": [
+      {
+       "codigo": "rotacao_ombros",
+       "series": 2,
+       "duracao_s": 30,
+       "descanso_s": 20
+      },
+      {
+       "codigo": "elevacao_bracos",
+       "series": 2,
+       "repeticoes": 8,
+       "descanso_s": 30
+      }
+     ]
+    },
+    {
+     "nome": "Treino B",
+     "voltas": 2,
+     "descanso_entre_voltas_s": 45,
+     "exercicios": [
+      {
+       "codigo": "marcha_no_lugar",
+       "duracao_s": 40
+      },
+      {
+       "codigo": "elevacao_bracos",
+       "repeticoes": 8
+      }
+     ]
+    },
+    {
+     "nome": "Treino A",
+     "exercicios": [
+      {
+       "codigo": "rotacao_ombros",
+       "series": 2,
+       "duracao_s": 30,
+       "descanso_s": 20
+      },
+      {
+       "codigo": "elevacao_bracos",
+       "series": 2,
+       "repeticoes": 8,
+       "descanso_s": 30
+      }
+     ]
+    },
+    {
+     "nome": "Treino B",
+     "voltas": 2,
+     "descanso_entre_voltas_s": 45,
+     "exercicios": [
+      {
+       "codigo": "marcha_no_lugar",
+       "duracao_s": 40
+      },
+      {
+       "codigo": "elevacao_bracos",
+       "repeticoes": 8
+      }
+     ]
+    },
+    {
+     "nome": "Treino A",
+     "exercicios": [
+      {
+       "codigo": "rotacao_ombros",
+       "series": 2,
+       "duracao_s": 30,
+       "descanso_s": 20
+      },
+      {
+       "codigo": "elevacao_bracos",
+       "series": 2,
+       "repeticoes": 8,
+       "descanso_s": 30
+      }
+     ]
+    },
+    {
+     "nome": "Treino B",
+     "voltas": 2,
+     "descanso_entre_voltas_s": 45,
+     "exercicios": [
+      {
+       "codigo": "marcha_no_lugar",
+       "duracao_s": 40
+      },
+      {
+       "codigo": "elevacao_bracos",
+       "repeticoes": 8
+      }
+     ]
+    },
+    {
+     "nome": "Treino A",
+     "exercicios": [
+      {
+       "codigo": "rotacao_ombros",
+       "series": 2,
+       "duracao_s": 30,
+       "descanso_s": 20
+      },
+      {
+       "codigo": "elevacao_bracos",
+       "series": 2,
+       "repeticoes": 8,
+       "descanso_s": 30
+      }
+     ]
+    },
+    {
+     "nome": "Treino B",
+     "voltas": 2,
+     "descanso_entre_voltas_s": 45,
+     "exercicios": [
+      {
+       "codigo": "marcha_no_lugar",
+       "duracao_s": 40
+      },
+      {
+       "codigo": "elevacao_bracos",
+       "repeticoes": 8
+      }
+     ]
+    },
+    {
+     "nome": "Treino A",
+     "exercicios": [
+      {
+       "codigo": "rotacao_ombros",
+       "series": 2,
+       "duracao_s": 30,
+       "descanso_s": 20
+      },
+      {
+       "codigo": "elevacao_bracos",
+       "series": 2,
+       "repeticoes": 8,
+       "descanso_s": 30
+      }
+     ]
+    },
+    {
+     "nome": "Treino B",
+     "voltas": 2,
+     "descanso_entre_voltas_s": 45,
+     "exercicios": [
+      {
+       "codigo": "marcha_no_lugar",
+       "duracao_s": 40
+      },
+      {
+       "codigo": "elevacao_bracos",
+       "repeticoes": 8
+      }
+     ]
+    },
+    {
+     "nome": "Treino A",
+     "exercicios": [
+      {
+       "codigo": "rotacao_ombros",
+       "series": 2,
+       "duracao_s": 30,
+       "descanso_s": 20
+      },
+      {
+       "codigo": "elevacao_bracos",
+       "series": 2,
+       "repeticoes": 8,
+       "descanso_s": 30
+      }
+     ]
+    },
+    {
+     "nome": "Treino B",
+     "voltas": 2,
+     "descanso_entre_voltas_s": 45,
+     "exercicios": [
+      {
+       "codigo": "marcha_no_lugar",
+       "duracao_s": 40
+      },
+      {
+       "codigo": "elevacao_bracos",
+       "repeticoes": 8
+      }
+     ]
+    },
+    {
+     "nome": "Treino A",
+     "exercicios": [
+      {
+       "codigo": "rotacao_ombros",
+       "series": 2,
+       "duracao_s": 30,
+       "descanso_s": 20
+      },
+      {
+       "codigo": "elevacao_bracos",
+       "series": 2,
+       "repeticoes": 8,
+       "descanso_s": 30
+      }
+     ]
+    },
+    {
+     "nome": "Treino B",
+     "voltas": 2,
+     "descanso_entre_voltas_s": 45,
+     "exercicios": [
+      {
+       "codigo": "marcha_no_lugar",
+       "duracao_s": 40
+      },
+      {
+       "codigo": "elevacao_bracos",
+       "repeticoes": 8
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "nome": "Fase 4",
+   "treinos": [
+    {
+     "nome": "Treino A",
+     "exercicios": [
+      {
+       "codigo": "rotacao_ombros",
+       "series": 2,
+       "duracao_s": 30,
+       "descanso_s": 20
+      },
+      {
+       "codigo": "elevacao_bracos",
+       "series": 2,
+       "repeticoes": 8,
+       "descanso_s": 30
+      }
+     ]
+    },
+    {
+     "nome": "Treino B",
+     "voltas": 2,
+     "descanso_entre_voltas_s": 45,
+     "exercicios": [
+      {
+       "codigo": "marcha_no_lugar",
+       "duracao_s": 40
+      },
+      {
+       "codigo": "elevacao_bracos",
+       "repeticoes": 8
+      }
+     ]
+    },
+    {
+     "nome": "Treino A",
+     "exercicios": [
+      {
+       "codigo": "rotacao_ombros",
+       "series": 2,
+       "duracao_s": 30,
+       "descanso_s": 20
+      },
+      {
+       "codigo": "elevacao_bracos",
+       "series": 2,
+       "repeticoes": 8,
+       "descanso_s": 30
+      }
+     ]
+    },
+    {
+     "nome": "Treino B",
+     "voltas": 2,
+     "descanso_entre_voltas_s": 45,
+     "exercicios": [
+      {
+       "codigo": "marcha_no_lugar",
+       "duracao_s": 40
+      },
+      {
+       "codigo": "elevacao_bracos",
+       "repeticoes": 8
+      }
+     ]
+    },
+    {
+     "nome": "Treino A",
+     "exercicios": [
+      {
+       "codigo": "rotacao_ombros",
+       "series": 2,
+       "duracao_s": 30,
+       "descanso_s": 20
+      },
+      {
+       "codigo": "elevacao_bracos",
+       "series": 2,
+       "repeticoes": 8,
+       "descanso_s": 30
+      }
+     ]
+    },
+    {
+     "nome": "Treino B",
+     "voltas": 2,
+     "descanso_entre_voltas_s": 45,
+     "exercicios": [
+      {
+       "codigo": "marcha_no_lugar",
+       "duracao_s": 40
+      },
+      {
+       "codigo": "elevacao_bracos",
+       "repeticoes": 8
+      }
+     ]
+    },
+    {
+     "nome": "Treino A",
+     "exercicios": [
+      {
+       "codigo": "rotacao_ombros",
+       "series": 2,
+       "duracao_s": 30,
+       "descanso_s": 20
+      },
+      {
+       "codigo": "elevacao_bracos",
+       "series": 2,
+       "repeticoes": 8,
+       "descanso_s": 30
+      }
+     ]
+    },
+    {
+     "nome": "Treino B",
+     "voltas": 2,
+     "descanso_entre_voltas_s": 45,
+     "exercicios": [
+      {
+       "codigo": "marcha_no_lugar",
+       "duracao_s": 40
+      },
+      {
+       "codigo": "elevacao_bracos",
+       "repeticoes": 8
+      }
+     ]
+    },
+    {
+     "nome": "Treino A",
+     "exercicios": [
+      {
+       "codigo": "rotacao_ombros",
+       "series": 2,
+       "duracao_s": 30,
+       "descanso_s": 20
+      },
+      {
+       "codigo": "elevacao_bracos",
+       "series": 2,
+       "repeticoes": 8,
+       "descanso_s": 30
+      }
+     ]
+    },
+    {
+     "nome": "Treino B",
+     "voltas": 2,
+     "descanso_entre_voltas_s": 45,
+     "exercicios": [
+      {
+       "codigo": "marcha_no_lugar",
+       "duracao_s": 40
+      },
+      {
+       "codigo": "elevacao_bracos",
+       "repeticoes": 8
+      }
+     ]
+    },
+    {
+     "nome": "Treino A",
+     "exercicios": [
+      {
+       "codigo": "rotacao_ombros",
+       "series": 2,
+       "duracao_s": 30,
+       "descanso_s": 20
+      },
+      {
+       "codigo": "elevacao_bracos",
+       "series": 2,
+       "repeticoes": 8,
+       "descanso_s": 30
+      }
+     ]
+    },
+    {
+     "nome": "Treino B",
+     "voltas": 2,
+     "descanso_entre_voltas_s": 45,
+     "exercicios": [
+      {
+       "codigo": "marcha_no_lugar",
+       "duracao_s": 40
+      },
+      {
+       "codigo": "elevacao_bracos",
+       "repeticoes": 8
+      }
+     ]
+    },
+    {
+     "nome": "Treino A",
+     "exercicios": [
+      {
+       "codigo": "rotacao_ombros",
+       "series": 2,
+       "duracao_s": 30,
+       "descanso_s": 20
+      },
+      {
+       "codigo": "elevacao_bracos",
+       "series": 2,
+       "repeticoes": 8,
+       "descanso_s": 30
+      }
+     ]
+    },
+    {
+     "nome": "Treino B",
+     "voltas": 2,
+     "descanso_entre_voltas_s": 45,
+     "exercicios": [
+      {
+       "codigo": "marcha_no_lugar",
+       "duracao_s": 40
+      },
+      {
+       "codigo": "elevacao_bracos",
+       "repeticoes": 8
+      }
+     ]
+    },
+    {
+     "nome": "Treino A",
+     "exercicios": [
+      {
+       "codigo": "rotacao_ombros",
+       "series": 2,
+       "duracao_s": 30,
+       "descanso_s": 20
+      },
+      {
+       "codigo": "elevacao_bracos",
+       "series": 2,
+       "repeticoes": 8,
+       "descanso_s": 30
+      }
+     ]
+    },
+    {
+     "nome": "Treino B",
+     "voltas": 2,
+     "descanso_entre_voltas_s": 45,
+     "exercicios": [
+      {
+       "codigo": "marcha_no_lugar",
+       "duracao_s": 40
+      },
+      {
+       "codigo": "elevacao_bracos",
+       "repeticoes": 8
+      }
+     ]
+    },
+    {
+     "nome": "Treino A",
+     "exercicios": [
+      {
+       "codigo": "rotacao_ombros",
+       "series": 2,
+       "duracao_s": 30,
+       "descanso_s": 20
+      },
+      {
+       "codigo": "elevacao_bracos",
+       "series": 2,
+       "repeticoes": 8,
+       "descanso_s": 30
+      }
+     ]
+    },
+    {
+     "nome": "Treino B",
+     "voltas": 2,
+     "descanso_entre_voltas_s": 45,
+     "exercicios": [
+      {
+       "codigo": "marcha_no_lugar",
+       "duracao_s": 40
+      },
+      {
+       "codigo": "elevacao_bracos",
+       "repeticoes": 8
+      }
+     ]
+    },
+    {
+     "nome": "Treino A",
+     "exercicios": [
+      {
+       "codigo": "rotacao_ombros",
+       "series": 2,
+       "duracao_s": 30,
+       "descanso_s": 20
+      },
+      {
+       "codigo": "elevacao_bracos",
+       "series": 2,
+       "repeticoes": 8,
+       "descanso_s": 30
+      }
+     ]
+    },
+    {
+     "nome": "Treino B",
+     "voltas": 2,
+     "descanso_entre_voltas_s": 45,
+     "exercicios": [
+      {
+       "codigo": "marcha_no_lugar",
+       "duracao_s": 40
+      },
+      {
+       "codigo": "elevacao_bracos",
+       "repeticoes": 8
+      }
+     ]
+    },
+    {
+     "nome": "Treino A",
+     "exercicios": [
+      {
+       "codigo": "rotacao_ombros",
+       "series": 2,
+       "duracao_s": 30,
+       "descanso_s": 20
+      },
+      {
+       "codigo": "elevacao_bracos",
+       "series": 2,
+       "repeticoes": 8,
+       "descanso_s": 30
+      }
+     ]
+    },
+    {
+     "nome": "Treino B",
+     "voltas": 2,
+     "descanso_entre_voltas_s": 45,
+     "exercicios": [
+      {
+       "codigo": "marcha_no_lugar",
+       "duracao_s": 40
+      },
+      {
+       "codigo": "elevacao_bracos",
+       "repeticoes": 8
+      }
+     ]
+    },
+    {
+     "nome": "Treino A",
+     "exercicios": [
+      {
+       "codigo": "rotacao_ombros",
+       "series": 2,
+       "duracao_s": 30,
+       "descanso_s": 20
+      },
+      {
+       "codigo": "elevacao_bracos",
+       "series": 2,
+       "repeticoes": 8,
+       "descanso_s": 30
+      }
+     ]
+    },
+    {
+     "nome": "Treino B",
+     "voltas": 2,
+     "descanso_entre_voltas_s": 45,
+     "exercicios": [
+      {
+       "codigo": "marcha_no_lugar",
+       "duracao_s": 40
+      },
+      {
+       "codigo": "elevacao_bracos",
+       "repeticoes": 8
+      }
+     ]
+    },
+    {
+     "nome": "Treino A",
+     "exercicios": [
+      {
+       "codigo": "rotacao_ombros",
+       "series": 2,
+       "duracao_s": 30,
+       "descanso_s": 20
+      },
+      {
+       "codigo": "elevacao_bracos",
+       "series": 2,
+       "repeticoes": 8,
+       "descanso_s": 30
+      }
+     ]
+    },
+    {
+     "nome": "Treino B",
+     "voltas": 2,
+     "descanso_entre_voltas_s": 45,
+     "exercicios": [
+      {
+       "codigo": "marcha_no_lugar",
+       "duracao_s": 40
+      },
+      {
+       "codigo": "elevacao_bracos",
+       "repeticoes": 8
+      }
+     ]
+    },
+    {
+     "nome": "Treino A",
+     "exercicios": [
+      {
+       "codigo": "rotacao_ombros",
+       "series": 2,
+       "duracao_s": 30,
+       "descanso_s": 20
+      },
+      {
+       "codigo": "elevacao_bracos",
+       "series": 2,
+       "repeticoes": 8,
+       "descanso_s": 30
+      }
+     ]
+    },
+    {
+     "nome": "Treino B",
+     "voltas": 2,
+     "descanso_entre_voltas_s": 45,
+     "exercicios": [
+      {
+       "codigo": "marcha_no_lugar",
+       "duracao_s": 40
+      },
+      {
+       "codigo": "elevacao_bracos",
+       "repeticoes": 8
+      }
+     ]
+    },
+    {
+     "nome": "Treino A",
+     "exercicios": [
+      {
+       "codigo": "rotacao_ombros",
+       "series": 2,
+       "duracao_s": 30,
+       "descanso_s": 20
+      },
+      {
+       "codigo": "elevacao_bracos",
+       "series": 2,
+       "repeticoes": 8,
+       "descanso_s": 30
+      }
+     ]
+    },
+    {
+     "nome": "Treino B",
+     "voltas": 2,
+     "descanso_entre_voltas_s": 45,
+     "exercicios": [
+      {
+       "codigo": "marcha_no_lugar",
+       "duracao_s": 40
+      },
+      {
+       "codigo": "elevacao_bracos",
+       "repeticoes": 8
+      }
+     ]
+    },
+    {
+     "nome": "Treino A",
+     "exercicios": [
+      {
+       "codigo": "rotacao_ombros",
+       "series": 2,
+       "duracao_s": 30,
+       "descanso_s": 20
+      },
+      {
+       "codigo": "elevacao_bracos",
+       "series": 2,
+       "repeticoes": 8,
+       "descanso_s": 30
+      }
+     ]
+    },
+    {
+     "nome": "Treino B",
+     "voltas": 2,
+     "descanso_entre_voltas_s": 45,
+     "exercicios": [
+      {
+       "codigo": "marcha_no_lugar",
+       "duracao_s": 40
+      },
+      {
+       "codigo": "elevacao_bracos",
+       "repeticoes": 8
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

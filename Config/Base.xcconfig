@@ -1,0 +1,6 @@
+// Configuração compartilhada por todos os alvos.
+CODE_SIGN_STYLE = Automatic
+
+// Ajustes desta máquina, fora do Git (por exemplo, DEVELOPMENT_TEAM).
+// Veja Config/Local.xcconfig.example. Se o arquivo não existir, nada muda.
+#include? "Local.xcconfig"

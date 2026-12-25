@@ -1,0 +1,11 @@
+# Gerado pelo XcodeGen a partir de project.yml
+*.xcodeproj/
+# Xcode
+DerivedData/
+build/
+*.xcuserstate
+xcuserdata/
+.DS_Store
+
+# Ajustes locais de assinatura (Team ID), nunca no repositório
+Config/Local.xcconfig

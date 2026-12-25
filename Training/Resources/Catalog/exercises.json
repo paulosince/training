@@ -1,0 +1,23 @@
+{
+  "formato": 1,
+  "exercicios": [
+    {
+      "codigo": "elevacao_bracos",
+      "nome": "Elevação dos braços",
+      "tipo": "repeticoes",
+      "demonstracao": "elevacao_bracos.riv"
+    },
+    {
+      "codigo": "rotacao_ombros",
+      "nome": "Rotação dos ombros",
+      "tipo": "tempo",
+      "demonstracao": "rotacao_ombros.riv"
+    },
+    {
+      "codigo": "marcha_no_lugar",
+      "nome": "Marcha no lugar",
+      "tipo": "tempo",
+      "demonstracao": "marcha_no_lugar.riv"
+    }
+  ]
+}
