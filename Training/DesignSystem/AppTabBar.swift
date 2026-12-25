@@ -6,6 +6,7 @@ import SwiftUI
 struct AppTabBar: View {
     @Binding var selection: AppTab
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(AppState.self) private var appState
 
     var body: some View {
         HStack(spacing: 0) {
@@ -17,13 +18,13 @@ struct AppTabBar: View {
         .padding(.bottom, 2)
         .background(.bar, ignoresSafeAreaEdges: .bottom)
         .overlay(alignment: .top) { Divider() }
-        .sensoryFeedback(.selection, trigger: selection)
+        .onChange(of: selection) { appState.feedback.selection() }
     }
 
     private func button(for tab: AppTab) -> some View {
         let isSelected = tab == selection
         return Button {
-            withAnimation(reduceMotion ? nil : .spring(duration: 0.4, bounce: 0.1)) {
+            withAnimation(reduceMotion ? nil : Motion.glide) {
                 selection = tab
             }
         } label: {
@@ -47,4 +48,5 @@ struct AppTabBar: View {
 
 #Preview {
     AppTabBar(selection: .constant(.workout))
+        .environment(AppState(isShowingSplash: false))
 }

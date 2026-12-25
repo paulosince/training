@@ -7,6 +7,11 @@ struct JourneyHeader: View {
     let streak: Int
     let freezesAvailable: Int
     let freezesTotal: Int
+    var recovery: RecoveryWindow? = nil
+    var calendar: Calendar = .current
+
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var bob = false
 
     var body: some View {
         ZStack {
@@ -20,7 +25,12 @@ struct JourneyHeader: View {
                 .resizable()
                 .scaledToFit()
                 .frame(width: 92, height: 92)
+                .offset(y: bob ? -3 : 3)
                 .accessibilityLabel("Capivara treinadora")
+        }
+        .onAppear {
+            guard !reduceMotion else { return }
+            withAnimation(.easeInOut(duration: 1.6).repeatForever(autoreverses: true)) { bob = true }
         }
         .padding(.horizontal, 20)
         .padding(.vertical, 10)
@@ -42,9 +52,27 @@ struct JourneyHeader: View {
             Text(streak == 1 ? "treino seguido" : "treinos seguidos")
                 .font(.footnote.weight(.semibold))
                 .foregroundStyle(.secondary)
+            if let recovery {
+                Text("Recupere \(recovery.lostStreak) até \(recovery.deadline.date(in: calendar).formatted(.dateTime.day().month(.abbreviated)))")
+                    .font(.caption2.weight(.bold))
+                    .foregroundStyle(.orange)
+                    .padding(.top, 6)
+            }
         }
+        .contentTransition(.numericText())
+        .animation(Motion.animation(Motion.bouncy, reduceMotion: reduceMotion), value: streak)
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel(streak == 1 ? "1 treino seguido" : "\(streak) treinos seguidos")
+        .accessibilityLabel(accessibilityText)
+    }
+}
+
+extension JourneyHeader {
+    fileprivate var accessibilityText: String {
+        var text = streak == 1 ? "1 treino seguido" : "\(streak) treinos seguidos"
+        if let recovery {
+            text += ". Dá para recuperar a sequência de \(recovery.lostStreak) até \(recovery.deadline.date(in: calendar).formatted(.dateTime.day().month(.wide)))"
+        }
+        return text
     }
 }
 

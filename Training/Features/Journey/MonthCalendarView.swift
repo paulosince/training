@@ -86,11 +86,29 @@ struct DayCell: View {
     let calendar: Calendar
 
     var body: some View {
-        Text("\(day.day)")
-            .font(.callout.weight(isDone || isToday ? .bold : .regular))
-            .monospacedDigit()
-            .foregroundStyle(foreground)
+        ZStack {
+            if case .frozen = status {
+                Image(systemName: "snowflake")
+                    .font(.caption.weight(.bold))
+                    .foregroundStyle(.cyan)
+            } else {
+                Text("\(day.day)")
+                    .font(.callout.weight(isDone || isToday ? .bold : .regular))
+                    .monospacedDigit()
+                    .foregroundStyle(foreground)
+            }
+        }
             .frame(maxWidth: .infinity, minHeight: 40)
+            .overlay(alignment: .topTrailing) {
+                if case .workout(let workout) = status, workout.count > 1 {
+                    Text("\(workout.count)×")
+                        .font(.system(size: 9, weight: .heavy, design: .rounded))
+                        .foregroundStyle(.white)
+                        .padding(.horizontal, 3)
+                        .background(Capsule().fill(Color.orange))
+                        .offset(x: 2, y: -3)
+                }
+            }
             .background(RoundedRectangle(cornerRadius: 10, style: .continuous).fill(fill))
             .overlay {
                 if isToday {
@@ -113,6 +131,8 @@ struct DayCell: View {
             workout.isDone ? PhasePalette.vibrant(workout.phaseIndex) : PhasePalette.soft(workout.phaseIndex)
         case .missed:
             Color.secondary.opacity(0.12)
+        case .frozen:
+            Color.cyan.opacity(0.18)
         case .rest, .none:
             .clear
         }
@@ -131,9 +151,10 @@ struct DayCell: View {
         let today = isToday ? ", hoje" : ""
         switch status {
         case .workout(let workout):
-            let state = workout.isDone ? "feito" : "pendente"
+            let state = workout.isDone ? (workout.count > 1 ? "\(workout.count) treinos feitos" : "feito") : "pendente"
             return "\(date)\(today), \(workout.workoutName), \(workout.phaseName), \(state)"
         case .missed: return "\(date)\(today), treino não feito"
+        case .frozen: return "\(date)\(today), congelamento usado"
         case .rest: return "\(date)\(today), descanso"
         case .none: return "\(date)\(today)"
         }

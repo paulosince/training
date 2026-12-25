@@ -1,7 +1,7 @@
 import Foundation
 
 /// Um dia do calendário, sem hora. Datas seguem o fuso local do aparelho.
-struct Day: Hashable, Comparable {
+struct Day: Hashable, Comparable, Codable {
     let year: Int
     let month: Int
     let day: Int

@@ -71,19 +71,17 @@ Registro anterior, mantido como histórico:
 
 ## 6. Dados e integrações
 
-Decisões:
-- Login Google.
-- Neon como persistência.
-- Possibilidade de elaborar treinos em conjunto no ChatGPT e cadastrá-los no Neon.
-- Testar a API a partir do ChatGPT quando a infraestrutura estiver disponível.
-- Integração com IA para o treinador conversacional.
-- Demonstrações dos exercícios em arquivos `.riv` (Rive), referenciados pelo catálogo de exercícios (25/12/2026).
+Decisões de 25/12/2026:
+- Sem login.
+- Sem Neon e sem servidor: tudo fica no aparelho.
+- Sem integração com OpenAI no app. A IA elabora o treino fora do aplicativo e o usuário envia o arquivo por upload (`TRAINING_FORMAT.md`).
+- Demonstrações dos exercícios em arquivos `.riv` (Rive), referenciados pelo catálogo de exercícios.
 
-Propostas técnicas a validar:
-- SwiftUI para interface nativa e SwiftData para persistência local, se adequado.
-- Backend intermediário seguro (Cloudflare Workers como candidato) para Neon e OpenAI API.
-- Avaliar Sign in with Apple conforme requisitos aplicáveis à distribuição.
-- Sincronização offline e estratégia de resolução de conflitos.
+Registro anterior, substituído pelas decisões acima: login Google, Neon como persistência, cadastro de treinos do ChatGPT no Neon e integração com IA para o treinador conversacional.
+
+Implementação atual:
+- Dados guardados num arquivo JSON no próprio iPhone (Application Support), com proteção de arquivo do sistema. Apagar o app apaga os dados.
+- Sem sincronização entre aparelhos e sem backup próprio do app.
 - Rive como possibilidade também para animações do personagem.
 
 Não expor credenciais, tokens ou strings de conexão no aplicativo ou no GitHub. O repositório é público. Não registrar dados pessoais de saúde, conversas privadas ou treinos individualizados sensíveis em arquivos públicos.
@@ -105,8 +103,8 @@ Não expor credenciais, tokens ou strings de conexão no aplicativo ou no GitHub
 2. Fundação mínima SwiftUI, navegação e componentes compartilhados.
 3. Jornada e calendário.
 4. Execução do treino e máquina de estados.
-5. Persistência e API Neon.
-6. Autenticação.
+5. Persistência local no aparelho.
+6. Perfil: dias de descanso, planos enviados e preferências.
 7. Personal contextual, após retomar a definição da interface.
 8. Polimento, acessibilidade e testes.
 
@@ -116,7 +114,8 @@ A primeira entrega deve permanecer básica e simples. Não ampliar o escopo sem 
 
 - Repositório: paulosince/training.
 - README inicial registrado no commit 10f2eb612694bbff2040d8181052383324f7d151.
-- Identidade conceitual escolhida; imagens ainda pendentes.
-- Jornada e execução aprovadas como protótipos de interface.
-- Chat adiado.
-- Código Swift, infraestrutura, autenticação, integração Neon/OpenAI e builds ainda não implementados ou verificados.
+- Capivara: proposta 2 (com braços e sorriso) no ícone e na splash, aguardando aprovação como referência canônica.
+- Implementado no PR #1, ainda em revisão: abas que deslizam, Jornada com dados reais, execução do treino, upload com validação e versões, sequência, congelamentos, recuperação e Perfil.
+- Demonstrações: o app toca `.riv` pelo runtime do Rive quando o arquivo existe; até lá mostra um substituto provisório. Nenhum `.riv` foi produzido.
+- Chat e personal contextual adiados.
+- Builds e testes rodam no GitHub Actions a cada push.

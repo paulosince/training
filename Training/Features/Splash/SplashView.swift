@@ -22,7 +22,7 @@ struct SplashView: View {
         .accessibilityIdentifier("splash")
         .onAppear {
             guard !reduceMotion else { return }
-            withAnimation(.spring(duration: 0.6, bounce: 0.35)) { appeared = true }
+            withAnimation(Motion.bouncy) { appeared = true }
         }
     }
 }

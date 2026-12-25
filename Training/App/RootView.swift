@@ -3,6 +3,7 @@ import SwiftUI
 struct RootView: View {
     @Environment(AppState.self) private var appState
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.scenePhase) private var scenePhase
 
     /// Tempo que a splash fica visível antes de sair.
     static let splashDuration: Duration = .milliseconds(1200)
@@ -24,13 +25,16 @@ struct RootView: View {
                     .zIndex(1)
             }
         }
+        .onChange(of: scenePhase) { _, phase in
+            if phase == .active { appState.refresh() }
+        }
         .task {
             // A espera roda uma vez, na raiz. Mesmo se for cancelada,
             // a splash sai, para o app nunca ficar preso nela.
             if appState.isShowingSplash {
                 try? await Task.sleep(for: Self.splashDuration)
             }
-            withAnimation(reduceMotion ? nil : .easeOut(duration: 0.35)) {
+            withAnimation(Motion.animation(Motion.fade, reduceMotion: reduceMotion)) {
                 appState.finishSplash()
             }
         }

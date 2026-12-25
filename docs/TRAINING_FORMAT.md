@@ -170,11 +170,17 @@ Propostas a validar:
 - O app valida o arquivo antes de guardar. Se faltar campo obrigatório, se um código não existir no catálogo ou se `repeticoes`/`duracao_s` não combinar com o tipo do exercício, o upload é recusado com uma mensagem clara e nada é alterado.
 - A versão nova começa pelo primeiro treino da primeira fase, no próximo dia que não for de descanso.
 
-## 5. Questões abertas
+## 5. Implementação
+
+- O catálogo fica em `Training/Resources/Catalog/exercises.json`. Os `.riv` entram ao lado, no app, com o nome indicado em `demonstracao`.
+- A validação do upload segue a proposta da seção 4: campos obrigatórios, códigos do catálogo, `repeticoes` ou `duracao_s` conforme o tipo, e números positivos. Qualquer problema recusa o arquivo e nada muda.
+- O plano novo começa no dia do envio, se for dia de treino, ou no próximo dia de treino.
+- O app traz um plano de exemplo (`SamplePlan.json`) com os treinos A e B da seção 2.3, só para experimentar.
+
+## 6. Questões abertas
 
 - Se uma fase pode repetir uma sequência curta de treinos várias vezes, em vez de listar cada treino.
 - Como registrar no catálogo que uma demonstração passou pela revisão técnica.
-- Onde o catálogo fica no repositório, a definir quando houver código.
 - Como o usuário consulta ou volta a uma versão anterior do plano.
 
 Não registrar neste repositório público planos individualizados, dados pessoais de saúde ou informações que identifiquem o usuário.
