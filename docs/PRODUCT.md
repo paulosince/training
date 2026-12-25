@@ -24,10 +24,11 @@ Direção proposta, ainda não aprovada: explorar acessórios esportivos simples
 - Header dinâmico, sem título fixo; streak em destaque, grande, lúdico e alinhado à esquerda.
 - Treinador animado, exercitando-se no centro do header.
 - Indicadores de congelamento disponíveis.
-- Três congelamentos renovados semanalmente, para dias perdidos.
-- Caso o streak seja zerado, possibilidade de recuperá-lo mediante duplicação do esforço uma única vez. A operacionalização precisa ser segura: não duplicar automaticamente carga ou intensidade física. A regra concreta depende de definição posterior.
-- Nomes, duração e conteúdo das fases serão definidos com os treinos. Os nomes Despertar, Fundação, Construção, Evolução, Consolidação e Autonomia foram ilustrativos, não definitivos.
-- Dia da renovação semanal, fuso horário, tratamento de dias de descanso e janela de recuperação permanecem abertos.
+- Três congelamentos renovados semanalmente, aos domingos, para dias perdidos.
+- Caso o streak seja zerado, possibilidade de recuperá-lo uma única vez fazendo dois treinos no mesmo dia, com intervalo mínimo de 4 horas entre eles. O prazo para a recuperação é de 1 semana. Não duplicar automaticamente carga ou intensidade dentro de um mesmo treino.
+- Nomes, duração e conteúdo das fases são definidos pelo próprio treino. Os nomes Despertar, Fundação, Construção, Evolução, Consolidação e Autonomia foram ilustrativos, não definitivos.
+- Dias de descanso são estabelecidos pelo usuário no Perfil.
+- Datas e horários seguem o fuso local do aparelho.
 
 ## 4. Execução do treino — tela aprovada
 
@@ -54,7 +55,13 @@ Comportamento aprovado como direção de interface:
 
 O protótipo apresentado era ilustrativo. Não há detecção automática de movimentos aprovada. A contagem manual foi demonstrada; o mecanismo definitivo de registro de repetições permanece aberto. As demonstrações devem ser tecnicamente revisadas antes do uso real.
 
-## 5. Personal trainer — funcionalidade prevista, interface em aberto
+## 5. Navegação e personal trainer
+
+Decisão de 25/12/2026: o aplicativo terá três abas, Jornada, Treino e Perfil. A tela de personal fica fora por enquanto. Ainda em aberto: se o botão de dúvidas da execução do treino permanece.
+
+Treinos: a ideia é que uma IA elabore o treino fora do aplicativo e o usuário envie o arquivo resultante ao app por upload. O formato desse arquivo ainda será definido.
+
+Registro anterior, mantido como histórico:
 
 - Conversa contextual para dúvidas no treino, mudanças de treino e congelamentos.
 - Não manter uma aba permanente de chat.
@@ -102,7 +109,7 @@ Não expor credenciais, tokens ou strings de conexão no aplicativo ou no GitHub
 7. Personal contextual, após retomar a definição da interface.
 8. Polimento, acessibilidade e testes.
 
-A primeira entrega deve permanecer básica e simples. Não ampliar o escopo sem aprovação. A navegação definitiva, incluindo eventual tela de progresso, ainda não foi aprovada.
+A primeira entrega deve permanecer básica e simples. Não ampliar o escopo sem aprovação. Navegação aprovada em 25/12/2026: Jornada, Treino e Perfil, sem aba de progresso nem de personal.
 
 ## 9. Estado verificável
 
