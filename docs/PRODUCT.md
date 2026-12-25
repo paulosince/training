@@ -59,7 +59,7 @@ O protótipo apresentado era ilustrativo. Não há detecção automática de mov
 
 Decisão de 25/12/2026: o aplicativo terá três abas, Jornada, Treino e Perfil. A tela de personal fica fora por enquanto. Ainda em aberto: se o botão de dúvidas da execução do treino permanece.
 
-Treinos: a ideia é que uma IA elabore o treino fora do aplicativo e o usuário envie o arquivo resultante ao app por upload. O formato desse arquivo ainda será definido.
+Treinos: a ideia é que uma IA elabore o treino fora do aplicativo e o usuário envie o arquivo resultante ao app por upload. O formato desse arquivo e do catálogo de exercícios está em [`TRAINING_FORMAT.md`](TRAINING_FORMAT.md).
 
 Registro anterior, mantido como histórico:
 
