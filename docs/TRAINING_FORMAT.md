@@ -7,7 +7,8 @@ Registro de decisões de 25/12/2026, atualizado em 01/01/2027 para a PWA. Os exe
 Decisões aprovadas:
 - Uma IA (ChatGPT ou Claude) elabora o treino fora do aplicativo e grava o plano direto no banco do Neon, na tabela `treino.planos`. O passo a passo está em [`COMO_SUBIR_UM_TREINO.md`](COMO_SUBIR_UM_TREINO.md).
 - O plano é um JSON, guardado na coluna `conteudo`.
-- O plano só cita o código de cada exercício. Nome, tipo (tempo ou repetições) e dica vêm do catálogo, na tabela `treino.exercicios`. Os desenhos de cada código ficam no app, em `js/dominio/figuras.js`.
+- O plano só cita o código de cada exercício. Nome, tipo (tempo ou repetições), grupo, equipamento e dica vêm do catálogo, na tabela `treino.exercicios`. As imagens de cada código ficam em `imagens/exercicios/`.
+- O modelo para as IAs, com exemplo, JSON Schema e catálogo, está em [`modelos/`](../modelos/README.md).
 
 ## 2. Plano de treino
 
@@ -24,7 +25,7 @@ Decisões aprovadas:
 
 ### 2.2 Campos
 
-Proposta a validar: os nomes dos campos abaixo, a língua das chaves (português sem acentos), as unidades e o campo de versão do formato.
+As regras exatas estão em [`modelos/treino.schema.json`](../modelos/treino.schema.json), gerado a partir do catálogo, e o banco confere as mesmas.
 
 Plano:
 
@@ -98,9 +99,9 @@ Uma fase com dois treinos curtos. Os valores servem só para mostrar o formato.
 
 ## 3. Catálogo de exercícios
 
-- O catálogo é a tabela `treino.exercicios` (código, nome, tipo e dica). A carga inicial está em `banco/002_exercicios.sql`.
+- O catálogo se edita num só lugar: `banco/catalogo.json` (código, nome, tipo, grupo, equipamento e dica). Depois, `node ferramentas/gerar-catalogo.mjs` gera a carga do banco (`banco/002_exercicios.sql`), o catálogo e o schema em `modelos/` e as imagens provisórias que faltarem.
 - Códigos em minúsculas, sem acentos, com `_` entre palavras. Um código publicado não muda de significado nem é reaproveitado, para planos antigos continuarem válidos.
-- Cada código tem de 1 a 3 desenhos no app (`js/dominio/figuras.js`). Um exercício novo pode entrar direto no banco; enquanto não ganhar desenho, o app mostra um boneco genérico.
+- Cada código tem de 1 a 3 imagens, listadas em `imagens/exercicios/lista.json`. Como trocar está em [`imagens/exercicios/LEIA-ME.md`](../imagens/exercicios/LEIA-ME.md). Um exercício novo pode entrar direto no banco; enquanto não tiver imagem, o app mostra um boneco genérico.
 - As demonstrações precisam de revisão técnica antes do uso real.
 
 ## 4. Plano novo

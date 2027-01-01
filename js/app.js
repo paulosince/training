@@ -10,6 +10,8 @@ import {
   carregarDoAparelho, dadosAtuais, ouvirDados, situacaoAtual, sincronizar, esquecerDados, sairDaConta,
 } from './dados/sincronizacao.js';
 import { sessaoGuardada } from './dados/autenticacao.js';
+import { guardarImagens } from './componentes/figura-exercicio.js';
+import { codigosDosPlanos } from './dominio/plano.js';
 
 const raiz = document.getElementById('app');
 const aviso = h('div', { class: 'aviso', role: 'status', 'aria-live': 'polite' });
@@ -61,6 +63,7 @@ async function depoisDeEntrar(sessao) {
 export async function iniciar() {
   ouvirDados((dados, situacao) => {
     loja.set({ dados, situacao });
+    guardarImagens(codigosDosPlanos(dados.planos));
     tela?.atualizar?.(loja.get());
     mostrarAviso(situacao);
   });

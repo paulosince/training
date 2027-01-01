@@ -6,7 +6,7 @@ O treino da família, um dia depois do outro. É um app web instalável (PWA): a
 
 - **Perfis da família:** ao abrir, aparece uma fotinha para cada pessoa cadastrada, como no Windows. Dá para cadastrar mais pessoas, com nome, cor e foto.
 - **Calendário:** rolagem vertical sem fim, para o passado e para o futuro. Mostra a sequência de dias (streak), os dias feitos, os congelados, os de descanso e o fundo colorido da fase em que cada dia cai.
-- **Treino:** o treino do dia, com desenhos de como fazer cada exercício (1 a 3 posições), um toque para cada série feita e cronômetro para os exercícios por tempo.
+- **Treino:** o treino do dia, com 1 a 3 imagens de como fazer cada exercício (pode ser GIF ou vídeo curto), um toque para cada série feita e cronômetro para os exercícios por tempo.
 - **Perfil:** dias de descanso de cada pessoa, tema claro, escuro ou o do aparelho, pessoas da família, convite para outra pessoa e saída da conta.
 - **Sem internet:** o app abre e funciona sem internet. O que for feito fica guardado no aparelho e sobe para o banco quando a conexão voltar.
 - **Movimento:** nada surge nem some do nada. Telas deslizam, a pílula da barra de abas acompanha o dedo, séries se enchem de cor e cartões feitos se recolhem. Com "reduzir movimento" ligado no aparelho, as animações ficam curtas.
@@ -15,7 +15,7 @@ As regras de sequência, congelamento e recuperação estão em [`docs/PRODUCT.m
 
 ## Como subir um plano de treino
 
-Os planos entram direto no banco do Neon, montados com o ChatGPT ou o Claude. O passo a passo, com o texto para colar na conversa, está em [`docs/COMO_SUBIR_UM_TREINO.md`](docs/COMO_SUBIR_UM_TREINO.md). O formato do plano está em [`docs/TRAINING_FORMAT.md`](docs/TRAINING_FORMAT.md).
+Os planos entram direto no banco do Neon, montados com o ChatGPT ou o Claude. O passo a passo, com o texto para colar na conversa, está em [`docs/COMO_SUBIR_UM_TREINO.md`](docs/COMO_SUBIR_UM_TREINO.md). O modelo para qualquer IA montar um plano, com exemplo, regras e o catálogo de exercícios, está em [`modelos/`](modelos/README.md). As imagens dos exercícios ficam em [`imagens/exercicios/`](imagens/exercicios/LEIA-ME.md) e podem ser trocadas por fotos, GIFs, WebP animados ou vídeos curtos.
 
 ## Como é feito
 

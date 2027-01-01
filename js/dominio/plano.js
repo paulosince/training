@@ -22,6 +22,19 @@ export function filaDeTreinos(conteudo) {
  * Exercícios de um treino prontos para a tela: as voltas de um circuito
  * viram séries a mais do mesmo exercício.
  */
+/** Códigos de exercício usados em qualquer um dos planos. */
+export function codigosDosPlanos(planos) {
+  const codigos = new Set();
+  for (const { conteudo } of planos ?? []) {
+    for (const fase of conteudo?.fases ?? []) {
+      for (const treino of fase.treinos ?? []) {
+        for (const ex of treino.exercicios ?? []) codigos.add(ex.codigo);
+      }
+    }
+  }
+  return codigos;
+}
+
 export function exerciciosDoTreino(treino, catalogo) {
   const voltas = Math.max(1, treino.voltas ?? 1);
   return (treino.exercicios ?? []).map((item, indice) => {
