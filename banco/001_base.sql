@@ -7,8 +7,8 @@
 -- - As tabelas ficam no esquema `treino`, que a Data API não expõe.
 -- - O app só chama as funções do esquema `public` (via /rpc), todas
 --   SECURITY DEFINER, e cada uma confere o token do aparelho.
--- - O token do aparelho nasce no login Google (abrir_sessao) e dura até
---   alguém sair. Assim o app não depende de cookie de terceiros, que o
+-- - O token do aparelho nasce no login por e-mail e senha (abrir_sessao) e
+--   dura até alguém sair. Assim o app não depende de cookie de terceiros, que o
 --   Safari do iPhone bloqueia.
 
 create extension if not exists pgcrypto;
@@ -22,7 +22,8 @@ create table treino.familias (
   criada_em timestamptz not null default now()
 );
 
--- Contas Google liberadas por e-mail para uma família (preenchida direto no banco).
+-- E-mails liberados para uma família (preenchida direto no banco). Só valem
+-- depois que a pessoa confirma o e-mail com o código.
 create table treino.emails_autorizados (
   email text primary key check (email = lower(email)),
   familia_id uuid not null references treino.familias(id) on delete cascade
@@ -218,7 +219,7 @@ end $$;
 
 -- API do app (Data API: POST /rpc/<nome>) ----------------------------------
 
--- Chamada logo depois do login Google, com o JWT do usuário.
+-- Chamada logo depois do login, com o JWT do usuário.
 create function public.abrir_sessao(p_aparelho text default null) returns jsonb
 language plpgsql security definer set search_path = treino, public as $$
 declare
@@ -230,7 +231,10 @@ begin
   if uid is null then
     raise exception 'login_necessario' using errcode = '28000';
   end if;
-  select familia_id into fam from emails_autorizados where email = mail;
+  -- O e-mail só libera a família depois de confirmado com o código enviado a ele.
+  if coalesce((auth.jwt() ->> 'emailVerified')::boolean, false) then
+    select familia_id into fam from emails_autorizados where email = mail;
+  end if;
   insert into contas (usuario_id, email, familia_id) values (uid, mail, fam)
   on conflict (usuario_id) do update
     set email = excluded.email,

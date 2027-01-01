@@ -1,17 +1,20 @@
 /* ---------- Entrar ---------- */
-.tela-entrar { padding: calc(24px + var(--seguro-topo)) 28px calc(40px + var(--seguro-baixo)); align-items: center; }
-.entrar-marca { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px; text-align: center; }
+.tela-entrar { padding: calc(24px + var(--seguro-topo)) 24px calc(24px + var(--seguro-baixo)); align-items: center; overflow-y: auto; }
+.entrar-marca { flex: 1; min-height: 220px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; text-align: center; }
 .entrar-marca h1 { font-size: 52px; font-weight: 800; letter-spacing: -0.03em; }
 .entrar-marca p { color: var(--texto-2); font-size: 18px; max-width: 270px; line-height: 1.45; }
 .entrar-bolinhas { display: flex; gap: 10px; }
 .entrar-bolinhas span { width: 28px; height: 28px; border-radius: 50%; background: var(--c); }
 .entrar-bolinhas .vazia { background: none; box-shadow: inset 0 0 0 3px var(--texto); }
 .entrar-acoes { width: 100%; max-width: 420px; display: flex; flex-direction: column; gap: 12px; }
-.google-g {
-  width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center;
-  box-shadow: inset 0 0 0 2px currentColor; font-weight: 800; font-size: 13px;
-}
-.entrar-erro { color: var(--cor-0); text-align: center; min-height: 1.4em; font-size: 14px; }
+.entrar-caixa { overflow: hidden; }
+.entrar-form { display: flex; flex-direction: column; gap: 14px; }
+.entrar-form h2 { font-size: 26px; font-weight: 800; }
+.entrar-explicacao { color: var(--texto-2); font-size: 15px; line-height: 1.45; }
+.entrar-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 4px 16px; }
+.entrar-erro, .entrar-info { text-align: center; min-height: 1.4em; font-size: 14px; }
+.entrar-erro { color: var(--cor-0); }
+.entrar-info { color: var(--texto-2); }
 .entrar-nota { color: var(--texto-2); text-align: center; font-size: 13px; }
 
 /* ---------- Convite ---------- */

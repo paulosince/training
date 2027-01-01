@@ -9,7 +9,7 @@ import { telaPrincipal } from './telas/principal.js';
 import {
   carregarDoAparelho, dadosAtuais, ouvirDados, situacaoAtual, sincronizar, esquecerDados, sairDaConta,
 } from './dados/sincronizacao.js';
-import { concluirLogin, sessaoGuardada, voltandoDoLogin } from './dados/autenticacao.js';
+import { sessaoGuardada } from './dados/autenticacao.js';
 
 const raiz = document.getElementById('app');
 const aviso = h('div', { class: 'aviso', role: 'status', 'aria-live': 'polite' });
@@ -27,7 +27,7 @@ async function mostrar(nova, direcao = 'frente') {
 }
 
 const ir = {
-  entrar: (opcoes) => mostrar(telaEntrar(opcoes), 'tras'),
+  entrar: (opcoes = {}) => mostrar(telaEntrar({ ...opcoes, aoEntrar: depoisDeEntrar }), 'tras'),
   convite: () => mostrar(telaConvite({ ir }), 'frente'),
   perfis: () => mostrar(telaPerfis({ loja, ir }), tela?.pessoaId ? 'tras' : 'cima'),
   principal: (pessoaId) => {
@@ -52,6 +52,12 @@ async function tratarErroDeSessao(erro) {
   }
 }
 
+async function depoisDeEntrar(sessao) {
+  if (!sessao.temFamilia) return ir.convite();
+  await sincronizar().catch(tratarErroDeSessao);
+  return ir.perfis();
+}
+
 export async function iniciar() {
   ouvirDados((dados, situacao) => {
     loja.set({ dados, situacao });
@@ -60,22 +66,12 @@ export async function iniciar() {
   });
   await carregarDoAparelho();
 
-  if (voltandoDoLogin()) {
-    await mostrar(telaEntrar({ ocupado: true }), 'cima');
-    try {
-      // Um login novo nunca herda dados de outra conta que usou o aparelho.
-      await esquecerDados();
-      const sessao = await concluirLogin();
-      if (!sessao.temFamilia) return ir.convite();
-      await sincronizar();
-      return ir.perfis();
-    } catch (erro) {
-      return ir.entrar({ mensagem: erro.message });
-    }
-  }
-
   const sessao = await sessaoGuardada();
-  if (!sessao) return mostrar(telaEntrar(), 'cima');
+  if (!sessao) {
+    // Um login novo nunca herda dados de outra conta que usou o aparelho.
+    await esquecerDados();
+    return mostrar(telaEntrar({ aoEntrar: depoisDeEntrar }), 'cima');
+  }
   if (!sessao.temFamilia) return ir.convite();
   await mostrar(telaPerfis({ loja, ir }), 'cima');
   sincronizar().catch(tratarErroDeSessao);

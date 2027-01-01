@@ -7,7 +7,7 @@ O treino da família, um dia depois do outro. É um app web instalável (PWA): a
 - **Perfis da família:** ao abrir, aparece uma fotinha para cada pessoa cadastrada, como no Windows. Dá para cadastrar mais pessoas, com nome, cor e foto.
 - **Calendário:** rolagem vertical sem fim, para o passado e para o futuro. Mostra a sequência de dias (streak), os dias feitos, os congelados, os de descanso e o fundo colorido da fase em que cada dia cai.
 - **Treino:** o treino do dia, com desenhos de como fazer cada exercício (1 a 3 posições), um toque para cada série feita e cronômetro para os exercícios por tempo.
-- **Perfil:** dias de descanso de cada pessoa, tema claro, escuro ou o do aparelho, pessoas da família, convite para outra conta Google e saída da conta.
+- **Perfil:** dias de descanso de cada pessoa, tema claro, escuro ou o do aparelho, pessoas da família, convite para outra pessoa e saída da conta.
 - **Sem internet:** o app abre e funciona sem internet. O que for feito fica guardado no aparelho e sobe para o banco quando a conexão voltar.
 - **Movimento:** nada surge nem some do nada. Telas deslizam, a pílula da barra de abas acompanha o dedo, séries se enchem de cor e cartões feitos se recolhem. Com "reduzir movimento" ligado no aparelho, as animações ficam curtas.
 
@@ -27,7 +27,7 @@ Os planos entram direto no banco do Neon, montados com o ChatGPT ou o Claude. O 
   - `js/telas/`: cada tela e cada aba.
 - **CSS** em `css/`: `temas.css` tem as cores dos dois temas; as telas só usam variáveis.
 - **Banco:** Neon Postgres. O esquema e as funções estão em `banco/`. As tabelas ficam fora do alcance da internet; o app só chama funções que conferem o token do aparelho.
-- **Login:** Google, pelo Neon Auth. Depois do login, o aparelho recebe um token próprio, guardado nele, e não depende de cookie de terceiros (o Safari do iPhone bloqueia esses cookies).
+- **Login:** e-mail e senha, pelo Neon Auth. Quem cria a conta confirma o e-mail com um código de 6 dígitos, e também dá para trocar a senha com um código. Depois do login, o aparelho recebe um token próprio, guardado nele, e não depende de cookie de terceiros (o Safari do iPhone bloqueia esses cookies).
 - **Fontes:** Bricolage Grotesque e Figtree, incluídas em `fontes/` (licença SIL Open Font License).
 
 ## Rodar no computador
@@ -36,7 +36,7 @@ Os planos entram direto no banco do Neon, montados com o ChatGPT ou o Claude. O 
 python3 -m http.server 8080
 ```
 
-Abra `http://localhost:8080`. O login com Google só funciona nos endereços liberados no Neon Auth.
+Abra `http://localhost:8080`. O login só funciona nos endereços liberados no Neon Auth (o `localhost` está liberado).
 
 ## Testes
 

@@ -12,11 +12,11 @@ Ajudar a família a manter uma rotina de exercícios sem máquinas nem equipamen
 - Separação de responsabilidades, sem repetição de código.
 - Funciona sem internet: o app fica guardado no aparelho e os registros sobem quando a conexão voltar.
 - Tema claro e escuro, escolhido à mão ou seguindo o aparelho.
-- Login com Google. Dados no Neon.
+- Login com e-mail e senha (decisão de 01/01/2027, no lugar do Google). O e-mail é confirmado com um código na criação da conta. Dados no Neon.
 
 ## 3. Família e perfis
 
-- Uma conta Google da família entra uma vez por aparelho. Outra conta Google entra na mesma família com um código de convite gerado na aba Perfil.
+- Uma conta da família entra uma vez por aparelho. Outra conta entra na mesma família com um código de convite gerado na aba Perfil.
 - Ao abrir o app, aparece uma fotinha para cada pessoa cadastrada, como na escolha de usuário do Windows.
 - Cada pessoa tem nome, cor, foto, dias de descanso, plano de treino e sequência próprios.
 

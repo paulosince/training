@@ -44,7 +44,7 @@ export function abaPerfil({ ir }) {
       const codigo = await criarConvite();
       caixa.replaceChildren(
         h('h2', {}, 'Convidar alguém da família'),
-        h('p', {}, 'A pessoa entra com a conta Google dela e digita este código. Ele vale por 7 dias e serve uma vez.'),
+        h('p', {}, 'A pessoa cria a conta dela no app, com e-mail e senha, e digita este código. Ele vale por 7 dias e serve uma vez.'),
         h('p', { class: 'codigo-convite', 'aria-label': `Código ${codigo.split('').join(' ')}` }, codigo));
     } catch (erro) {
       caixa.replaceChildren(h('h2', {}, 'Sem internet'), h('p', {}, 'O convite precisa de internet. Tente de novo quando conectar.'));
@@ -71,10 +71,10 @@ export function abaPerfil({ ir }) {
     h('section', { class: 'cartao' },
       h('h2', { class: 'cartao-titulo' }, 'Pessoas da família'),
       listaPessoas,
-      h('button', { class: 'botao botao-linha botao-largo', type: 'button', onclick: convidar }, 'Convidar outra conta Google')),
+      h('button', { class: 'botao botao-linha botao-largo', type: 'button', onclick: convidar }, 'Convidar outra pessoa')),
     h('div', { class: 'perfil-acoes' },
       h('button', { class: 'botao botao-largo', type: 'button', onclick: () => ir.perfis() }, 'Trocar de perfil'),
-      h('button', { class: 'botao botao-texto', type: 'button', onclick: sairComCuidado }, 'Sair da conta Google'),
+      h('button', { class: 'botao botao-texto', type: 'button', onclick: sairComCuidado }, 'Sair da conta'),
       estadoSync));
 
   return {
