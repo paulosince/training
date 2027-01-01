@@ -43,20 +43,39 @@ export function editarPessoa(pessoa, { ordem = 0, aoSalvar } = {}) {
     rascunho.nome = nome.value;
     atualizarAvatar(previa, rascunho);
   });
+  const rotuloFoto = h('span', {});
+  const removerFoto = h('button', { class: 'botao botao-texto', type: 'button', onclick: () => {
+    rascunho.foto = null;
+    arquivo.value = '';
+    mostrarFoto();
+  } }, 'Remover foto');
+  function mostrarFoto() {
+    atualizarAvatar(previa, rascunho);
+    rotuloFoto.textContent = rascunho.foto ? 'Trocar foto' : 'Escolher foto';
+    removerFoto.hidden = !rascunho.foto;
+  }
   arquivo.addEventListener('change', async () => {
     if (!arquivo.files?.[0]) return;
-    rascunho.foto = await reduzirFoto(arquivo.files[0]);
-    atualizarAvatar(previa, rascunho);
+    try {
+      rascunho.foto = await reduzirFoto(arquivo.files[0]);
+    } catch {
+      rotuloFoto.textContent = 'Essa imagem não abriu. Tente outra.';
+      return;
+    }
+    mostrarFoto();
   });
+  mostrarFoto();
 
   const formulario = h('form', { class: 'editar-pessoa' },
-    h('h2', {}, pessoa?.id ? 'Editar pessoa' : 'Nova pessoa'),
-    h('label', { class: 'previa-foto', for: 'foto-pessoa' }, previa, h('span', {}, 'Trocar foto'), arquivo),
+    h('h2', {}, pessoa?.id ? 'Personalizar' : 'Nova pessoa'),
+    h('div', { class: 'foto-e-acoes' },
+      h('label', { class: 'previa-foto', for: 'foto-pessoa' }, previa, rotuloFoto, arquivo),
+      removerFoto),
     h('label', { class: 'campo' }, 'Nome', nome),
     h('div', { class: 'campo' }, 'Cor', cores),
     h('button', { class: 'botao botao-principal botao-largo', type: 'submit' }, 'Salvar'),
   );
-  const fechar = abrirFolha(pessoa?.id ? 'Editar pessoa' : 'Nova pessoa', formulario);
+  const fechar = abrirFolha(pessoa?.id ? 'Personalizar' : 'Nova pessoa', formulario);
   formulario.addEventListener('submit', async (e) => {
     e.preventDefault();
     rascunho.nome = nome.value.trim();

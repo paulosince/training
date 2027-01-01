@@ -258,6 +258,18 @@
   grid-template-columns: auto 1fr auto; align-items: center; gap: 16px;
 }
 .perfil-topo h1 { font-size: 30px; font-weight: 800; }
+.perfil-topo { grid-template-columns: auto 1fr; }
+.perfil-foto-botao { position: relative; border: 0; padding: 0; background: none; border-radius: 50%; cursor: pointer; color: inherit; }
+.perfil-foto-botao .perfil-foto { display: block; transition: transform var(--tempo-medio) var(--curva); }
+.perfil-foto-botao:active .perfil-foto { transform: scale(.94); }
+.selo-camera {
+  position: absolute; right: -2px; bottom: -2px; width: 28px; height: 28px; border-radius: 50%;
+  display: grid; place-items: center; background: var(--texto); color: var(--fundo);
+  box-shadow: 0 0 0 3px var(--fundo);
+}
+.selo-camera svg { width: 16px; height: 16px; }
+.aba-perfil > .botao-linha { margin: 4px 0 4px; }
+.foto-e-acoes { display: flex; flex-direction: column; align-items: center; gap: 2px; }
 .perfil-sub { color: var(--texto-2); font-size: 14px; }
 .cartao-titulo { font-family: var(--fonte-texto); font-size: 16px; font-weight: 700; margin-bottom: 12px; }
 .cartao .nota { font-size: 13px; color: var(--texto-2); margin-top: 10px; }
