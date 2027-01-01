@@ -1,0 +1,1689 @@
+[
+  {
+    "codigo": "agachamento",
+    "nome": "Agachamento",
+    "tipo": "repeticoes",
+    "grupo": "pernas",
+    "equipamento": "nenhum",
+    "dica": "Pés na largura dos ombros, desça como quem vai sentar e suba empurrando o chão.",
+    "imagens": [
+      "agachamento-1.svg",
+      "agachamento-2.svg"
+    ]
+  },
+  {
+    "codigo": "agachamento_isometrico",
+    "nome": "Agachamento na parede",
+    "tipo": "tempo",
+    "grupo": "pernas",
+    "equipamento": "nenhum",
+    "dica": "Costas apoiadas na parede, joelhos dobrados perto de 90 graus. Segure.",
+    "imagens": [
+      "agachamento_isometrico-1.svg"
+    ]
+  },
+  {
+    "codigo": "afundo",
+    "nome": "Afundo",
+    "tipo": "repeticoes",
+    "grupo": "pernas",
+    "equipamento": "nenhum",
+    "dica": "Um passo à frente e desça até os dois joelhos dobrarem. Alterne as pernas.",
+    "imagens": [
+      "afundo-1.svg",
+      "afundo-2.svg"
+    ]
+  },
+  {
+    "codigo": "elevacao_panturrilha",
+    "nome": "Elevação de panturrilha",
+    "tipo": "repeticoes",
+    "grupo": "pernas",
+    "equipamento": "nenhum",
+    "dica": "Em pé, suba na ponta dos pés e desça devagar.",
+    "imagens": [
+      "elevacao_panturrilha-1.svg",
+      "elevacao_panturrilha-2.svg"
+    ]
+  },
+  {
+    "codigo": "agachamento_sumo",
+    "nome": "Agachamento sumô",
+    "tipo": "repeticoes",
+    "grupo": "pernas",
+    "equipamento": "nenhum",
+    "dica": "Pés bem afastados e pontas para fora. Desça com o tronco alto.",
+    "imagens": [
+      "agachamento_sumo-1.svg"
+    ]
+  },
+  {
+    "codigo": "agachamento_pulsado",
+    "nome": "Agachamento pulsado",
+    "tipo": "tempo",
+    "grupo": "pernas",
+    "equipamento": "nenhum",
+    "dica": "Fique embaixo no agachamento e faça subidas curtas, sem subir de todo.",
+    "imagens": [
+      "agachamento_pulsado-1.svg"
+    ]
+  },
+  {
+    "codigo": "afundo_reverso",
+    "nome": "Afundo para trás",
+    "tipo": "repeticoes",
+    "grupo": "pernas",
+    "equipamento": "nenhum",
+    "dica": "Dê um passo para trás e desça até os dois joelhos dobrarem. Alterne.",
+    "imagens": [
+      "afundo_reverso-1.svg"
+    ]
+  },
+  {
+    "codigo": "afundo_lateral",
+    "nome": "Afundo lateral",
+    "tipo": "repeticoes",
+    "grupo": "pernas",
+    "equipamento": "nenhum",
+    "dica": "Passo largo para o lado, dobre essa perna e mantenha a outra esticada. Alterne.",
+    "imagens": [
+      "afundo_lateral-1.svg"
+    ]
+  },
+  {
+    "codigo": "afundo_andando",
+    "nome": "Afundo andando",
+    "tipo": "repeticoes",
+    "grupo": "pernas",
+    "equipamento": "nenhum",
+    "dica": "Afundos para a frente, um depois do outro, avançando a cada passo.",
+    "imagens": [
+      "afundo_andando-1.svg"
+    ]
+  },
+  {
+    "codigo": "afundo_cruzado",
+    "nome": "Afundo cruzado",
+    "tipo": "repeticoes",
+    "grupo": "pernas",
+    "equipamento": "nenhum",
+    "dica": "Cruze uma perna para trás da outra e desça. Alterne os lados.",
+    "imagens": [
+      "afundo_cruzado-1.svg"
+    ]
+  },
+  {
+    "codigo": "elevacao_panturrilha_unilateral",
+    "nome": "Elevação de panturrilha em uma perna",
+    "tipo": "repeticoes",
+    "grupo": "pernas",
+    "equipamento": "nenhum",
+    "dica": "Apoie a mão na parede, suba na ponta de um pé só e desça devagar.",
+    "imagens": [
+      "elevacao_panturrilha_unilateral-1.svg"
+    ]
+  },
+  {
+    "codigo": "agachamento_bulgaro",
+    "nome": "Agachamento búlgaro",
+    "tipo": "repeticoes",
+    "grupo": "pernas",
+    "equipamento": "cadeira",
+    "dica": "Peito do pé de trás apoiado na cadeira. Desça com a perna da frente.",
+    "imagens": [
+      "agachamento_bulgaro-1.svg"
+    ]
+  },
+  {
+    "codigo": "subida_na_cadeira",
+    "nome": "Subida no banco",
+    "tipo": "repeticoes",
+    "grupo": "pernas",
+    "equipamento": "cadeira",
+    "dica": "Suba num banco ou degrau firme com uma perna e desça devagar. Alterne.",
+    "imagens": [
+      "subida_na_cadeira-1.svg"
+    ]
+  },
+  {
+    "codigo": "sentar_e_levantar",
+    "nome": "Sentar e levantar",
+    "tipo": "repeticoes",
+    "grupo": "pernas",
+    "equipamento": "cadeira",
+    "dica": "Sente na cadeira sem se jogar e levante sem usar as mãos.",
+    "imagens": [
+      "sentar_e_levantar-1.svg"
+    ]
+  },
+  {
+    "codigo": "agachamento_goblet",
+    "nome": "Agachamento goblet",
+    "tipo": "repeticoes",
+    "grupo": "pernas",
+    "equipamento": "halteres",
+    "dica": "Segure um halter junto ao peito e agache com o tronco alto.",
+    "imagens": [
+      "agachamento_goblet-1.svg"
+    ]
+  },
+  {
+    "codigo": "agachamento_halteres",
+    "nome": "Agachamento com halteres",
+    "tipo": "repeticoes",
+    "grupo": "pernas",
+    "equipamento": "halteres",
+    "dica": "Um halter em cada mão, ao lado do corpo. Agache e suba.",
+    "imagens": [
+      "agachamento_halteres-1.svg"
+    ]
+  },
+  {
+    "codigo": "afundo_halteres",
+    "nome": "Afundo com halteres",
+    "tipo": "repeticoes",
+    "grupo": "pernas",
+    "equipamento": "halteres",
+    "dica": "Um halter em cada mão. Passo à frente e desça. Alterne.",
+    "imagens": [
+      "afundo_halteres-1.svg"
+    ]
+  },
+  {
+    "codigo": "subida_na_cadeira_halteres",
+    "nome": "Subida no banco com halteres",
+    "tipo": "repeticoes",
+    "grupo": "pernas",
+    "equipamento": "halteres",
+    "dica": "Halteres nas mãos, suba num banco firme com uma perna. Alterne.",
+    "imagens": [
+      "subida_na_cadeira_halteres-1.svg"
+    ]
+  },
+  {
+    "codigo": "elevacao_panturrilha_halteres",
+    "nome": "Elevação de panturrilha com halteres",
+    "tipo": "repeticoes",
+    "grupo": "pernas",
+    "equipamento": "halteres",
+    "dica": "Halteres ao lado do corpo, suba na ponta dos pés e desça devagar.",
+    "imagens": [
+      "elevacao_panturrilha_halteres-1.svg"
+    ]
+  },
+  {
+    "codigo": "agachamento_elastico",
+    "nome": "Agachamento com elástico",
+    "tipo": "repeticoes",
+    "grupo": "pernas",
+    "equipamento": "elastico",
+    "dica": "Pise no elástico e segure as pontas na altura dos ombros. Agache.",
+    "imagens": [
+      "agachamento_elastico-1.svg"
+    ]
+  },
+  {
+    "codigo": "extensao_joelho_elastico",
+    "nome": "Extensão de joelho com elástico",
+    "tipo": "repeticoes",
+    "grupo": "pernas",
+    "equipamento": "elastico",
+    "dica": "Sentado, elástico preso atrás e no tornozelo. Estique o joelho devagar.",
+    "imagens": [
+      "extensao_joelho_elastico-1.svg"
+    ]
+  },
+  {
+    "codigo": "ponte_gluteo",
+    "nome": "Ponte de glúteo",
+    "tipo": "repeticoes",
+    "grupo": "gluteos",
+    "equipamento": "nenhum",
+    "dica": "Deitado, pés no chão: suba o quadril até alinhar com os joelhos e desça devagar.",
+    "imagens": [
+      "ponte_gluteo-1.svg",
+      "ponte_gluteo-2.svg"
+    ]
+  },
+  {
+    "codigo": "ponte_gluteo_unilateral",
+    "nome": "Ponte de glúteo em uma perna",
+    "tipo": "repeticoes",
+    "grupo": "gluteos",
+    "equipamento": "nenhum",
+    "dica": "Como a ponte, com uma perna esticada no ar. Alterne.",
+    "imagens": [
+      "ponte_gluteo_unilateral-1.svg"
+    ]
+  },
+  {
+    "codigo": "ponte_isometrica",
+    "nome": "Ponte isométrica",
+    "tipo": "tempo",
+    "grupo": "gluteos",
+    "equipamento": "nenhum",
+    "dica": "Suba o quadril na ponte e segure lá em cima.",
+    "imagens": [
+      "ponte_isometrica-1.svg"
+    ]
+  },
+  {
+    "codigo": "coice_quatro_apoios",
+    "nome": "Coice em quatro apoios",
+    "tipo": "repeticoes",
+    "grupo": "gluteos",
+    "equipamento": "nenhum",
+    "dica": "De quatro apoios, empurre um pé para o teto com o joelho dobrado. Alterne.",
+    "imagens": [
+      "coice_quatro_apoios-1.svg"
+    ]
+  },
+  {
+    "codigo": "hidrante",
+    "nome": "Hidrante",
+    "tipo": "repeticoes",
+    "grupo": "gluteos",
+    "equipamento": "nenhum",
+    "dica": "De quatro apoios, abra o joelho para o lado sem girar o tronco. Alterne.",
+    "imagens": [
+      "hidrante-1.svg"
+    ]
+  },
+  {
+    "codigo": "concha",
+    "nome": "Concha",
+    "tipo": "repeticoes",
+    "grupo": "gluteos",
+    "equipamento": "nenhum",
+    "dica": "Deitado de lado, joelhos dobrados: abra o joelho de cima mantendo os pés juntos.",
+    "imagens": [
+      "concha-1.svg"
+    ]
+  },
+  {
+    "codigo": "elevacao_lateral_perna",
+    "nome": "Elevação lateral da perna",
+    "tipo": "repeticoes",
+    "grupo": "gluteos",
+    "equipamento": "nenhum",
+    "dica": "Deitado de lado, suba a perna de cima esticada e desça devagar.",
+    "imagens": [
+      "elevacao_lateral_perna-1.svg"
+    ]
+  },
+  {
+    "codigo": "levantamento_terra_uma_perna",
+    "nome": "Levantamento terra em uma perna",
+    "tipo": "repeticoes",
+    "grupo": "gluteos",
+    "equipamento": "nenhum",
+    "dica": "Incline o tronco à frente e leve uma perna esticada para trás. Volte. Alterne.",
+    "imagens": [
+      "levantamento_terra_uma_perna-1.svg"
+    ]
+  },
+  {
+    "codigo": "bom_dia",
+    "nome": "Bom-dia",
+    "tipo": "repeticoes",
+    "grupo": "gluteos",
+    "equipamento": "nenhum",
+    "dica": "Mãos atrás da cabeça, joelhos levemente dobrados. Incline o tronco à frente com as costas retas.",
+    "imagens": [
+      "bom_dia-1.svg"
+    ]
+  },
+  {
+    "codigo": "ponte_pes_na_cadeira",
+    "nome": "Ponte com pés na cadeira",
+    "tipo": "repeticoes",
+    "grupo": "gluteos",
+    "equipamento": "cadeira",
+    "dica": "Deitado, calcanhares na cadeira. Suba o quadril e desça devagar.",
+    "imagens": [
+      "ponte_pes_na_cadeira-1.svg"
+    ]
+  },
+  {
+    "codigo": "levantamento_terra_romeno_halteres",
+    "nome": "Levantamento terra romeno com halteres",
+    "tipo": "repeticoes",
+    "grupo": "gluteos",
+    "equipamento": "halteres",
+    "dica": "Halteres à frente das coxas. Leve o quadril para trás com as costas retas e volte.",
+    "imagens": [
+      "levantamento_terra_romeno_halteres-1.svg"
+    ]
+  },
+  {
+    "codigo": "elevacao_quadril_halteres",
+    "nome": "Elevação de quadril com halter",
+    "tipo": "repeticoes",
+    "grupo": "gluteos",
+    "equipamento": "halteres",
+    "dica": "Costas no sofá ou banco, halter sobre o quadril. Suba o quadril e desça.",
+    "imagens": [
+      "elevacao_quadril_halteres-1.svg"
+    ]
+  },
+  {
+    "codigo": "caminhada_lateral_elastico",
+    "nome": "Caminhada lateral com elástico",
+    "tipo": "repeticoes",
+    "grupo": "gluteos",
+    "equipamento": "elastico",
+    "dica": "Elástico acima dos joelhos, meio agachado. Dê passos para o lado. Volte.",
+    "imagens": [
+      "caminhada_lateral_elastico-1.svg"
+    ]
+  },
+  {
+    "codigo": "abducao_elastico",
+    "nome": "Abertura de pernas com elástico",
+    "tipo": "repeticoes",
+    "grupo": "gluteos",
+    "equipamento": "elastico",
+    "dica": "Sentado ou deitado, elástico acima dos joelhos. Abra os joelhos e volte devagar.",
+    "imagens": [
+      "abducao_elastico-1.svg"
+    ]
+  },
+  {
+    "codigo": "coice_elastico",
+    "nome": "Coice com elástico",
+    "tipo": "repeticoes",
+    "grupo": "gluteos",
+    "equipamento": "elastico",
+    "dica": "De quatro apoios, elástico no pé. Empurre o pé para trás. Alterne.",
+    "imagens": [
+      "coice_elastico-1.svg"
+    ]
+  },
+  {
+    "codigo": "ponte_elastico",
+    "nome": "Ponte com elástico",
+    "tipo": "repeticoes",
+    "grupo": "gluteos",
+    "equipamento": "elastico",
+    "dica": "Elástico acima dos joelhos. Suba o quadril abrindo um pouco os joelhos.",
+    "imagens": [
+      "ponte_elastico-1.svg"
+    ]
+  },
+  {
+    "codigo": "swing_kettlebell",
+    "nome": "Swing com kettlebell",
+    "tipo": "repeticoes",
+    "grupo": "gluteos",
+    "equipamento": "kettlebell",
+    "dica": "Leve o quadril para trás e empurre à frente para balançar o peso até a altura do peito.",
+    "imagens": [
+      "swing_kettlebell-1.svg"
+    ]
+  },
+  {
+    "codigo": "levantamento_terra_kettlebell",
+    "nome": "Levantamento terra com kettlebell",
+    "tipo": "repeticoes",
+    "grupo": "gluteos",
+    "equipamento": "kettlebell",
+    "dica": "Peso entre os pés. Leve o quadril para trás, segure e suba com as costas retas.",
+    "imagens": [
+      "levantamento_terra_kettlebell-1.svg"
+    ]
+  },
+  {
+    "codigo": "flexao",
+    "nome": "Flexão",
+    "tipo": "repeticoes",
+    "grupo": "peito",
+    "equipamento": "nenhum",
+    "dica": "Corpo reto, desça o peito perto do chão e empurre de volta.",
+    "imagens": [
+      "flexao-1.svg",
+      "flexao-2.svg"
+    ]
+  },
+  {
+    "codigo": "flexao_joelhos",
+    "nome": "Flexão com joelhos",
+    "tipo": "repeticoes",
+    "grupo": "peito",
+    "equipamento": "nenhum",
+    "dica": "Joelhos no chão, corpo reto dos joelhos à cabeça. Desça e empurre.",
+    "imagens": [
+      "flexao_joelhos-1.svg",
+      "flexao_joelhos-2.svg"
+    ]
+  },
+  {
+    "codigo": "flexao_inclinada",
+    "nome": "Flexão inclinada",
+    "tipo": "repeticoes",
+    "grupo": "peito",
+    "equipamento": "nenhum",
+    "dica": "Mãos num apoio alto e firme, como uma mesa. Quanto mais alto, mais fácil.",
+    "imagens": [
+      "flexao_inclinada-1.svg",
+      "flexao_inclinada-2.svg"
+    ]
+  },
+  {
+    "codigo": "flexao_na_parede",
+    "nome": "Flexão na parede",
+    "tipo": "repeticoes",
+    "grupo": "peito",
+    "equipamento": "nenhum",
+    "dica": "Em pé, mãos na parede. Aproxime o peito da parede e empurre.",
+    "imagens": [
+      "flexao_na_parede-1.svg"
+    ]
+  },
+  {
+    "codigo": "flexao_aberta",
+    "nome": "Flexão com mãos afastadas",
+    "tipo": "repeticoes",
+    "grupo": "peito",
+    "equipamento": "nenhum",
+    "dica": "Mãos mais abertas que os ombros. Desça e empurre.",
+    "imagens": [
+      "flexao_aberta-1.svg"
+    ]
+  },
+  {
+    "codigo": "flexao_isometrica",
+    "nome": "Flexão isométrica",
+    "tipo": "tempo",
+    "grupo": "peito",
+    "equipamento": "nenhum",
+    "dica": "Desça até a metade da flexão e segure.",
+    "imagens": [
+      "flexao_isometrica-1.svg"
+    ]
+  },
+  {
+    "codigo": "flexao_toque_ombro",
+    "nome": "Flexão com toque no ombro",
+    "tipo": "repeticoes",
+    "grupo": "peito",
+    "equipamento": "nenhum",
+    "dica": "Faça a flexão e, lá em cima, toque um ombro com a mão oposta. Alterne.",
+    "imagens": [
+      "flexao_toque_ombro-1.svg"
+    ]
+  },
+  {
+    "codigo": "flexao_declinada",
+    "nome": "Flexão declinada",
+    "tipo": "repeticoes",
+    "grupo": "peito",
+    "equipamento": "cadeira",
+    "dica": "Pés na cadeira e mãos no chão. Mais difícil que a flexão comum.",
+    "imagens": [
+      "flexao_declinada-1.svg"
+    ]
+  },
+  {
+    "codigo": "supino_halteres_chao",
+    "nome": "Supino com halteres no chão",
+    "tipo": "repeticoes",
+    "grupo": "peito",
+    "equipamento": "halteres",
+    "dica": "Deitado, halteres acima do peito. Desça até os cotovelos tocarem o chão e empurre.",
+    "imagens": [
+      "supino_halteres_chao-1.svg"
+    ]
+  },
+  {
+    "codigo": "crucifixo_halteres_chao",
+    "nome": "Crucifixo com halteres no chão",
+    "tipo": "repeticoes",
+    "grupo": "peito",
+    "equipamento": "halteres",
+    "dica": "Deitado, braços quase esticados. Abra para os lados e feche acima do peito.",
+    "imagens": [
+      "crucifixo_halteres_chao-1.svg"
+    ]
+  },
+  {
+    "codigo": "pullover_halteres",
+    "nome": "Pullover com halter",
+    "tipo": "repeticoes",
+    "grupo": "peito",
+    "equipamento": "halteres",
+    "dica": "Deitado, halter com as duas mãos acima do peito. Leve para trás da cabeça e volte.",
+    "imagens": [
+      "pullover_halteres-1.svg"
+    ]
+  },
+  {
+    "codigo": "supino_elastico",
+    "nome": "Supino com elástico",
+    "tipo": "repeticoes",
+    "grupo": "peito",
+    "equipamento": "elastico",
+    "dica": "Elástico passando pelas costas. Empurre as mãos à frente e volte devagar.",
+    "imagens": [
+      "supino_elastico-1.svg"
+    ]
+  },
+  {
+    "codigo": "crucifixo_elastico",
+    "nome": "Crucifixo com elástico",
+    "tipo": "repeticoes",
+    "grupo": "peito",
+    "equipamento": "elastico",
+    "dica": "Elástico preso atrás. Braços abertos, junte as mãos à frente e volte.",
+    "imagens": [
+      "crucifixo_elastico-1.svg"
+    ]
+  },
+  {
+    "codigo": "superman",
+    "nome": "Super-homem",
+    "tipo": "repeticoes",
+    "grupo": "costas",
+    "equipamento": "nenhum",
+    "dica": "De bruços, tire braços e pernas do chão ao mesmo tempo e volte.",
+    "imagens": [
+      "superman-1.svg",
+      "superman-2.svg"
+    ]
+  },
+  {
+    "codigo": "nadador",
+    "nome": "Nadador",
+    "tipo": "tempo",
+    "grupo": "costas",
+    "equipamento": "nenhum",
+    "dica": "De bruços, braços e pernas um pouco elevados. Alterne braço e perna como quem nada.",
+    "imagens": [
+      "nadador-1.svg"
+    ]
+  },
+  {
+    "codigo": "elevacao_y",
+    "nome": "Elevação em Y",
+    "tipo": "repeticoes",
+    "grupo": "costas",
+    "equipamento": "nenhum",
+    "dica": "De bruços, braços em Y. Suba os braços do chão e desça devagar.",
+    "imagens": [
+      "elevacao_y-1.svg"
+    ]
+  },
+  {
+    "codigo": "anjo_de_brucos",
+    "nome": "Anjo de bruços",
+    "tipo": "repeticoes",
+    "grupo": "costas",
+    "equipamento": "nenhum",
+    "dica": "De bruços, braços um pouco elevados. Leve as mãos dos quadris até acima da cabeça e volte.",
+    "imagens": [
+      "anjo_de_brucos-1.svg"
+    ]
+  },
+  {
+    "codigo": "remada_unilateral_halteres",
+    "nome": "Remada unilateral com halter",
+    "tipo": "repeticoes",
+    "grupo": "costas",
+    "equipamento": "halteres",
+    "dica": "Mão e joelho apoiados na cadeira. Puxe o halter até o quadril e desça.",
+    "imagens": [
+      "remada_unilateral_halteres-1.svg"
+    ]
+  },
+  {
+    "codigo": "remada_curvada_halteres",
+    "nome": "Remada curvada com halteres",
+    "tipo": "repeticoes",
+    "grupo": "costas",
+    "equipamento": "halteres",
+    "dica": "Tronco inclinado e costas retas. Puxe os halteres até a barriga.",
+    "imagens": [
+      "remada_curvada_halteres-1.svg"
+    ]
+  },
+  {
+    "codigo": "remada_elastico",
+    "nome": "Remada com elástico",
+    "tipo": "repeticoes",
+    "grupo": "costas",
+    "equipamento": "elastico",
+    "dica": "Elástico preso à frente. Puxe os cotovelos para trás juntando as escápulas.",
+    "imagens": [
+      "remada_elastico-1.svg"
+    ]
+  },
+  {
+    "codigo": "puxada_elastico",
+    "nome": "Puxada com elástico",
+    "tipo": "repeticoes",
+    "grupo": "costas",
+    "equipamento": "elastico",
+    "dica": "Elástico preso no alto. Puxe até o peito com os cotovelos para baixo.",
+    "imagens": [
+      "puxada_elastico-1.svg"
+    ]
+  },
+  {
+    "codigo": "abertura_elastico",
+    "nome": "Abertura com elástico",
+    "tipo": "repeticoes",
+    "grupo": "costas",
+    "equipamento": "elastico",
+    "dica": "Braços esticados à frente segurando o elástico. Abra para os lados e volte.",
+    "imagens": [
+      "abertura_elastico-1.svg"
+    ]
+  },
+  {
+    "codigo": "barra_fixa",
+    "nome": "Barra fixa",
+    "tipo": "repeticoes",
+    "grupo": "costas",
+    "equipamento": "barra",
+    "dica": "Pendurado na barra, puxe até o queixo passar dela e desça devagar.",
+    "imagens": [
+      "barra_fixa-1.svg"
+    ]
+  },
+  {
+    "codigo": "barra_negativa",
+    "nome": "Barra negativa",
+    "tipo": "repeticoes",
+    "grupo": "costas",
+    "equipamento": "barra",
+    "dica": "Comece com o queixo acima da barra e desça o mais devagar que conseguir.",
+    "imagens": [
+      "barra_negativa-1.svg"
+    ]
+  },
+  {
+    "codigo": "pendurado_na_barra",
+    "nome": "Pendurado na barra",
+    "tipo": "tempo",
+    "grupo": "costas",
+    "equipamento": "barra",
+    "dica": "Segure a barra com os braços esticados e fique pendurado.",
+    "imagens": [
+      "pendurado_na_barra-1.svg"
+    ]
+  },
+  {
+    "codigo": "elevacao_bracos",
+    "nome": "Elevação dos braços",
+    "tipo": "repeticoes",
+    "grupo": "ombros",
+    "equipamento": "nenhum",
+    "dica": "Em pé, leve os braços esticados do lado do corpo até acima da cabeça.",
+    "imagens": [
+      "elevacao_bracos-1.svg",
+      "elevacao_bracos-2.svg"
+    ]
+  },
+  {
+    "codigo": "flexao_pike",
+    "nome": "Flexão pike",
+    "tipo": "repeticoes",
+    "grupo": "ombros",
+    "equipamento": "nenhum",
+    "dica": "Quadril para o alto, em V invertido. Dobre os cotovelos levando a cabeça ao chão.",
+    "imagens": [
+      "flexao_pike-1.svg"
+    ]
+  },
+  {
+    "codigo": "prancha_toque_ombro",
+    "nome": "Prancha com toque no ombro",
+    "tipo": "repeticoes",
+    "grupo": "ombros",
+    "equipamento": "nenhum",
+    "dica": "Na prancha alta, toque um ombro com a mão oposta sem balançar o quadril.",
+    "imagens": [
+      "prancha_toque_ombro-1.svg"
+    ]
+  },
+  {
+    "codigo": "desenvolvimento_halteres",
+    "nome": "Desenvolvimento com halteres",
+    "tipo": "repeticoes",
+    "grupo": "ombros",
+    "equipamento": "halteres",
+    "dica": "Halteres na altura dos ombros. Empurre para cima e desça devagar.",
+    "imagens": [
+      "desenvolvimento_halteres-1.svg"
+    ]
+  },
+  {
+    "codigo": "elevacao_lateral_halteres",
+    "nome": "Elevação lateral com halteres",
+    "tipo": "repeticoes",
+    "grupo": "ombros",
+    "equipamento": "halteres",
+    "dica": "Braços quase esticados. Suba os halteres para os lados até a altura dos ombros.",
+    "imagens": [
+      "elevacao_lateral_halteres-1.svg"
+    ]
+  },
+  {
+    "codigo": "elevacao_frontal_halteres",
+    "nome": "Elevação frontal com halteres",
+    "tipo": "repeticoes",
+    "grupo": "ombros",
+    "equipamento": "halteres",
+    "dica": "Suba os halteres à frente até a altura dos ombros e desça.",
+    "imagens": [
+      "elevacao_frontal_halteres-1.svg"
+    ]
+  },
+  {
+    "codigo": "crucifixo_invertido_halteres",
+    "nome": "Crucifixo invertido com halteres",
+    "tipo": "repeticoes",
+    "grupo": "ombros",
+    "equipamento": "halteres",
+    "dica": "Tronco inclinado, abra os braços para os lados juntando as escápulas.",
+    "imagens": [
+      "crucifixo_invertido_halteres-1.svg"
+    ]
+  },
+  {
+    "codigo": "desenvolvimento_elastico",
+    "nome": "Desenvolvimento com elástico",
+    "tipo": "repeticoes",
+    "grupo": "ombros",
+    "equipamento": "elastico",
+    "dica": "Pise no elástico e empurre as mãos para cima.",
+    "imagens": [
+      "desenvolvimento_elastico-1.svg"
+    ]
+  },
+  {
+    "codigo": "elevacao_lateral_elastico",
+    "nome": "Elevação lateral com elástico",
+    "tipo": "repeticoes",
+    "grupo": "ombros",
+    "equipamento": "elastico",
+    "dica": "Pise no elástico e suba os braços para os lados.",
+    "imagens": [
+      "elevacao_lateral_elastico-1.svg"
+    ]
+  },
+  {
+    "codigo": "rotacao_externa_elastico",
+    "nome": "Rotação externa com elástico",
+    "tipo": "repeticoes",
+    "grupo": "ombros",
+    "equipamento": "elastico",
+    "dica": "Cotovelo colado ao corpo, dobrado a 90 graus. Gire a mão para fora.",
+    "imagens": [
+      "rotacao_externa_elastico-1.svg"
+    ]
+  },
+  {
+    "codigo": "puxada_para_o_rosto_elastico",
+    "nome": "Puxada para o rosto com elástico",
+    "tipo": "repeticoes",
+    "grupo": "ombros",
+    "equipamento": "elastico",
+    "dica": "Elástico preso na altura do rosto. Puxe até o rosto abrindo os cotovelos.",
+    "imagens": [
+      "puxada_para_o_rosto_elastico-1.svg"
+    ]
+  },
+  {
+    "codigo": "flexao_diamante",
+    "nome": "Flexão diamante",
+    "tipo": "repeticoes",
+    "grupo": "bracos",
+    "equipamento": "nenhum",
+    "dica": "Mãos juntas formando um diamante embaixo do peito. Desça e empurre.",
+    "imagens": [
+      "flexao_diamante-1.svg"
+    ]
+  },
+  {
+    "codigo": "triceps_na_cadeira",
+    "nome": "Tríceps na cadeira",
+    "tipo": "repeticoes",
+    "grupo": "bracos",
+    "equipamento": "cadeira",
+    "dica": "Mãos na beira de uma cadeira firme. Dobre os cotovelos descendo o quadril e suba.",
+    "imagens": [
+      "triceps_na_cadeira-1.svg"
+    ]
+  },
+  {
+    "codigo": "rosca_direta_halteres",
+    "nome": "Rosca direta com halteres",
+    "tipo": "repeticoes",
+    "grupo": "bracos",
+    "equipamento": "halteres",
+    "dica": "Cotovelos colados ao corpo. Suba os halteres até os ombros e desça devagar.",
+    "imagens": [
+      "rosca_direta_halteres-1.svg"
+    ]
+  },
+  {
+    "codigo": "rosca_martelo_halteres",
+    "nome": "Rosca martelo",
+    "tipo": "repeticoes",
+    "grupo": "bracos",
+    "equipamento": "halteres",
+    "dica": "Como a rosca, com as palmas viradas uma para a outra.",
+    "imagens": [
+      "rosca_martelo_halteres-1.svg"
+    ]
+  },
+  {
+    "codigo": "rosca_concentrada",
+    "nome": "Rosca concentrada",
+    "tipo": "repeticoes",
+    "grupo": "bracos",
+    "equipamento": "halteres",
+    "dica": "Sentado, cotovelo apoiado na coxa. Suba o halter e desça devagar.",
+    "imagens": [
+      "rosca_concentrada-1.svg"
+    ]
+  },
+  {
+    "codigo": "triceps_frances_halteres",
+    "nome": "Tríceps francês",
+    "tipo": "repeticoes",
+    "grupo": "bracos",
+    "equipamento": "halteres",
+    "dica": "Halter atrás da cabeça com as duas mãos. Estique os braços para cima.",
+    "imagens": [
+      "triceps_frances_halteres-1.svg"
+    ]
+  },
+  {
+    "codigo": "triceps_coice_halteres",
+    "nome": "Tríceps coice",
+    "tipo": "repeticoes",
+    "grupo": "bracos",
+    "equipamento": "halteres",
+    "dica": "Tronco inclinado, cotovelo alto. Estique o braço para trás.",
+    "imagens": [
+      "triceps_coice_halteres-1.svg"
+    ]
+  },
+  {
+    "codigo": "triceps_testa_halteres",
+    "nome": "Tríceps testa",
+    "tipo": "repeticoes",
+    "grupo": "bracos",
+    "equipamento": "halteres",
+    "dica": "Deitado, halteres acima do peito. Dobre os cotovelos levando os pesos perto da testa e estique.",
+    "imagens": [
+      "triceps_testa_halteres-1.svg"
+    ]
+  },
+  {
+    "codigo": "rosca_elastico",
+    "nome": "Rosca com elástico",
+    "tipo": "repeticoes",
+    "grupo": "bracos",
+    "equipamento": "elastico",
+    "dica": "Pise no elástico. Suba as mãos até os ombros com os cotovelos parados.",
+    "imagens": [
+      "rosca_elastico-1.svg"
+    ]
+  },
+  {
+    "codigo": "triceps_elastico",
+    "nome": "Tríceps com elástico",
+    "tipo": "repeticoes",
+    "grupo": "bracos",
+    "equipamento": "elastico",
+    "dica": "Elástico preso no alto. Estique os braços para baixo com os cotovelos colados.",
+    "imagens": [
+      "triceps_elastico-1.svg"
+    ]
+  },
+  {
+    "codigo": "prancha",
+    "nome": "Prancha",
+    "tipo": "tempo",
+    "grupo": "abdomen",
+    "equipamento": "nenhum",
+    "dica": "Antebraços e pontas dos pés no chão, corpo reto. Segure sem deixar o quadril cair.",
+    "imagens": [
+      "prancha-1.svg"
+    ]
+  },
+  {
+    "codigo": "prancha_lateral",
+    "nome": "Prancha lateral",
+    "tipo": "tempo",
+    "grupo": "abdomen",
+    "equipamento": "nenhum",
+    "dica": "De lado, apoiado num antebraço, quadril alto. Troque de lado na série seguinte.",
+    "imagens": [
+      "prancha_lateral-1.svg"
+    ]
+  },
+  {
+    "codigo": "abdominal",
+    "nome": "Abdominal curto",
+    "tipo": "repeticoes",
+    "grupo": "abdomen",
+    "equipamento": "nenhum",
+    "dica": "Deitado, joelhos dobrados: tire os ombros do chão e volte devagar.",
+    "imagens": [
+      "abdominal-1.svg",
+      "abdominal-2.svg"
+    ]
+  },
+  {
+    "codigo": "perdigueiro",
+    "nome": "Perdigueiro",
+    "tipo": "repeticoes",
+    "grupo": "abdomen",
+    "equipamento": "nenhum",
+    "dica": "De quatro apoios, estique um braço e a perna oposta. Alterne.",
+    "imagens": [
+      "perdigueiro-1.svg",
+      "perdigueiro-2.svg"
+    ]
+  },
+  {
+    "codigo": "prancha_alta",
+    "nome": "Prancha alta",
+    "tipo": "tempo",
+    "grupo": "abdomen",
+    "equipamento": "nenhum",
+    "dica": "Mãos embaixo dos ombros e braços esticados, corpo reto. Segure.",
+    "imagens": [
+      "prancha_alta-1.svg"
+    ]
+  },
+  {
+    "codigo": "prancha_joelhos",
+    "nome": "Prancha com joelhos",
+    "tipo": "tempo",
+    "grupo": "abdomen",
+    "equipamento": "nenhum",
+    "dica": "Como a prancha, com os joelhos no chão. Corpo reto dos joelhos à cabeça.",
+    "imagens": [
+      "prancha_joelhos-1.svg"
+    ]
+  },
+  {
+    "codigo": "prancha_lateral_elevacao",
+    "nome": "Prancha lateral com elevação do quadril",
+    "tipo": "repeticoes",
+    "grupo": "abdomen",
+    "equipamento": "nenhum",
+    "dica": "Na prancha lateral, desça o quadril um pouco e suba de novo.",
+    "imagens": [
+      "prancha_lateral_elevacao-1.svg"
+    ]
+  },
+  {
+    "codigo": "inseto_morto",
+    "nome": "Inseto morto",
+    "tipo": "repeticoes",
+    "grupo": "abdomen",
+    "equipamento": "nenhum",
+    "dica": "Deitado, braços e joelhos para cima. Estique um braço e a perna oposta sem tirar a lombar do chão.",
+    "imagens": [
+      "inseto_morto-1.svg"
+    ]
+  },
+  {
+    "codigo": "canoa",
+    "nome": "Canoa",
+    "tipo": "tempo",
+    "grupo": "abdomen",
+    "equipamento": "nenhum",
+    "dica": "Deitado, lombar no chão. Suba ombros e pernas esticadas e segure.",
+    "imagens": [
+      "canoa-1.svg"
+    ]
+  },
+  {
+    "codigo": "tesoura",
+    "nome": "Tesoura",
+    "tipo": "tempo",
+    "grupo": "abdomen",
+    "equipamento": "nenhum",
+    "dica": "Deitado, pernas esticadas um pouco acima do chão. Alterne subindo e descendo.",
+    "imagens": [
+      "tesoura-1.svg"
+    ]
+  },
+  {
+    "codigo": "abdominal_bicicleta",
+    "nome": "Abdominal bicicleta",
+    "tipo": "repeticoes",
+    "grupo": "abdomen",
+    "equipamento": "nenhum",
+    "dica": "Deitado, leve o cotovelo em direção ao joelho oposto, alternando.",
+    "imagens": [
+      "abdominal_bicicleta-1.svg"
+    ]
+  },
+  {
+    "codigo": "elevacao_pernas",
+    "nome": "Elevação de pernas",
+    "tipo": "repeticoes",
+    "grupo": "abdomen",
+    "equipamento": "nenhum",
+    "dica": "Deitado, pernas juntas. Suba até apontar para o teto e desça sem tocar o chão.",
+    "imagens": [
+      "elevacao_pernas-1.svg"
+    ]
+  },
+  {
+    "codigo": "abdominal_reverso",
+    "nome": "Abdominal reverso",
+    "tipo": "repeticoes",
+    "grupo": "abdomen",
+    "equipamento": "nenhum",
+    "dica": "Deitado, joelhos dobrados no alto. Leve os joelhos ao peito tirando o quadril do chão.",
+    "imagens": [
+      "abdominal_reverso-1.svg"
+    ]
+  },
+  {
+    "codigo": "abdominal_canivete",
+    "nome": "Abdominal canivete",
+    "tipo": "repeticoes",
+    "grupo": "abdomen",
+    "equipamento": "nenhum",
+    "dica": "Deitado, suba braços e pernas ao mesmo tempo, tentando tocar os pés.",
+    "imagens": [
+      "abdominal_canivete-1.svg"
+    ]
+  },
+  {
+    "codigo": "giro_russo",
+    "nome": "Giro russo",
+    "tipo": "repeticoes",
+    "grupo": "abdomen",
+    "equipamento": "nenhum",
+    "dica": "Sentado, tronco inclinado para trás. Gire o tronco de um lado para o outro.",
+    "imagens": [
+      "giro_russo-1.svg"
+    ]
+  },
+  {
+    "codigo": "escalador_cruzado",
+    "nome": "Escalador cruzado",
+    "tipo": "tempo",
+    "grupo": "abdomen",
+    "equipamento": "nenhum",
+    "dica": "Na prancha alta, leve cada joelho em direção ao cotovelo oposto.",
+    "imagens": [
+      "escalador_cruzado-1.svg"
+    ]
+  },
+  {
+    "codigo": "pallof_elastico",
+    "nome": "Pallof com elástico",
+    "tipo": "repeticoes",
+    "grupo": "abdomen",
+    "equipamento": "elastico",
+    "dica": "Elástico preso de lado. Empurre as mãos à frente sem deixar o tronco girar.",
+    "imagens": [
+      "pallof_elastico-1.svg"
+    ]
+  },
+  {
+    "codigo": "giro_russo_halter",
+    "nome": "Giro russo com halter",
+    "tipo": "repeticoes",
+    "grupo": "abdomen",
+    "equipamento": "halteres",
+    "dica": "Como o giro russo, segurando um halter com as duas mãos.",
+    "imagens": [
+      "giro_russo_halter-1.svg"
+    ]
+  },
+  {
+    "codigo": "flexao_lateral_halter",
+    "nome": "Inclinação lateral com halter",
+    "tipo": "repeticoes",
+    "grupo": "abdomen",
+    "equipamento": "halteres",
+    "dica": "Em pé, halter numa mão. Incline o tronco para o lado e volte. Troque de lado.",
+    "imagens": [
+      "flexao_lateral_halter-1.svg"
+    ]
+  },
+  {
+    "codigo": "escalador",
+    "nome": "Escalador",
+    "tipo": "tempo",
+    "grupo": "cardio",
+    "equipamento": "nenhum",
+    "dica": "Na posição de flexão, traga um joelho de cada vez em direção ao peito.",
+    "imagens": [
+      "escalador-1.svg",
+      "escalador-2.svg"
+    ]
+  },
+  {
+    "codigo": "polichinelo",
+    "nome": "Polichinelo",
+    "tipo": "tempo",
+    "grupo": "cardio",
+    "equipamento": "nenhum",
+    "dica": "Abra pernas e braços ao mesmo tempo e feche, num ritmo constante.",
+    "imagens": [
+      "polichinelo-1.svg",
+      "polichinelo-2.svg"
+    ]
+  },
+  {
+    "codigo": "marcha_no_lugar",
+    "nome": "Marcha no lugar",
+    "tipo": "tempo",
+    "grupo": "cardio",
+    "equipamento": "nenhum",
+    "dica": "Levante os joelhos alternadamente, braços acompanhando.",
+    "imagens": [
+      "marcha_no_lugar-1.svg",
+      "marcha_no_lugar-2.svg"
+    ]
+  },
+  {
+    "codigo": "corrida_parada",
+    "nome": "Corrida parada",
+    "tipo": "tempo",
+    "grupo": "cardio",
+    "equipamento": "nenhum",
+    "dica": "Corra sem sair do lugar, na ponta dos pés.",
+    "imagens": [
+      "corrida_parada-1.svg",
+      "corrida_parada-2.svg"
+    ]
+  },
+  {
+    "codigo": "polichinelo_sem_salto",
+    "nome": "Polichinelo sem salto",
+    "tipo": "tempo",
+    "grupo": "cardio",
+    "equipamento": "nenhum",
+    "dica": "Abra uma perna de cada vez para o lado enquanto sobe os braços.",
+    "imagens": [
+      "polichinelo_sem_salto-1.svg"
+    ]
+  },
+  {
+    "codigo": "corrida_joelho_alto",
+    "nome": "Corrida com joelho alto",
+    "tipo": "tempo",
+    "grupo": "cardio",
+    "equipamento": "nenhum",
+    "dica": "Corra no lugar levando os joelhos até a altura do quadril.",
+    "imagens": [
+      "corrida_joelho_alto-1.svg"
+    ]
+  },
+  {
+    "codigo": "corrida_calcanhar_no_gluteo",
+    "nome": "Corrida com calcanhar no glúteo",
+    "tipo": "tempo",
+    "grupo": "cardio",
+    "equipamento": "nenhum",
+    "dica": "Corra no lugar tocando os calcanhares no glúteo.",
+    "imagens": [
+      "corrida_calcanhar_no_gluteo-1.svg"
+    ]
+  },
+  {
+    "codigo": "burpee",
+    "nome": "Burpee",
+    "tipo": "repeticoes",
+    "grupo": "cardio",
+    "equipamento": "nenhum",
+    "dica": "Agache, mãos no chão, pés para trás, volte e salte.",
+    "imagens": [
+      "burpee-1.svg"
+    ]
+  },
+  {
+    "codigo": "burpee_sem_salto",
+    "nome": "Burpee sem salto",
+    "tipo": "repeticoes",
+    "grupo": "cardio",
+    "equipamento": "nenhum",
+    "dica": "Agache, mãos no chão, leve um pé de cada vez para trás, volte e fique em pé.",
+    "imagens": [
+      "burpee_sem_salto-1.svg"
+    ]
+  },
+  {
+    "codigo": "agachamento_com_salto",
+    "nome": "Agachamento com salto",
+    "tipo": "repeticoes",
+    "grupo": "cardio",
+    "equipamento": "nenhum",
+    "dica": "Agache e salte para cima. Aterrisse macio, já descendo.",
+    "imagens": [
+      "agachamento_com_salto-1.svg"
+    ]
+  },
+  {
+    "codigo": "afundo_com_salto",
+    "nome": "Afundo com salto",
+    "tipo": "repeticoes",
+    "grupo": "cardio",
+    "equipamento": "nenhum",
+    "dica": "No afundo, salte trocando as pernas no ar.",
+    "imagens": [
+      "afundo_com_salto-1.svg"
+    ]
+  },
+  {
+    "codigo": "salto_estrela",
+    "nome": "Salto estrela",
+    "tipo": "repeticoes",
+    "grupo": "cardio",
+    "equipamento": "nenhum",
+    "dica": "Agache um pouco e salte abrindo braços e pernas em estrela.",
+    "imagens": [
+      "salto_estrela-1.svg"
+    ]
+  },
+  {
+    "codigo": "patinador",
+    "nome": "Patinador",
+    "tipo": "tempo",
+    "grupo": "cardio",
+    "equipamento": "nenhum",
+    "dica": "Salte de um lado para o outro, pousando numa perna só.",
+    "imagens": [
+      "patinador-1.svg"
+    ]
+  },
+  {
+    "codigo": "socos_no_ar",
+    "nome": "Socos no ar",
+    "tipo": "tempo",
+    "grupo": "cardio",
+    "equipamento": "nenhum",
+    "dica": "Base firme, dê socos alternados à frente, rápidos.",
+    "imagens": [
+      "socos_no_ar-1.svg"
+    ]
+  },
+  {
+    "codigo": "pular_corda_sem_corda",
+    "nome": "Pular corda sem corda",
+    "tipo": "tempo",
+    "grupo": "cardio",
+    "equipamento": "nenhum",
+    "dica": "Pule baixinho girando os punhos como se tivesse a corda.",
+    "imagens": [
+      "pular_corda_sem_corda-1.svg"
+    ]
+  },
+  {
+    "codigo": "pular_corda",
+    "nome": "Pular corda",
+    "tipo": "tempo",
+    "grupo": "cardio",
+    "equipamento": "corda",
+    "dica": "Saltos baixos, girando a corda com os punhos.",
+    "imagens": [
+      "pular_corda-1.svg"
+    ]
+  },
+  {
+    "codigo": "rotacao_ombros",
+    "nome": "Rotação dos ombros",
+    "tipo": "tempo",
+    "grupo": "mobilidade",
+    "equipamento": "nenhum",
+    "dica": "Braços abertos, faça círculos pequenos com as mãos.",
+    "imagens": [
+      "rotacao_ombros-1.svg"
+    ]
+  },
+  {
+    "codigo": "circulos_quadril",
+    "nome": "Círculos com o quadril",
+    "tipo": "tempo",
+    "grupo": "mobilidade",
+    "equipamento": "nenhum",
+    "dica": "Mãos na cintura, desenhe círculos com o quadril. Troque o sentido.",
+    "imagens": [
+      "circulos_quadril-1.svg"
+    ]
+  },
+  {
+    "codigo": "rotacao_tornozelos",
+    "nome": "Rotação dos tornozelos",
+    "tipo": "tempo",
+    "grupo": "mobilidade",
+    "equipamento": "nenhum",
+    "dica": "Com um pé no ar, gire o tornozelo. Troque de pé e de sentido.",
+    "imagens": [
+      "rotacao_tornozelos-1.svg"
+    ]
+  },
+  {
+    "codigo": "rotacao_punhos",
+    "nome": "Rotação dos punhos",
+    "tipo": "tempo",
+    "grupo": "mobilidade",
+    "equipamento": "nenhum",
+    "dica": "Dedos entrelaçados, gire os punhos para um lado e para o outro.",
+    "imagens": [
+      "rotacao_punhos-1.svg"
+    ]
+  },
+  {
+    "codigo": "gato_vaca",
+    "nome": "Gato e vaca",
+    "tipo": "repeticoes",
+    "grupo": "mobilidade",
+    "equipamento": "nenhum",
+    "dica": "De quatro apoios, arredonde as costas e depois afunde a barriga, devagar.",
+    "imagens": [
+      "gato_vaca-1.svg"
+    ]
+  },
+  {
+    "codigo": "maior_alongamento_do_mundo",
+    "nome": "Maior alongamento do mundo",
+    "tipo": "repeticoes",
+    "grupo": "mobilidade",
+    "equipamento": "nenhum",
+    "dica": "No afundo com a mão no chão, gire o tronco abrindo o outro braço para o teto. Alterne.",
+    "imagens": [
+      "maior_alongamento_do_mundo-1.svg"
+    ]
+  },
+  {
+    "codigo": "rotacao_toracica",
+    "nome": "Rotação torácica",
+    "tipo": "repeticoes",
+    "grupo": "mobilidade",
+    "equipamento": "nenhum",
+    "dica": "De quatro apoios, mão atrás da cabeça. Gire o cotovelo para o teto e volte.",
+    "imagens": [
+      "rotacao_toracica-1.svg"
+    ]
+  },
+  {
+    "codigo": "agachamento_profundo",
+    "nome": "Agachamento profundo sustentado",
+    "tipo": "tempo",
+    "grupo": "mobilidade",
+    "equipamento": "nenhum",
+    "dica": "Desça o máximo que der com os calcanhares no chão e fique ali.",
+    "imagens": [
+      "agachamento_profundo-1.svg"
+    ]
+  },
+  {
+    "codigo": "balanco_perna_frontal",
+    "nome": "Balanço de perna para a frente",
+    "tipo": "repeticoes",
+    "grupo": "mobilidade",
+    "equipamento": "nenhum",
+    "dica": "Apoiado na parede, balance uma perna para a frente e para trás. Alterne.",
+    "imagens": [
+      "balanco_perna_frontal-1.svg"
+    ]
+  },
+  {
+    "codigo": "balanco_perna_lateral",
+    "nome": "Balanço de perna para o lado",
+    "tipo": "repeticoes",
+    "grupo": "mobilidade",
+    "equipamento": "nenhum",
+    "dica": "Apoiado na parede, balance uma perna de um lado para o outro. Alterne.",
+    "imagens": [
+      "balanco_perna_lateral-1.svg"
+    ]
+  },
+  {
+    "codigo": "quadril_90_90",
+    "nome": "Quadril 90/90",
+    "tipo": "repeticoes",
+    "grupo": "mobilidade",
+    "equipamento": "nenhum",
+    "dica": "Sentado, as duas pernas dobradas a 90 graus. Gire os joelhos de um lado para o outro.",
+    "imagens": [
+      "quadril_90_90-1.svg"
+    ]
+  },
+  {
+    "codigo": "inclinacao_pescoco",
+    "nome": "Inclinação do pescoço",
+    "tipo": "tempo",
+    "grupo": "mobilidade",
+    "equipamento": "nenhum",
+    "dica": "Incline a cabeça devagar para um lado e depois para o outro, sem forçar.",
+    "imagens": [
+      "inclinacao_pescoco-1.svg"
+    ]
+  },
+  {
+    "codigo": "passagem_ombros_bastao",
+    "nome": "Passagem de ombros com bastão",
+    "tipo": "repeticoes",
+    "grupo": "mobilidade",
+    "equipamento": "bastao",
+    "dica": "Segure um cabo de vassoura com as mãos bem afastadas e passe da frente para trás da cabeça.",
+    "imagens": [
+      "passagem_ombros_bastao-1.svg"
+    ]
+  },
+  {
+    "codigo": "alongamento_posterior",
+    "nome": "Alongamento posterior",
+    "tipo": "tempo",
+    "grupo": "alongamento",
+    "equipamento": "nenhum",
+    "dica": "Sentado com as pernas esticadas, leve as mãos em direção aos pés sem forçar.",
+    "imagens": [
+      "alongamento_posterior-1.svg"
+    ]
+  },
+  {
+    "codigo": "alongamento_posterior_em_pe",
+    "nome": "Alongamento posterior em pé",
+    "tipo": "tempo",
+    "grupo": "alongamento",
+    "equipamento": "nenhum",
+    "dica": "Em pé, incline o tronco à frente com os joelhos levemente dobrados.",
+    "imagens": [
+      "alongamento_posterior_em_pe-1.svg"
+    ]
+  },
+  {
+    "codigo": "alongamento_quadriceps",
+    "nome": "Alongamento do quadríceps",
+    "tipo": "tempo",
+    "grupo": "alongamento",
+    "equipamento": "nenhum",
+    "dica": "Em pé, segure o pé atrás levando o calcanhar ao glúteo. Troque de lado.",
+    "imagens": [
+      "alongamento_quadriceps-1.svg"
+    ]
+  },
+  {
+    "codigo": "alongamento_panturrilha",
+    "nome": "Alongamento da panturrilha",
+    "tipo": "tempo",
+    "grupo": "alongamento",
+    "equipamento": "nenhum",
+    "dica": "Mãos na parede, uma perna atrás esticada com o calcanhar no chão. Troque.",
+    "imagens": [
+      "alongamento_panturrilha-1.svg"
+    ]
+  },
+  {
+    "codigo": "alongamento_flexor_quadril",
+    "nome": "Alongamento do flexor do quadril",
+    "tipo": "tempo",
+    "grupo": "alongamento",
+    "equipamento": "nenhum",
+    "dica": "Um joelho no chão, o outro pé à frente. Leve o quadril à frente. Troque.",
+    "imagens": [
+      "alongamento_flexor_quadril-1.svg"
+    ]
+  },
+  {
+    "codigo": "alongamento_piriforme",
+    "nome": "Alongamento do glúteo em 4",
+    "tipo": "tempo",
+    "grupo": "alongamento",
+    "equipamento": "nenhum",
+    "dica": "Deitado, cruze um tornozelo sobre o joelho oposto e puxe a perna de baixo. Troque.",
+    "imagens": [
+      "alongamento_piriforme-1.svg"
+    ]
+  },
+  {
+    "codigo": "alongamento_borboleta",
+    "nome": "Borboleta",
+    "tipo": "tempo",
+    "grupo": "alongamento",
+    "equipamento": "nenhum",
+    "dica": "Sentado, solas dos pés juntas. Deixe os joelhos caírem para os lados.",
+    "imagens": [
+      "alongamento_borboleta-1.svg"
+    ]
+  },
+  {
+    "codigo": "alongamento_peitoral",
+    "nome": "Alongamento do peitoral",
+    "tipo": "tempo",
+    "grupo": "alongamento",
+    "equipamento": "nenhum",
+    "dica": "Antebraço apoiado no batente da porta. Gire o corpo para o lado oposto. Troque.",
+    "imagens": [
+      "alongamento_peitoral-1.svg"
+    ]
+  },
+  {
+    "codigo": "alongamento_ombro_cruzado",
+    "nome": "Alongamento do ombro",
+    "tipo": "tempo",
+    "grupo": "alongamento",
+    "equipamento": "nenhum",
+    "dica": "Cruze um braço à frente do peito e segure com o outro. Troque.",
+    "imagens": [
+      "alongamento_ombro_cruzado-1.svg"
+    ]
+  },
+  {
+    "codigo": "alongamento_triceps",
+    "nome": "Alongamento do tríceps",
+    "tipo": "tempo",
+    "grupo": "alongamento",
+    "equipamento": "nenhum",
+    "dica": "Mão atrás da cabeça, empurre o cotovelo com a outra mão. Troque.",
+    "imagens": [
+      "alongamento_triceps-1.svg"
+    ]
+  },
+  {
+    "codigo": "alongamento_lateral",
+    "nome": "Alongamento lateral do tronco",
+    "tipo": "tempo",
+    "grupo": "alongamento",
+    "equipamento": "nenhum",
+    "dica": "Braço por cima da cabeça, incline o tronco para o lado. Troque.",
+    "imagens": [
+      "alongamento_lateral-1.svg"
+    ]
+  },
+  {
+    "codigo": "postura_da_crianca",
+    "nome": "Postura da criança",
+    "tipo": "tempo",
+    "grupo": "alongamento",
+    "equipamento": "nenhum",
+    "dica": "Ajoelhado, sente nos calcanhares e leve os braços à frente no chão.",
+    "imagens": [
+      "postura_da_crianca-1.svg"
+    ]
+  },
+  {
+    "codigo": "cobra",
+    "nome": "Cobra",
+    "tipo": "tempo",
+    "grupo": "alongamento",
+    "equipamento": "nenhum",
+    "dica": "De bruços, mãos embaixo dos ombros. Estique os braços levantando o peito.",
+    "imagens": [
+      "cobra-1.svg"
+    ]
+  },
+  {
+    "codigo": "cachorro_olhando_para_baixo",
+    "nome": "Cachorro olhando para baixo",
+    "tipo": "tempo",
+    "grupo": "alongamento",
+    "equipamento": "nenhum",
+    "dica": "Mãos e pés no chão, quadril alto em V invertido. Calcanhares em direção ao chão.",
+    "imagens": [
+      "cachorro_olhando_para_baixo-1.svg"
+    ]
+  },
+  {
+    "codigo": "torcao_deitado",
+    "nome": "Torção deitado",
+    "tipo": "tempo",
+    "grupo": "alongamento",
+    "equipamento": "nenhum",
+    "dica": "Deitado, leve os joelhos dobrados para um lado e olhe para o outro. Troque.",
+    "imagens": [
+      "torcao_deitado-1.svg"
+    ]
+  },
+  {
+    "codigo": "alongamento_pescoco",
+    "nome": "Alongamento do pescoço",
+    "tipo": "tempo",
+    "grupo": "alongamento",
+    "equipamento": "nenhum",
+    "dica": "Incline a orelha em direção ao ombro e segure sem forçar. Troque.",
+    "imagens": [
+      "alongamento_pescoco-1.svg"
+    ]
+  },
+  {
+    "codigo": "equilibrio_um_pe",
+    "nome": "Equilíbrio em um pé",
+    "tipo": "tempo",
+    "grupo": "equilibrio",
+    "equipamento": "nenhum",
+    "dica": "Fique num pé só, perto de um apoio. Troque de pé.",
+    "imagens": [
+      "equilibrio_um_pe-1.svg"
+    ]
+  },
+  {
+    "codigo": "aviao",
+    "nome": "Avião",
+    "tipo": "tempo",
+    "grupo": "equilibrio",
+    "equipamento": "nenhum",
+    "dica": "Em um pé, incline o tronco e leve a outra perna para trás, braços abertos. Troque.",
+    "imagens": [
+      "aviao-1.svg"
+    ]
+  },
+  {
+    "codigo": "caminhada_em_linha",
+    "nome": "Caminhada em linha",
+    "tipo": "tempo",
+    "grupo": "equilibrio",
+    "equipamento": "nenhum",
+    "dica": "Ande em linha reta encostando o calcanhar na ponta do outro pé.",
+    "imagens": [
+      "caminhada_em_linha-1.svg"
+    ]
+  }
+]

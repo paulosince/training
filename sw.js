@@ -1,11 +1,12 @@
 // Service worker: guarda o app no aparelho para abrir sem internet.
 // Os dados não passam por aqui: ficam no IndexedDB (js/dados/).
 // Mudou um arquivo? Suba a VERSAO para o aparelho baixar de novo.
-const VERSAO = 'training-4';
+const VERSAO = 'training-5';
 const ARQUIVOS = [
   './',
   'index.html',
   'manifest.webmanifest',
+  'imagens/exercicios/lista.json',
   'css/base.css',
   'css/componentes.css',
   'css/telas.css',

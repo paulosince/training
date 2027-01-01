@@ -1,0 +1,473 @@
+{
+  "abdominal": [
+    "abdominal-1.svg",
+    "abdominal-2.svg"
+  ],
+  "abdominal_bicicleta": [
+    "abdominal_bicicleta-1.svg"
+  ],
+  "abdominal_canivete": [
+    "abdominal_canivete-1.svg"
+  ],
+  "abdominal_reverso": [
+    "abdominal_reverso-1.svg"
+  ],
+  "abducao_elastico": [
+    "abducao_elastico-1.svg"
+  ],
+  "abertura_elastico": [
+    "abertura_elastico-1.svg"
+  ],
+  "afundo": [
+    "afundo-1.svg",
+    "afundo-2.svg"
+  ],
+  "afundo_andando": [
+    "afundo_andando-1.svg"
+  ],
+  "afundo_com_salto": [
+    "afundo_com_salto-1.svg"
+  ],
+  "afundo_cruzado": [
+    "afundo_cruzado-1.svg"
+  ],
+  "afundo_halteres": [
+    "afundo_halteres-1.svg"
+  ],
+  "afundo_lateral": [
+    "afundo_lateral-1.svg"
+  ],
+  "afundo_reverso": [
+    "afundo_reverso-1.svg"
+  ],
+  "agachamento": [
+    "agachamento-1.svg",
+    "agachamento-2.svg"
+  ],
+  "agachamento_bulgaro": [
+    "agachamento_bulgaro-1.svg"
+  ],
+  "agachamento_com_salto": [
+    "agachamento_com_salto-1.svg"
+  ],
+  "agachamento_elastico": [
+    "agachamento_elastico-1.svg"
+  ],
+  "agachamento_goblet": [
+    "agachamento_goblet-1.svg"
+  ],
+  "agachamento_halteres": [
+    "agachamento_halteres-1.svg"
+  ],
+  "agachamento_isometrico": [
+    "agachamento_isometrico-1.svg"
+  ],
+  "agachamento_profundo": [
+    "agachamento_profundo-1.svg"
+  ],
+  "agachamento_pulsado": [
+    "agachamento_pulsado-1.svg"
+  ],
+  "agachamento_sumo": [
+    "agachamento_sumo-1.svg"
+  ],
+  "alongamento_borboleta": [
+    "alongamento_borboleta-1.svg"
+  ],
+  "alongamento_flexor_quadril": [
+    "alongamento_flexor_quadril-1.svg"
+  ],
+  "alongamento_lateral": [
+    "alongamento_lateral-1.svg"
+  ],
+  "alongamento_ombro_cruzado": [
+    "alongamento_ombro_cruzado-1.svg"
+  ],
+  "alongamento_panturrilha": [
+    "alongamento_panturrilha-1.svg"
+  ],
+  "alongamento_peitoral": [
+    "alongamento_peitoral-1.svg"
+  ],
+  "alongamento_pescoco": [
+    "alongamento_pescoco-1.svg"
+  ],
+  "alongamento_piriforme": [
+    "alongamento_piriforme-1.svg"
+  ],
+  "alongamento_posterior": [
+    "alongamento_posterior-1.svg"
+  ],
+  "alongamento_posterior_em_pe": [
+    "alongamento_posterior_em_pe-1.svg"
+  ],
+  "alongamento_quadriceps": [
+    "alongamento_quadriceps-1.svg"
+  ],
+  "alongamento_triceps": [
+    "alongamento_triceps-1.svg"
+  ],
+  "anjo_de_brucos": [
+    "anjo_de_brucos-1.svg"
+  ],
+  "aviao": [
+    "aviao-1.svg"
+  ],
+  "balanco_perna_frontal": [
+    "balanco_perna_frontal-1.svg"
+  ],
+  "balanco_perna_lateral": [
+    "balanco_perna_lateral-1.svg"
+  ],
+  "barra_fixa": [
+    "barra_fixa-1.svg"
+  ],
+  "barra_negativa": [
+    "barra_negativa-1.svg"
+  ],
+  "bom_dia": [
+    "bom_dia-1.svg"
+  ],
+  "burpee": [
+    "burpee-1.svg"
+  ],
+  "burpee_sem_salto": [
+    "burpee_sem_salto-1.svg"
+  ],
+  "cachorro_olhando_para_baixo": [
+    "cachorro_olhando_para_baixo-1.svg"
+  ],
+  "caminhada_em_linha": [
+    "caminhada_em_linha-1.svg"
+  ],
+  "caminhada_lateral_elastico": [
+    "caminhada_lateral_elastico-1.svg"
+  ],
+  "canoa": [
+    "canoa-1.svg"
+  ],
+  "circulos_quadril": [
+    "circulos_quadril-1.svg"
+  ],
+  "cobra": [
+    "cobra-1.svg"
+  ],
+  "coice_elastico": [
+    "coice_elastico-1.svg"
+  ],
+  "coice_quatro_apoios": [
+    "coice_quatro_apoios-1.svg"
+  ],
+  "concha": [
+    "concha-1.svg"
+  ],
+  "corrida_calcanhar_no_gluteo": [
+    "corrida_calcanhar_no_gluteo-1.svg"
+  ],
+  "corrida_joelho_alto": [
+    "corrida_joelho_alto-1.svg"
+  ],
+  "corrida_parada": [
+    "corrida_parada-1.svg",
+    "corrida_parada-2.svg"
+  ],
+  "crucifixo_elastico": [
+    "crucifixo_elastico-1.svg"
+  ],
+  "crucifixo_halteres_chao": [
+    "crucifixo_halteres_chao-1.svg"
+  ],
+  "crucifixo_invertido_halteres": [
+    "crucifixo_invertido_halteres-1.svg"
+  ],
+  "desenvolvimento_elastico": [
+    "desenvolvimento_elastico-1.svg"
+  ],
+  "desenvolvimento_halteres": [
+    "desenvolvimento_halteres-1.svg"
+  ],
+  "elevacao_bracos": [
+    "elevacao_bracos-1.svg",
+    "elevacao_bracos-2.svg"
+  ],
+  "elevacao_frontal_halteres": [
+    "elevacao_frontal_halteres-1.svg"
+  ],
+  "elevacao_lateral_elastico": [
+    "elevacao_lateral_elastico-1.svg"
+  ],
+  "elevacao_lateral_halteres": [
+    "elevacao_lateral_halteres-1.svg"
+  ],
+  "elevacao_lateral_perna": [
+    "elevacao_lateral_perna-1.svg"
+  ],
+  "elevacao_panturrilha": [
+    "elevacao_panturrilha-1.svg",
+    "elevacao_panturrilha-2.svg"
+  ],
+  "elevacao_panturrilha_halteres": [
+    "elevacao_panturrilha_halteres-1.svg"
+  ],
+  "elevacao_panturrilha_unilateral": [
+    "elevacao_panturrilha_unilateral-1.svg"
+  ],
+  "elevacao_pernas": [
+    "elevacao_pernas-1.svg"
+  ],
+  "elevacao_quadril_halteres": [
+    "elevacao_quadril_halteres-1.svg"
+  ],
+  "elevacao_y": [
+    "elevacao_y-1.svg"
+  ],
+  "equilibrio_um_pe": [
+    "equilibrio_um_pe-1.svg"
+  ],
+  "escalador": [
+    "escalador-1.svg",
+    "escalador-2.svg"
+  ],
+  "escalador_cruzado": [
+    "escalador_cruzado-1.svg"
+  ],
+  "extensao_joelho_elastico": [
+    "extensao_joelho_elastico-1.svg"
+  ],
+  "flexao": [
+    "flexao-1.svg",
+    "flexao-2.svg"
+  ],
+  "flexao_aberta": [
+    "flexao_aberta-1.svg"
+  ],
+  "flexao_declinada": [
+    "flexao_declinada-1.svg"
+  ],
+  "flexao_diamante": [
+    "flexao_diamante-1.svg"
+  ],
+  "flexao_inclinada": [
+    "flexao_inclinada-1.svg",
+    "flexao_inclinada-2.svg"
+  ],
+  "flexao_isometrica": [
+    "flexao_isometrica-1.svg"
+  ],
+  "flexao_joelhos": [
+    "flexao_joelhos-1.svg",
+    "flexao_joelhos-2.svg"
+  ],
+  "flexao_lateral_halter": [
+    "flexao_lateral_halter-1.svg"
+  ],
+  "flexao_na_parede": [
+    "flexao_na_parede-1.svg"
+  ],
+  "flexao_pike": [
+    "flexao_pike-1.svg"
+  ],
+  "flexao_toque_ombro": [
+    "flexao_toque_ombro-1.svg"
+  ],
+  "gato_vaca": [
+    "gato_vaca-1.svg"
+  ],
+  "giro_russo": [
+    "giro_russo-1.svg"
+  ],
+  "giro_russo_halter": [
+    "giro_russo_halter-1.svg"
+  ],
+  "hidrante": [
+    "hidrante-1.svg"
+  ],
+  "inclinacao_pescoco": [
+    "inclinacao_pescoco-1.svg"
+  ],
+  "inseto_morto": [
+    "inseto_morto-1.svg"
+  ],
+  "levantamento_terra_kettlebell": [
+    "levantamento_terra_kettlebell-1.svg"
+  ],
+  "levantamento_terra_romeno_halteres": [
+    "levantamento_terra_romeno_halteres-1.svg"
+  ],
+  "levantamento_terra_uma_perna": [
+    "levantamento_terra_uma_perna-1.svg"
+  ],
+  "maior_alongamento_do_mundo": [
+    "maior_alongamento_do_mundo-1.svg"
+  ],
+  "marcha_no_lugar": [
+    "marcha_no_lugar-1.svg",
+    "marcha_no_lugar-2.svg"
+  ],
+  "nadador": [
+    "nadador-1.svg"
+  ],
+  "pallof_elastico": [
+    "pallof_elastico-1.svg"
+  ],
+  "passagem_ombros_bastao": [
+    "passagem_ombros_bastao-1.svg"
+  ],
+  "patinador": [
+    "patinador-1.svg"
+  ],
+  "pendurado_na_barra": [
+    "pendurado_na_barra-1.svg"
+  ],
+  "perdigueiro": [
+    "perdigueiro-1.svg",
+    "perdigueiro-2.svg"
+  ],
+  "polichinelo": [
+    "polichinelo-1.svg",
+    "polichinelo-2.svg"
+  ],
+  "polichinelo_sem_salto": [
+    "polichinelo_sem_salto-1.svg"
+  ],
+  "ponte_elastico": [
+    "ponte_elastico-1.svg"
+  ],
+  "ponte_gluteo": [
+    "ponte_gluteo-1.svg",
+    "ponte_gluteo-2.svg"
+  ],
+  "ponte_gluteo_unilateral": [
+    "ponte_gluteo_unilateral-1.svg"
+  ],
+  "ponte_isometrica": [
+    "ponte_isometrica-1.svg"
+  ],
+  "ponte_pes_na_cadeira": [
+    "ponte_pes_na_cadeira-1.svg"
+  ],
+  "postura_da_crianca": [
+    "postura_da_crianca-1.svg"
+  ],
+  "prancha": [
+    "prancha-1.svg"
+  ],
+  "prancha_alta": [
+    "prancha_alta-1.svg"
+  ],
+  "prancha_joelhos": [
+    "prancha_joelhos-1.svg"
+  ],
+  "prancha_lateral": [
+    "prancha_lateral-1.svg"
+  ],
+  "prancha_lateral_elevacao": [
+    "prancha_lateral_elevacao-1.svg"
+  ],
+  "prancha_toque_ombro": [
+    "prancha_toque_ombro-1.svg"
+  ],
+  "pular_corda": [
+    "pular_corda-1.svg"
+  ],
+  "pular_corda_sem_corda": [
+    "pular_corda_sem_corda-1.svg"
+  ],
+  "pullover_halteres": [
+    "pullover_halteres-1.svg"
+  ],
+  "puxada_elastico": [
+    "puxada_elastico-1.svg"
+  ],
+  "puxada_para_o_rosto_elastico": [
+    "puxada_para_o_rosto_elastico-1.svg"
+  ],
+  "quadril_90_90": [
+    "quadril_90_90-1.svg"
+  ],
+  "remada_curvada_halteres": [
+    "remada_curvada_halteres-1.svg"
+  ],
+  "remada_elastico": [
+    "remada_elastico-1.svg"
+  ],
+  "remada_unilateral_halteres": [
+    "remada_unilateral_halteres-1.svg"
+  ],
+  "rosca_concentrada": [
+    "rosca_concentrada-1.svg"
+  ],
+  "rosca_direta_halteres": [
+    "rosca_direta_halteres-1.svg"
+  ],
+  "rosca_elastico": [
+    "rosca_elastico-1.svg"
+  ],
+  "rosca_martelo_halteres": [
+    "rosca_martelo_halteres-1.svg"
+  ],
+  "rotacao_externa_elastico": [
+    "rotacao_externa_elastico-1.svg"
+  ],
+  "rotacao_ombros": [
+    "rotacao_ombros-1.svg"
+  ],
+  "rotacao_punhos": [
+    "rotacao_punhos-1.svg"
+  ],
+  "rotacao_toracica": [
+    "rotacao_toracica-1.svg"
+  ],
+  "rotacao_tornozelos": [
+    "rotacao_tornozelos-1.svg"
+  ],
+  "salto_estrela": [
+    "salto_estrela-1.svg"
+  ],
+  "sentar_e_levantar": [
+    "sentar_e_levantar-1.svg"
+  ],
+  "socos_no_ar": [
+    "socos_no_ar-1.svg"
+  ],
+  "subida_na_cadeira": [
+    "subida_na_cadeira-1.svg"
+  ],
+  "subida_na_cadeira_halteres": [
+    "subida_na_cadeira_halteres-1.svg"
+  ],
+  "superman": [
+    "superman-1.svg",
+    "superman-2.svg"
+  ],
+  "supino_elastico": [
+    "supino_elastico-1.svg"
+  ],
+  "supino_halteres_chao": [
+    "supino_halteres_chao-1.svg"
+  ],
+  "swing_kettlebell": [
+    "swing_kettlebell-1.svg"
+  ],
+  "tesoura": [
+    "tesoura-1.svg"
+  ],
+  "torcao_deitado": [
+    "torcao_deitado-1.svg"
+  ],
+  "triceps_coice_halteres": [
+    "triceps_coice_halteres-1.svg"
+  ],
+  "triceps_elastico": [
+    "triceps_elastico-1.svg"
+  ],
+  "triceps_frances_halteres": [
+    "triceps_frances_halteres-1.svg"
+  ],
+  "triceps_na_cadeira": [
+    "triceps_na_cadeira-1.svg"
+  ],
+  "triceps_testa_halteres": [
+    "triceps_testa_halteres-1.svg"
+  ]
+}

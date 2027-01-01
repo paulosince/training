@@ -9,7 +9,8 @@ const listar = (pasta) => readdirSync(join(raiz, pasta)).flatMap((nome) => {
   return statSync(caminho).isDirectory() ? listar(relative(raiz, caminho)) : [relative(raiz, caminho)];
 });
 
-const arquivos = ['./', 'index.html', 'manifest.webmanifest',
+// As imagens dos exercícios não entram: o app guarda só as que os planos usam.
+const arquivos = ['./', 'index.html', 'manifest.webmanifest', 'imagens/exercicios/lista.json',
   ...['css', 'js', 'fontes', 'icones'].flatMap(listar).filter((a) => !a.endsWith('.txt')).sort()];
 const caminhoSw = join(raiz, 'sw.js');
 const sw = readFileSync(caminhoSw, 'utf8').replace(

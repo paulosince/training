@@ -27,10 +27,7 @@ test('relógio em minutos e segundos', () => {
   assert.equal(formatarRelogio(0.2), '0:01');
 });
 
-test('todo exercício do catálogo inicial tem desenho', () => {
-  const sql = readFileSync(new URL('../banco/002_exercicios.sql', import.meta.url), 'utf8');
-  const codigos = [...sql.matchAll(/\('([a-z_0-9]+)', '/g)].map((m) => m[1]);
-  assert.equal(codigos.length, 20);
-  assert.deepEqual(codigos.filter((c) => !POSES[c]), []);
-  for (const c of codigos) for (const pose of posesDe(c)) assert.match(desenharPose(pose), /^<svg/);
+test('todo boneco desenhado é um SVG', () => {
+  for (const poses of Object.values(POSES)) for (const pose of poses) assert.match(desenharPose(pose), /^<svg/);
+  assert.match(desenharPose(posesDe('codigo_sem_desenho')[0]), /^<svg/);
 });

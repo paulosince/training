@@ -1,16 +1,82 @@
 // Quadros (1 a 3) de como o exercício é feito.
+//
+// As imagens ficam em imagens/exercicios/ e a lista diz quais arquivos cada
+// exercício mostra. Aceita SVG, PNG, JPG, GIF e WebP (animados também) e
+// vídeos curtos MP4 ou WebM, que tocam mudos e em repetição. Um exercício
+// fora da lista ganha um boneco desenhado na hora.
 import { h, svgDe } from '../nucleo/dom.js';
 import { desenharPose, posesDe } from '../dominio/figuras.js';
 
+const PASTA = 'imagens/exercicios/';
+const VIDEO = /\.(mp4|webm)$/i;
+let lista = {};
+
+/** Carrega a lista uma vez, ao abrir o app. Sem ela, o app usa os bonecos. */
+export async function prepararImagens() {
+  try {
+    const resposta = await fetch(`${PASTA}lista.json`);
+    if (resposta.ok) lista = await resposta.json();
+  } catch {
+    // sem lista: bonecos desenhados na hora
+  }
+}
+
+const guardadas = new Set();
+
+/**
+ * Baixa em segundo plano as imagens dos exercícios dos planos, para o
+ * service worker guardá-las e o treino abrir sem internet. Só baixa o que os
+ * planos usam, porque GIFs e vídeos podem ser pesados.
+ */
+export function guardarImagens(codigos) {
+  if (!navigator.onLine) return;
+  for (const codigo of codigos) {
+    for (const arquivo of lista[codigo] ?? []) {
+      if (guardadas.has(arquivo)) continue;
+      guardadas.add(arquivo);
+      fetch(PASTA + arquivo).catch(() => guardadas.delete(arquivo));
+    }
+  }
+}
+
+// Vídeo toca quando aparece na tela e pausa quando sai, inclusive quando o
+// cartão é movido na página (mover um vídeo o pausa).
+const vigia = 'IntersectionObserver' in window
+  ? new IntersectionObserver((entradas) => {
+    for (const { target, isIntersecting } of entradas) {
+      if (isIntersecting) target.play().catch(() => {});
+      else target.pause();
+    }
+  }, { threshold: 0.25 })
+  : null;
+
+function video(src) {
+  // mudo e em linha antes do src, senão o iPhone não toca sozinho
+  const el = h('video', { muted: true, defaultMuted: true, playsinline: true, loop: true, autoplay: true, preload: 'auto', class: 'midia', src });
+  vigia?.observe(el);
+  return el;
+}
+
+function midia(arquivo) {
+  const src = PASTA + arquivo;
+  return VIDEO.test(arquivo) ? video(src) : h('img', { src, alt: '', decoding: 'async', class: 'midia' });
+}
+
+function quadros(codigo) {
+  const arquivos = lista[codigo];
+  return arquivos?.length
+    ? arquivos.map(midia)
+    : posesDe(codigo).map((pose) => svgDe(desenharPose(pose)));
+}
+
 export function quadrosDoExercicio(codigo, nome) {
-  const poses = posesDe(codigo);
-  return h('div', { class: `quadros quadros-${poses.length}`, role: 'img', 'aria-label': `Como fazer: ${nome}` },
-    poses.map((pose, i) => h('figure', { class: 'quadro' },
-      svgDe(desenharPose(pose)),
-      poses.length > 1 ? h('span', { class: 'quadro-numero', 'aria-hidden': 'true' }, String(i + 1)) : null)));
+  const itens = quadros(codigo);
+  return h('div', { class: `quadros quadros-${itens.length}`, role: 'img', 'aria-label': `Como fazer: ${nome}` },
+    itens.map((item, i) => h('figure', { class: 'quadro' },
+      item,
+      itens.length > 1 ? h('span', { class: 'quadro-numero', 'aria-hidden': 'true' }, String(i + 1)) : null)));
 }
 
 export function miniaturaDoExercicio(codigo) {
-  const [pose] = posesDe(codigo);
-  return h('span', { class: 'miniatura', 'aria-hidden': 'true' }, svgDe(desenharPose(pose)));
+  return h('span', { class: 'miniatura', 'aria-hidden': 'true' }, quadros(codigo)[0]);
 }

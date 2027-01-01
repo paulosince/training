@@ -190,10 +190,14 @@
 .exercicio-corpo > :last-child { margin-bottom: 16px; }
 .quadros { display: grid; gap: 8px; grid-template-columns: repeat(var(--n, 1), minmax(0, 1fr)); }
 .quadros-2 { --n: 2; } .quadros-3 { --n: 3; }
-.quadro { margin: 0; position: relative; background: var(--superficie-2); border-radius: 16px; padding: 6px 4px 0; }
-.quadros-1 .quadro { padding: 6px 0 0; }
-.quadros-1 .figura { max-height: 150px; display: block; margin: 0 auto; }
-.quadro-numero { position: absolute; top: 8px; left: 10px; font-size: 11px; font-weight: 700; color: var(--texto-3); }
+.quadro {
+  /* moldura clara nos dois temas, porque fotos, GIFs e vídeos costumam ter fundo claro */
+  margin: 0; position: relative; background: var(--papel); color: var(--tinta); border-radius: 16px; overflow: hidden;
+  --superficie-2: var(--papel); --borda: #D3CEC4; --texto-3: #8A8F99;
+}
+.quadro .midia, .quadro .figura { display: block; width: 100%; aspect-ratio: 16 / 11; object-fit: contain; }
+.quadros-1 .midia, .quadros-1 .figura { max-height: 220px; margin: 0 auto; }
+.quadro-numero { position: absolute; top: 8px; left: 10px; font-size: 11px; font-weight: 700; color: #8A8F99; }
 .dica { color: var(--texto-2); font-size: 14px; line-height: 1.45; }
 .instrucao { font-size: 13px; color: var(--texto-2); margin-bottom: 8px; }
 .series { display: grid; gap: 10px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -310,3 +314,4 @@
   .aba:not(.aba-calendario), .tela-perfis, .calendario-fixo, .meses-rolagem { padding-left: max(20px, calc((100% - 640px) / 2)); padding-right: max(20px, calc((100% - 640px) / 2)); }
   .barra-abas { max-width: 480px; margin: 0 auto; }
 }
+.quadro .figura { color: var(--tinta); }

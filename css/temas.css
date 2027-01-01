@@ -2,6 +2,8 @@
 :root {
   --fonte-titulo: 'Bricolage Grotesque', ui-rounded, system-ui, sans-serif;
   --fonte-texto: 'Figtree', system-ui, -apple-system, sans-serif;
+  --papel: #F4F1EA; /* fundo dos quadros de exercício, nos dois temas */
+  --tinta: #17181C;
   --raio: 20px;
   --raio-grande: 28px;
   --curva: cubic-bezier(.2, .8, .2, 1);

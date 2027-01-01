@@ -1,0 +1,456 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://paulosince.github.io/training/modelos/treino.schema.json",
+  "title": "Plano de treino do app Training",
+  "description": "Gerado por ferramentas/gerar-catalogo.mjs. As instruções estão em modelos/README.md.",
+  "type": "object",
+  "required": [
+    "formato",
+    "nome",
+    "fases"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "formato": {
+      "const": 1,
+      "description": "Versão do formato. Sempre 1."
+    },
+    "nome": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Nome do plano, mostrado no app."
+    },
+    "fases": {
+      "type": "array",
+      "minItems": 1,
+      "description": "Em ordem. Cada fase ganha uma cor no calendário.",
+      "items": {
+        "type": "object",
+        "required": [
+          "nome",
+          "treinos"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "nome": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Nome da fase."
+          },
+          "treinos": {
+            "type": "array",
+            "minItems": 1,
+            "description": "Em ordem, um por dia de treino. A fase dura tantos dias de treino quantos forem os treinos.",
+            "items": {
+              "type": "object",
+              "required": [
+                "exercicios"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "nome": {
+                  "type": "string",
+                  "description": "Nome curto do treino (opcional)."
+                },
+                "voltas": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "description": "Quantas vezes a lista de exercícios se repete em circuito. Padrão 1."
+                },
+                "descanso_entre_voltas_s": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "description": "Descanso entre voltas, em segundos."
+                },
+                "exercicios": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "codigo"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                      "codigo": {
+                        "enum": [
+                          "agachamento",
+                          "agachamento_isometrico",
+                          "afundo",
+                          "elevacao_panturrilha",
+                          "agachamento_sumo",
+                          "agachamento_pulsado",
+                          "afundo_reverso",
+                          "afundo_lateral",
+                          "afundo_andando",
+                          "afundo_cruzado",
+                          "elevacao_panturrilha_unilateral",
+                          "agachamento_bulgaro",
+                          "subida_na_cadeira",
+                          "sentar_e_levantar",
+                          "agachamento_goblet",
+                          "agachamento_halteres",
+                          "afundo_halteres",
+                          "subida_na_cadeira_halteres",
+                          "elevacao_panturrilha_halteres",
+                          "agachamento_elastico",
+                          "extensao_joelho_elastico",
+                          "ponte_gluteo",
+                          "ponte_gluteo_unilateral",
+                          "ponte_isometrica",
+                          "coice_quatro_apoios",
+                          "hidrante",
+                          "concha",
+                          "elevacao_lateral_perna",
+                          "levantamento_terra_uma_perna",
+                          "bom_dia",
+                          "ponte_pes_na_cadeira",
+                          "levantamento_terra_romeno_halteres",
+                          "elevacao_quadril_halteres",
+                          "caminhada_lateral_elastico",
+                          "abducao_elastico",
+                          "coice_elastico",
+                          "ponte_elastico",
+                          "swing_kettlebell",
+                          "levantamento_terra_kettlebell",
+                          "flexao",
+                          "flexao_joelhos",
+                          "flexao_inclinada",
+                          "flexao_na_parede",
+                          "flexao_aberta",
+                          "flexao_isometrica",
+                          "flexao_toque_ombro",
+                          "flexao_declinada",
+                          "supino_halteres_chao",
+                          "crucifixo_halteres_chao",
+                          "pullover_halteres",
+                          "supino_elastico",
+                          "crucifixo_elastico",
+                          "superman",
+                          "nadador",
+                          "elevacao_y",
+                          "anjo_de_brucos",
+                          "remada_unilateral_halteres",
+                          "remada_curvada_halteres",
+                          "remada_elastico",
+                          "puxada_elastico",
+                          "abertura_elastico",
+                          "barra_fixa",
+                          "barra_negativa",
+                          "pendurado_na_barra",
+                          "elevacao_bracos",
+                          "flexao_pike",
+                          "prancha_toque_ombro",
+                          "desenvolvimento_halteres",
+                          "elevacao_lateral_halteres",
+                          "elevacao_frontal_halteres",
+                          "crucifixo_invertido_halteres",
+                          "desenvolvimento_elastico",
+                          "elevacao_lateral_elastico",
+                          "rotacao_externa_elastico",
+                          "puxada_para_o_rosto_elastico",
+                          "flexao_diamante",
+                          "triceps_na_cadeira",
+                          "rosca_direta_halteres",
+                          "rosca_martelo_halteres",
+                          "rosca_concentrada",
+                          "triceps_frances_halteres",
+                          "triceps_coice_halteres",
+                          "triceps_testa_halteres",
+                          "rosca_elastico",
+                          "triceps_elastico",
+                          "prancha",
+                          "prancha_lateral",
+                          "abdominal",
+                          "perdigueiro",
+                          "prancha_alta",
+                          "prancha_joelhos",
+                          "prancha_lateral_elevacao",
+                          "inseto_morto",
+                          "canoa",
+                          "tesoura",
+                          "abdominal_bicicleta",
+                          "elevacao_pernas",
+                          "abdominal_reverso",
+                          "abdominal_canivete",
+                          "giro_russo",
+                          "escalador_cruzado",
+                          "pallof_elastico",
+                          "giro_russo_halter",
+                          "flexao_lateral_halter",
+                          "escalador",
+                          "polichinelo",
+                          "marcha_no_lugar",
+                          "corrida_parada",
+                          "polichinelo_sem_salto",
+                          "corrida_joelho_alto",
+                          "corrida_calcanhar_no_gluteo",
+                          "burpee",
+                          "burpee_sem_salto",
+                          "agachamento_com_salto",
+                          "afundo_com_salto",
+                          "salto_estrela",
+                          "patinador",
+                          "socos_no_ar",
+                          "pular_corda_sem_corda",
+                          "pular_corda",
+                          "rotacao_ombros",
+                          "circulos_quadril",
+                          "rotacao_tornozelos",
+                          "rotacao_punhos",
+                          "gato_vaca",
+                          "maior_alongamento_do_mundo",
+                          "rotacao_toracica",
+                          "agachamento_profundo",
+                          "balanco_perna_frontal",
+                          "balanco_perna_lateral",
+                          "quadril_90_90",
+                          "inclinacao_pescoco",
+                          "passagem_ombros_bastao",
+                          "alongamento_posterior",
+                          "alongamento_posterior_em_pe",
+                          "alongamento_quadriceps",
+                          "alongamento_panturrilha",
+                          "alongamento_flexor_quadril",
+                          "alongamento_piriforme",
+                          "alongamento_borboleta",
+                          "alongamento_peitoral",
+                          "alongamento_ombro_cruzado",
+                          "alongamento_triceps",
+                          "alongamento_lateral",
+                          "postura_da_crianca",
+                          "cobra",
+                          "cachorro_olhando_para_baixo",
+                          "torcao_deitado",
+                          "alongamento_pescoco",
+                          "equilibrio_um_pe",
+                          "aviao",
+                          "caminhada_em_linha"
+                        ],
+                        "description": "Código do catálogo (modelos/exercicios.json)."
+                      },
+                      "series": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "description": "Séries. Padrão 1."
+                      },
+                      "repeticoes": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "description": "Só para exercícios do tipo repeticoes."
+                      },
+                      "duracao_s": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "description": "Só para exercícios do tipo tempo, em segundos."
+                      },
+                      "descanso_s": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "description": "Descanso depois de cada série, em segundos."
+                      }
+                    },
+                    "allOf": [
+                      {
+                        "if": {
+                          "properties": {
+                            "codigo": {
+                              "enum": [
+                                "agachamento",
+                                "afundo",
+                                "elevacao_panturrilha",
+                                "agachamento_sumo",
+                                "afundo_reverso",
+                                "afundo_lateral",
+                                "afundo_andando",
+                                "afundo_cruzado",
+                                "elevacao_panturrilha_unilateral",
+                                "agachamento_bulgaro",
+                                "subida_na_cadeira",
+                                "sentar_e_levantar",
+                                "agachamento_goblet",
+                                "agachamento_halteres",
+                                "afundo_halteres",
+                                "subida_na_cadeira_halteres",
+                                "elevacao_panturrilha_halteres",
+                                "agachamento_elastico",
+                                "extensao_joelho_elastico",
+                                "ponte_gluteo",
+                                "ponte_gluteo_unilateral",
+                                "coice_quatro_apoios",
+                                "hidrante",
+                                "concha",
+                                "elevacao_lateral_perna",
+                                "levantamento_terra_uma_perna",
+                                "bom_dia",
+                                "ponte_pes_na_cadeira",
+                                "levantamento_terra_romeno_halteres",
+                                "elevacao_quadril_halteres",
+                                "caminhada_lateral_elastico",
+                                "abducao_elastico",
+                                "coice_elastico",
+                                "ponte_elastico",
+                                "swing_kettlebell",
+                                "levantamento_terra_kettlebell",
+                                "flexao",
+                                "flexao_joelhos",
+                                "flexao_inclinada",
+                                "flexao_na_parede",
+                                "flexao_aberta",
+                                "flexao_toque_ombro",
+                                "flexao_declinada",
+                                "supino_halteres_chao",
+                                "crucifixo_halteres_chao",
+                                "pullover_halteres",
+                                "supino_elastico",
+                                "crucifixo_elastico",
+                                "superman",
+                                "elevacao_y",
+                                "anjo_de_brucos",
+                                "remada_unilateral_halteres",
+                                "remada_curvada_halteres",
+                                "remada_elastico",
+                                "puxada_elastico",
+                                "abertura_elastico",
+                                "barra_fixa",
+                                "barra_negativa",
+                                "elevacao_bracos",
+                                "flexao_pike",
+                                "prancha_toque_ombro",
+                                "desenvolvimento_halteres",
+                                "elevacao_lateral_halteres",
+                                "elevacao_frontal_halteres",
+                                "crucifixo_invertido_halteres",
+                                "desenvolvimento_elastico",
+                                "elevacao_lateral_elastico",
+                                "rotacao_externa_elastico",
+                                "puxada_para_o_rosto_elastico",
+                                "flexao_diamante",
+                                "triceps_na_cadeira",
+                                "rosca_direta_halteres",
+                                "rosca_martelo_halteres",
+                                "rosca_concentrada",
+                                "triceps_frances_halteres",
+                                "triceps_coice_halteres",
+                                "triceps_testa_halteres",
+                                "rosca_elastico",
+                                "triceps_elastico",
+                                "abdominal",
+                                "perdigueiro",
+                                "prancha_lateral_elevacao",
+                                "inseto_morto",
+                                "abdominal_bicicleta",
+                                "elevacao_pernas",
+                                "abdominal_reverso",
+                                "abdominal_canivete",
+                                "giro_russo",
+                                "pallof_elastico",
+                                "giro_russo_halter",
+                                "flexao_lateral_halter",
+                                "burpee",
+                                "burpee_sem_salto",
+                                "agachamento_com_salto",
+                                "afundo_com_salto",
+                                "salto_estrela",
+                                "gato_vaca",
+                                "maior_alongamento_do_mundo",
+                                "rotacao_toracica",
+                                "balanco_perna_frontal",
+                                "balanco_perna_lateral",
+                                "quadril_90_90",
+                                "passagem_ombros_bastao"
+                              ]
+                            }
+                          }
+                        },
+                        "then": {
+                          "required": [
+                            "repeticoes"
+                          ],
+                          "not": {
+                            "required": [
+                              "duracao_s"
+                            ]
+                          }
+                        }
+                      },
+                      {
+                        "if": {
+                          "properties": {
+                            "codigo": {
+                              "enum": [
+                                "agachamento_isometrico",
+                                "agachamento_pulsado",
+                                "ponte_isometrica",
+                                "flexao_isometrica",
+                                "nadador",
+                                "pendurado_na_barra",
+                                "prancha",
+                                "prancha_lateral",
+                                "prancha_alta",
+                                "prancha_joelhos",
+                                "canoa",
+                                "tesoura",
+                                "escalador_cruzado",
+                                "escalador",
+                                "polichinelo",
+                                "marcha_no_lugar",
+                                "corrida_parada",
+                                "polichinelo_sem_salto",
+                                "corrida_joelho_alto",
+                                "corrida_calcanhar_no_gluteo",
+                                "patinador",
+                                "socos_no_ar",
+                                "pular_corda_sem_corda",
+                                "pular_corda",
+                                "rotacao_ombros",
+                                "circulos_quadril",
+                                "rotacao_tornozelos",
+                                "rotacao_punhos",
+                                "agachamento_profundo",
+                                "inclinacao_pescoco",
+                                "alongamento_posterior",
+                                "alongamento_posterior_em_pe",
+                                "alongamento_quadriceps",
+                                "alongamento_panturrilha",
+                                "alongamento_flexor_quadril",
+                                "alongamento_piriforme",
+                                "alongamento_borboleta",
+                                "alongamento_peitoral",
+                                "alongamento_ombro_cruzado",
+                                "alongamento_triceps",
+                                "alongamento_lateral",
+                                "postura_da_crianca",
+                                "cobra",
+                                "cachorro_olhando_para_baixo",
+                                "torcao_deitado",
+                                "alongamento_pescoco",
+                                "equilibrio_um_pe",
+                                "aviao",
+                                "caminhada_em_linha"
+                              ]
+                            }
+                          }
+                        },
+                        "then": {
+                          "required": [
+                            "duracao_s"
+                          ],
+                          "not": {
+                            "required": [
+                              "repeticoes"
+                            ]
+                          }
+                        }
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "formato": 1,
+  "nome": "Plano de exemplo: começo sem equipamento",
+  "fases": [
+    {
+      "nome": "Adaptação",
+      "treinos": [
+        {
+          "nome": "Corpo todo A",
+          "exercicios": [
+            { "codigo": "marcha_no_lugar", "duracao_s": 60 },
+            { "codigo": "agachamento", "series": 2, "repeticoes": 10, "descanso_s": 45 },
+            { "codigo": "flexao_inclinada", "series": 2, "repeticoes": 8, "descanso_s": 45 },
+            { "codigo": "ponte_gluteo", "series": 2, "repeticoes": 12, "descanso_s": 45 },
+            { "codigo": "prancha_joelhos", "series": 2, "duracao_s": 20, "descanso_s": 30 },
+            { "codigo": "postura_da_crianca", "duracao_s": 40 }
+          ]
+        },
+        {
+          "nome": "Corpo todo B",
+          "exercicios": [
+            { "codigo": "polichinelo_sem_salto", "duracao_s": 60 },
+            { "codigo": "afundo_reverso", "series": 2, "repeticoes": 8, "descanso_s": 45 },
+            { "codigo": "superman", "series": 2, "repeticoes": 10, "descanso_s": 45 },
+            { "codigo": "inseto_morto", "series": 2, "repeticoes": 8, "descanso_s": 30 },
+            { "codigo": "alongamento_posterior", "duracao_s": 40 }
+          ]
+        }
+      ]
+    },
+    {
+      "nome": "Circuito",
+      "treinos": [
+        {
+          "nome": "Circuito de pernas e core",
+          "voltas": 3,
+          "descanso_entre_voltas_s": 60,
+          "exercicios": [
+            { "codigo": "agachamento", "repeticoes": 12, "descanso_s": 15 },
+            { "codigo": "elevacao_panturrilha", "repeticoes": 15, "descanso_s": 15 },
+            { "codigo": "prancha", "duracao_s": 30, "descanso_s": 15 },
+            { "codigo": "escalador", "duracao_s": 30 }
+          ]
+        },
+        {
+          "nome": "Com halteres",
+          "exercicios": [
+            { "codigo": "agachamento_goblet", "series": 3, "repeticoes": 10, "descanso_s": 60 },
+            { "codigo": "remada_unilateral_halteres", "series": 3, "repeticoes": 10, "descanso_s": 60 },
+            { "codigo": "desenvolvimento_halteres", "series": 3, "repeticoes": 8, "descanso_s": 60 },
+            { "codigo": "alongamento_peitoral", "duracao_s": 30 }
+          ]
+        }
+      ]
+    }
+  ]
+}
