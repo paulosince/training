@@ -5,7 +5,7 @@
 // vídeos curtos MP4 ou WebM, que tocam mudos e em repetição. Um exercício
 // fora da lista ganha um boneco desenhado na hora.
 import { h, svgDe } from '../nucleo/dom.js';
-import { desenharPose, posesDe } from '../dominio/figuras.js';
+import { desenharPose, POSES } from '../dominio/figuras.js';
 
 const PASTA = 'imagens/exercicios/';
 const VIDEO = /\.(mp4|webm)$/i;
@@ -79,7 +79,7 @@ function quadros(codigo) {
   const arquivos = lista[codigo];
   return arquivos?.length
     ? arquivos.map(midia)
-    : posesDe(codigo).map((pose) => svgDe(desenharPose(pose)));
+    : POSES[codigo]?.map((pose) => svgDe(desenharPose(pose))) || [h('p', { class: 'guia-indisponivel' }, 'Demonstração ainda indisponível. Peça ao instrutor.')];
 }
 
 export function quadrosDoExercicio(codigo, nome) {

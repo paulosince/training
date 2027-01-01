@@ -18,3 +18,23 @@ Dicas:
 - Use imagens que você fez ou com licença livre.
 
 Depois de trocar, rode `node ferramentas/gerar-catalogo.mjs`, que atualiza `modelos/exercicios.json`, e publique. Ele não sobrescreve o que você trocou.
+
+## Guias originais de academia · 01/01/2027
+
+- rosca_direta_halteres
+- rosca_martelo_halteres
+- rosca_concentrada
+- elevacao_lateral_halteres
+- elevacao_frontal_halteres
+- desenvolvimento_halteres
+- triceps_coice_halteres
+- triceps_frances_halteres
+- triceps_testa_halteres
+- supino_halteres_chao
+- remada_curvada_halteres
+- remada_unilateral_halteres
+- agachamento_goblet
+- agachamento_halteres
+- elevacao_panturrilha_halteres
+
+Referências de técnica, sem cópia de imagens: [Mayo Clinic](https://www.mayoclinic.org/healthy-lifestyle/fitness/in-depth/strength-training/art-20046031), [rosca com halteres](https://www.mayoclinic.org/healthy-lifestyle/fitness/multimedia/biceps-curl/vid-20084675), [supino](https://www.mayoclinic.org/healthy-lifestyle/fitness/multimedia/chest-press/vid-20084677), [remada](https://www.mayoclinic.org/healthy-lifestyle/fitness/multimedia/bent-over-row/vid-20084680), [ACE](https://www.acefitness.org/resources/everyone/exercise-library/). Diagramas originais esquemáticos, não prescrição clínica. O instrutor deve orientar carga, amplitude e ajuste de aparelhos. Outros exercícios continuam com guias provisórios ou indisponíveis, identificados na biblioteca.

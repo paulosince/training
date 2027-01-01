@@ -315,3 +315,5 @@
   .barra-abas { max-width: 480px; margin: 0 auto; }
 }
 .quadro .figura { color: var(--tinta); }
+
+.botao-biblioteca,.atalho-treino{margin:10px 0;background:#F4F1EA;color:#17181C;border:0;border-radius:18px;font-weight:700;min-height:44px;width:100%}.dia-hoje{cursor:pointer}.biblioteca-exercicios{padding:8px 16px 22px;max-height:78dvh;overflow-y:auto}.biblioteca-exercicios .topo-linha{display:flex;gap:10px;align-items:center;justify-content:space-between}.nota-guia{font-size:14px;opacity:.8;margin:12px 0}.busca-guia{display:block;width:100%;border:1px solid #8A8F99;border-radius:16px;background:transparent;padding:13px;font:inherit;color:inherit;margin:12px 0}.catalogo-guias{display:grid;gap:9px}.guia-cartao{border:1px solid #8a8f9955;border-radius:16px;padding:10px 12px}.guia-cartao summary{cursor:pointer;list-style:none;display:flex;flex-direction:column;gap:3px;font-weight:650;padding:6px 0}.guia-cartao summary small{font-weight:400;font-size:12px;opacity:.75}.guia-corpo p{font-size:14px;margin:10px 0}.guia-indisponivel{padding:14px;background:#f2eee3;color:#474b50;border-radius:12px;font-size:13px}

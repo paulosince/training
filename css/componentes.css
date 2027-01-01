@@ -34,7 +34,7 @@
 
 /* Barra de abas flutuante, com a pílula que acompanha o dedo. */
 .barra-abas {
-  position: absolute; left: 16px; right: 16px; bottom: calc(14px + var(--seguro-baixo));
+  position: absolute; left: 16px; right: 16px; bottom: clamp(7px, calc(var(--seguro-baixo) * .55), 21px);
   height: 64px; padding: 6px; border-radius: 32px;
   background: var(--vidro); border: 1px solid var(--borda);
   -webkit-backdrop-filter: blur(20px) saturate(1.6); backdrop-filter: blur(20px) saturate(1.6);

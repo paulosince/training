@@ -4,12 +4,27 @@ import { ICONES } from '../nucleo/icones.js';
 import { vibrar, movimentoReduzido } from '../nucleo/movimento.js';
 import { avatar } from '../componentes/avatar.js';
 import { quadrosDoExercicio } from '../componentes/figura-exercicio.js';
+import { abrirFolha } from '../componentes/folha.js';
 import { cronometro } from '../componentes/cronometro.js';
 import { exerciciosDoTreino, resumoDoExercicio, formatarRelogio } from '../dominio/plano.js';
 import { catalogoDe, corDaFase } from '../dominio/visao.js';
 import { descreverDia, hoje as hojeChave } from '../dominio/datas.js';
 import { lerProgresso, gravarProgresso, registrarTreino } from '../dados/sincronizacao.js';
 
+const GUIAS_PRONTOS=new Set(["agachamento","agachamento_isometrico","afundo","ponte_gluteo","flexao","flexao_joelhos","flexao_inclinada","prancha","prancha_lateral","abdominal","escalador","polichinelo","marcha_no_lugar","corrida_parada","superman","elevacao_panturrilha","elevacao_bracos","rotacao_ombros","perdigueiro","alongamento_posterior","rosca_direta_halteres","rosca_martelo_halteres","rosca_concentrada","elevacao_lateral_halteres","elevacao_frontal_halteres","desenvolvimento_halteres","triceps_coice_halteres","triceps_frances_halteres","triceps_testa_halteres","supino_halteres_chao","remada_curvada_halteres","remada_unilateral_halteres","agachamento_goblet","agachamento_halteres","elevacao_panturrilha_halteres"]);
+const normalizar=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+async function abrirBiblioteca(){
+ const busca=h('input',{type:'search',placeholder:'Ex.: rosca, supino, agachamento','aria-label':'Buscar exercício',class:'busca-guia'}),resultados=h('div',{class:'catalogo-guias'});let fechar=()=>{};
+ const conteudo=h('div',{class:'biblioteca-exercicios'},h('div',{class:'topo-linha'},h('h2',{},'Biblioteca de exercícios'),h('button',{type:'button',class:'botao',onclick:()=>fechar()},'Fechar')),h('p',{class:'nota-guia'},'Demonstrações gerais. O instrutor orienta carga, aparelho e amplitude.'),busca,resultados);fechar=abrirFolha('Biblioteca de exercícios',conteudo);
+ try{const resposta=await fetch('modelos/exercicios.json');if(!resposta.ok)throw Error();const catalogo=await resposta.json();
+  function render(){const termo=normalizar(busca.value);resultados.replaceChildren();const itens=catalogo.filter(e=>normalizar(e.nome+' '+e.codigo+' '+e.grupo+' '+e.equipamento).includes(termo)).sort((x,y)=>Number(GUIAS_PRONTOS.has(y.codigo))-Number(GUIAS_PRONTOS.has(x.codigo))||x.nome.localeCompare(y.nome,'pt-BR'));
+   for(const e of itens){const pronto=GUIAS_PRONTOS.has(e.codigo),corpo=h('div',{class:'guia-corpo'},h('p',{},e.dica||'')),linha=h('details',{class:'guia-cartao'},h('summary',{},h('span',{},e.nome),h('small',{},pronto?'Guia disponível':'Imagem em preparação')),corpo);
+    linha.addEventListener('toggle',()=>{if(linha.open&&!corpo.dataset.aberto){corpo.dataset.aberto='sim';corpo.prepend(pronto?quadrosDoExercicio(e.codigo,e.nome):h('p',{class:'guia-indisponivel'},'Demonstração ainda indisponível. Peça ao instrutor.'))}});resultados.append(linha);}
+   if(!itens.length)resultados.append(h('p',{},'Nenhum exercício encontrado.'));}
+  busca.addEventListener('input',render);render();
+ }catch{resultados.replaceChildren(h('p',{},'Não foi possível abrir a biblioteca. Tente novamente com internet.'))}
+}
+function botaoBiblioteca(){return h('button',{type:'button',class:'botao botao-largo botao-biblioteca',onclick:abrirBiblioteca},'Consultar exercícios')}
 export function abaTreino({ ir, aoConcluir }) {
   const el = h('section', { class: 'aba aba-treino', 'aria-label': 'Treino' });
   let chaveAtual = null;
@@ -24,7 +39,7 @@ export function abaTreino({ ir, aoConcluir }) {
       h('header', { class: 'treino-topo neutro' }, h('div', { class: 'topo-linha' },
         h('div', {}, h('p', { class: 'sobretitulo' }, descreverDia(hojeChave())), h('h1', {}, titulo)),
         h('button', { class: 'botao-avatar', type: 'button', 'aria-label': 'Trocar de perfil', onclick: () => ir.perfis() }, avatar(pessoa, 44)))),
-      h('div', { class: `treino-vazio ${classe}` }, texto));
+      h('div', { class: `treino-vazio ${classe}` }, texto,botaoBiblioteca()));
   }
 
   async function montarTreino({ pessoa, jornada, dados }) {
@@ -167,7 +182,7 @@ export function abaTreino({ ir, aoConcluir }) {
             h('p', { class: 'data' }, descreverDia(dia))),
           h('button', { class: 'botao-avatar', type: 'button', 'aria-label': 'Trocar de perfil', onclick: () => ir.perfis() }, avatar(pessoa, 44))),
         h('div', { class: 'segmentos-treino', 'aria-hidden': 'true' }, segmentos)),
-      h('div', { class: 'lista-exercicios' }, cartoes.map((c) => c.cartao), concluir, notaConcluir));
+      h('div', { class: 'lista-exercicios' }, botaoBiblioteca(),cartoes.map((c) => c.cartao), concluir, notaConcluir));
     atualizarTudo();
   }
 

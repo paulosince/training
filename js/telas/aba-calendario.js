@@ -13,7 +13,7 @@ const MESES_INICIAIS = { antes: 2, depois: 3 };
 const MESES_POR_VEZ = 2;
 const SIGLAS = ['D', 'S', 'T', 'Q', 'Q', 'S', 'S'];
 
-export function abaCalendario({ ir }) {
+export function abaCalendario({ ir, aoAbrirTreino }) {
   const numero = h('span', { class: 'sequencia-numero' }, '');
   const rotulo = h('span', { class: 'sequencia-rotulo' }, 'dias seguidos');
   const gelos = h('div', { class: 'gelos' }, Array.from({ length: CONGELAMENTOS_POR_SEMANA }, () => svgDe(ICONES.gelo)));
@@ -21,6 +21,7 @@ export function abaCalendario({ ir }) {
   const lugarAvatar = h('button', { class: 'botao-avatar', type: 'button', 'aria-label': 'Trocar de perfil', onclick: () => ir.perfis() });
   const recuperacao = h('p', { class: 'recuperacao', hidden: true });
   const fase = h('div', { class: 'cartao-fase' });
+  const atalhoHoje=h('button',{type:'button',class:'botao atalho-treino',onclick:()=>aoAbrirTreino()},'Abrir treino de hoje');
 
   const cabecalho = h('header', { class: 'calendario-topo' },
     h('div', { class: 'sequencia' },
@@ -37,7 +38,7 @@ export function abaCalendario({ ir }) {
   const sentinelaFim = h('div', { class: 'sentinela', 'aria-hidden': 'true' });
   const rolagem = h('div', { class: 'meses-rolagem' }, sentinelaTopo, meses, sentinelaFim);
   const aba = h('section', { class: 'aba aba-calendario', 'aria-label': 'Calendário' },
-    h('div', { class: 'calendario-fixo' }, cabecalho, recuperacao, fase, legenda), rolagem);
+    h('div', { class: 'calendario-fixo' }, cabecalho, recuperacao, fase, atalhoHoje, legenda), rolagem);
 
   const montados = new Map(); // "ano-mes" -> { el, celulas: Map(dia -> el) }
   let primeiro;
@@ -54,7 +55,7 @@ export function abaCalendario({ ir }) {
     for (const dia of dias) {
       const faixa = h('span', { class: 'faixa', 'aria-hidden': 'true' });
       const bola = h('span', { class: 'bola' }, String(dataDe(dia).getDate()));
-      const celula = h('span', { class: 'dia', role: 'gridcell', dataset: { dia } }, faixa, bola);
+      const celula = h('span', { class: 'dia', role: 'gridcell', dataset: { dia } }, faixa, bola);celula.addEventListener('click',()=>{if(dia===hoje)aoAbrirTreino()});celula.addEventListener('keydown',e=>{if(dia===hoje&&['Enter',' '].includes(e.key)){e.preventDefault();aoAbrirTreino()}});
       celulas.set(dia, celula);
       grade.append(celula);
     }
@@ -89,7 +90,7 @@ export function abaCalendario({ ir }) {
         temFase && seguinte?.fase !== info.fase ? 'faixa-fim' : '',
       ].filter(Boolean).join(' ');
       celula.setAttribute('aria-label', `${descreverDia(dia)}: ${descricao(tipo, info)}`);
-      if (dia === hoje) celula.setAttribute('aria-current', 'date');
+      if(dia===hoje){celula.setAttribute('aria-current','date');celula.tabIndex=0;}else{celula.removeAttribute('aria-current');celula.tabIndex=-1;}
     }
     subtitulo.textContent = [...fases].join(' · ');
   }
@@ -172,7 +173,7 @@ export function abaCalendario({ ir }) {
       if (j.recuperacao) {
         recuperacao.textContent = `Dá para recuperar a sequência de ${j.recuperacao.sequenciaPerdida} dias: faça dois treinos no mesmo dia, com 4 horas entre eles, até ${descreverDia(j.recuperacao.prazo).toLowerCase()}.`;
       }
-      atualizarFase(j.proximo);
+      atualizarFase(j.proximo);atalhoHoje.textContent=j.feitosHoje?.length?'Ver treino de hoje':j.proximo?'Abrir treino de hoje':'Consultar exercícios';
       montados.forEach(pintarMes);
     },
     desmontar: () => observador.disconnect(),

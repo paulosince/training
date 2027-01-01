@@ -15,7 +15,7 @@ const ABAS = [
 ];
 
 export function telaPrincipal({ pessoaId, ir, abaInicial = 'calendario' }) {
-  const calendario = abaCalendario({ ir });
+  const calendario = abaCalendario({ ir, aoAbrirTreino:()=>irPara('treino') });
   const treino = abaTreino({ ir, aoConcluir: () => irPara('calendario', () => calendario.irParaHoje(true)) });
   const perfil = abaPerfil({ ir });
   const abas = [calendario, treino, perfil];

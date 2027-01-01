@@ -37,7 +37,7 @@ img { display: block; }
   clip: rect(0 0 0 0); white-space: nowrap;
 }
 
-#app { height: 100%; position: relative; overflow: hidden; }
+#app { height: 100%; height: 100dvh; position: relative; overflow: hidden; }
 .tela { position: absolute; inset: 0; display: flex; flex-direction: column; }
 
 /* Trocas de tela: tudo desliza, nada pisca. */
