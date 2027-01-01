@@ -1,0 +1,105 @@
+/* Botões */
+.botao {
+  appearance: none; border: 0; cursor: pointer;
+  min-height: 52px; padding: 0 22px; border-radius: 26px;
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  font-size: 17px; font-weight: 700;
+  background: var(--superficie-2); color: var(--texto);
+  transition: transform var(--tempo-curto) var(--curva), background-color var(--tempo-medio) var(--curva),
+    color var(--tempo-medio) var(--curva), opacity var(--tempo-medio) var(--curva);
+}
+.botao:active { transform: scale(.97); }
+.botao-principal { background: var(--destaque); color: var(--destaque-tinta); }
+.botao-cor { background: var(--c); color: var(--ct); }
+.botao-linha { background: transparent; box-shadow: inset 0 0 0 2px var(--borda); }
+.botao-texto { background: transparent; color: var(--texto-2); font-weight: 600; min-height: 44px; }
+.botao[disabled] { opacity: .45; cursor: default; }
+.botao-largo { width: 100%; }
+
+/* Avatar: foto ou inicial sobre a cor da pessoa. */
+.avatar {
+  --tam: 44px;
+  width: var(--tam); height: var(--tam); border-radius: 50%; flex-shrink: 0;
+  background: var(--c); color: var(--ct);
+  display: grid; place-items: center; overflow: hidden;
+  font-family: var(--fonte-titulo); font-weight: 800; font-size: calc(var(--tam) * .44);
+}
+.avatar img { width: 100%; height: 100%; object-fit: cover; }
+
+/* Cartão */
+.cartao {
+  background: var(--superficie); border-radius: var(--raio-grande); padding: 16px;
+  transition: background-color var(--tempo-medio) var(--curva), box-shadow var(--tempo-medio) var(--curva);
+}
+
+/* Barra de abas flutuante, com a pílula que acompanha o dedo. */
+.barra-abas {
+  position: absolute; left: 16px; right: 16px; bottom: calc(14px + var(--seguro-baixo));
+  height: 64px; padding: 6px; border-radius: 32px;
+  background: var(--vidro); border: 1px solid var(--borda);
+  -webkit-backdrop-filter: blur(20px) saturate(1.6); backdrop-filter: blur(20px) saturate(1.6);
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); z-index: 5;
+}
+.barra-abas .pilula {
+  position: absolute; top: 6px; left: 6px; height: 52px; width: calc((100% - 12px) / 3);
+  border-radius: 26px; background: var(--destaque);
+  transform: translateX(calc(var(--progresso, 0) * 100%));
+}
+.barra-abas button {
+  position: relative; z-index: 1; border: 0; background: none; cursor: pointer;
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  font-size: 14px; font-weight: 700; color: var(--texto-2); border-radius: 26px;
+  transition: color var(--tempo-medio) var(--curva);
+}
+.barra-abas button[aria-selected='true'] { color: var(--destaque-tinta); }
+
+/* Faixa de status (sem internet, enviando…) que desliza de cima. */
+.aviso {
+  position: absolute; top: calc(8px + var(--seguro-topo)); left: 50%; z-index: 6;
+  transform: translate(-50%, calc(-100% - 24px)); padding: 8px 14px; border-radius: 18px;
+  background: var(--superficie-2); color: var(--texto-2); font-size: 13px; font-weight: 600;
+  display: flex; align-items: center; gap: 8px; white-space: nowrap;
+  transition: transform var(--tempo-longo) var(--curva);
+}
+.aviso.visivel { transform: translate(-50%, 0); }
+
+/* Folha que sobe de baixo */
+.folha-fundo {
+  position: absolute; inset: 0; z-index: 10; background: rgb(0 0 0 / 0%);
+  transition: background-color var(--tempo-longo) var(--curva);
+}
+.folha-fundo.aberta { background: rgb(0 0 0 / 45%); }
+.folha {
+  position: absolute; left: 0; right: 0; bottom: 0; max-height: 90%; overflow: auto;
+  background: var(--superficie); border-radius: 28px 28px 0 0;
+  padding: 12px 20px calc(24px + var(--seguro-baixo));
+  transform: translateY(100%); transition: transform var(--tempo-longo) var(--curva);
+}
+.folha-fundo.aberta .folha { transform: none; }
+.folha .alca { width: 40px; height: 5px; border-radius: 3px; background: var(--borda); margin: 0 auto 16px; }
+
+/* Campos */
+.campo { display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600; color: var(--texto-2); }
+.campo input {
+  font: inherit; font-size: 17px; color: var(--texto); background: var(--superficie-2);
+  border: 2px solid transparent; border-radius: 14px; padding: 12px 14px; min-height: 50px;
+  transition: border-color var(--tempo-curto) var(--curva);
+}
+.campo input:focus { outline: none; border-color: var(--cor-4); }
+
+/* Escolha segmentada (tema, dias) */
+.segmentos { display: grid; gap: 6px; }
+.segmentos button {
+  border: 0; cursor: pointer; min-height: 44px; border-radius: 14px; font-weight: 700; font-size: 15px;
+  background: transparent; color: var(--texto-2); box-shadow: inset 0 0 0 2px var(--borda);
+  transition: background-color var(--tempo-medio) var(--curva), color var(--tempo-medio) var(--curva), box-shadow var(--tempo-medio) var(--curva);
+}
+.segmentos button[aria-pressed='true'] { background: var(--destaque); color: var(--destaque-tinta); box-shadow: none; }
+
+/* Figuras dos exercícios */
+.figura { width: 100%; height: auto; color: var(--texto); }
+.fig-corpo { fill: none; stroke: currentColor; stroke-width: 4.5; stroke-linecap: round; stroke-linejoin: round; }
+.fig-cabeca { fill: var(--superficie-2); }
+.fig-tras { opacity: .38; }
+.fig-chao { stroke: var(--borda); stroke-width: 2; stroke-linecap: round; }
+.fig-objeto { fill: none; stroke: var(--texto-3); stroke-width: 3; stroke-linecap: round; }

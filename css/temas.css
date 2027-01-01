@@ -1,0 +1,67 @@
+/* Cores e medidas. O tema vem de data-tema no <html> (js/nucleo/tema.js). */
+:root {
+  --fonte-titulo: 'Bricolage Grotesque', ui-rounded, system-ui, sans-serif;
+  --fonte-texto: 'Figtree', system-ui, -apple-system, sans-serif;
+  --raio: 20px;
+  --raio-grande: 28px;
+  --curva: cubic-bezier(.2, .8, .2, 1);
+  --tempo-curto: 220ms;
+  --tempo-medio: 380ms;
+  --tempo-longo: 560ms;
+  --seguro-topo: env(safe-area-inset-top, 0px);
+  --seguro-baixo: env(safe-area-inset-bottom, 0px);
+
+  /* Fases e pessoas: a mesma cor suave (a fazer) e viva (feito). */
+  --cor-0: #FF8A65; --cor-1: #3DD6C3; --cor-2: #A78BFA; --cor-3: #FFB547;
+  --cor-4: #5AB2FF; --cor-5: #F472B6; --cor-6: #9BD35A; --cor-7: #F2C94C;
+  --tinta-0: #2A130B; --tinta-1: #08302B; --tinta-2: #1E1240; --tinta-3: #332000;
+  --tinta-4: #06243F; --tinta-5: #3A0B25; --tinta-6: #1B2E06; --tinta-7: #2E2500;
+  --gelo: #8FD3FF; --gelo-tinta: #0B2A3D;
+  --chama: #FFB547;
+}
+
+:root, [data-tema='escuro'] {
+  color-scheme: dark;
+  --fundo: #0F1115;
+  --superficie: #181B22;
+  --superficie-2: #20242D;
+  --borda: #2A2F3A;
+  --texto: #F4F1EA;
+  --texto-2: #A3A9B5;
+  --texto-3: #6B7280;
+  --destaque: #F4F1EA;
+  --destaque-tinta: #15171C;
+  --suave: 18%;
+  --vidro: rgb(24 27 34 / 82%);
+}
+
+[data-tema='claro'] {
+  color-scheme: light;
+  --fundo: #F5F3EE;
+  --superficie: #FFFFFF;
+  --superficie-2: #EDEAE3;
+  --borda: #DEDAD1;
+  --texto: #17181C;
+  --texto-2: #5C6270;
+  --texto-3: #8A8F99;
+  --destaque: #17181C;
+  --destaque-tinta: #FFFFFF;
+  --suave: 24%;
+  --vidro: rgb(255 255 255 / 80%);
+  --cor-0: #F26A43; --cor-1: #16B8A4; --cor-2: #8B6CF2; --cor-3: #F29A1D;
+  --cor-4: #2F8CEB; --cor-5: #E24E9A; --cor-6: #6DB22F; --cor-7: #D9A916;
+  --gelo: #4FB3EE;
+  --chama: #F08A00;
+}
+
+/* Classe de cor: fase ou pessoa. --c-texto é a mesma cor com contraste para texto. */
+[class*='cor-'] { --c-texto: var(--c); }
+[data-tema='claro'] [class*='cor-'] { --c-texto: color-mix(in srgb, var(--c) 58%, #000); }
+.cor-0 { --c: var(--cor-0); --ct: var(--tinta-0); }
+.cor-1 { --c: var(--cor-1); --ct: var(--tinta-1); }
+.cor-2 { --c: var(--cor-2); --ct: var(--tinta-2); }
+.cor-3 { --c: var(--cor-3); --ct: var(--tinta-3); }
+.cor-4 { --c: var(--cor-4); --ct: var(--tinta-4); }
+.cor-5 { --c: var(--cor-5); --ct: var(--tinta-5); }
+.cor-6 { --c: var(--cor-6); --ct: var(--tinta-6); }
+.cor-7 { --c: var(--cor-7); --ct: var(--tinta-7); }

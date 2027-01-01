@@ -1,31 +1,55 @@
 # Training
 
-Aplicativo iOS nativo de exercícios sem máquinas ou equipamentos especializados.
+O treino da família, um dia depois do outro. É um app web instalável (PWA): abre no navegador e, no iPhone, pode ir para a tela de início pelo botão Compartilhar › Adicionar à Tela de Início.
 
-## Produto
+## O que o app faz
 
-- Jornada: calendário vertical móvel de 12 meses, começando no mês atual. Fases independentes das fronteiras mensais; cores suaves para pendências e vibrantes para exercícios realizados.
-- Header lúdico, streak grande alinhado à esquerda e personagem treinador animado no centro.
-- Três congelamentos renovados semanalmente, aos domingos. Se o streak zerar, recuperação uma única vez com dois treinos no mesmo dia, com intervalo mínimo de 4 horas entre eles, em até 1 semana.
-- Treino: demonstração animada em loop (Rive, `.riv`, vinda do catálogo de exercícios), início, pausa, retomada, tempo, repetições, séries, voltas e descanso quando aplicáveis. Interface simples, sem distrações.
-- Personal: a tela de personal fica fora por enquanto. Ainda em aberto se o botão de dúvidas na execução do treino permanece.
-- Login Google; avaliar alternativa Apple conforme requisitos de distribuição.
-- Neon para persistência; integração com OpenAI API por backend seguro. Treinos elaborados no ChatGPT também poderão ser cadastrados no Neon.
+- **Perfis da família:** ao abrir, aparece uma fotinha para cada pessoa cadastrada, como no Windows. Dá para cadastrar mais pessoas, com nome, cor e foto.
+- **Calendário:** rolagem vertical sem fim, para o passado e para o futuro. Mostra a sequência de dias (streak), os dias feitos, os congelados, os de descanso e o fundo colorido da fase em que cada dia cai.
+- **Treino:** o treino do dia, com desenhos de como fazer cada exercício (1 a 3 posições), um toque para cada série feita e cronômetro para os exercícios por tempo.
+- **Perfil:** dias de descanso de cada pessoa, tema claro, escuro ou o do aparelho, pessoas da família, convite para outra conta Google e saída da conta.
+- **Sem internet:** o app abre e funciona sem internet. O que for feito fica guardado no aparelho e sobe para o banco quando a conexão voltar.
+- **Movimento:** nada surge nem some do nada. Telas deslizam, a pílula da barra de abas acompanha o dedo, séries se enchem de cor e cartões feitos se recolhem. Com "reduzir movimento" ligado no aparelho, as animações ficam curtas.
 
-## Arquitetura proposta
+As regras de sequência, congelamento e recuperação estão em [`docs/PRODUCT.md`](docs/PRODUCT.md).
 
-Swift e SwiftUI; componentes reutilizáveis, estado centralizado, reatividade, continuidade visual, animações, transições, feedback háptico e acessibilidade. Desenvolvimento e testes em nuvem via GitHub Actions. Nenhum segredo no cliente ou repositório.
+## Como subir um plano de treino
 
-## Escopo inicial
+Os planos entram direto no banco do Neon, montados com o ChatGPT ou o Claude. O passo a passo, com o texto para colar na conversa, está em [`docs/COMO_SUBIR_UM_TREINO.md`](docs/COMO_SUBIR_UM_TREINO.md). O formato do plano está em [`docs/TRAINING_FORMAT.md`](docs/TRAINING_FORMAT.md).
 
-1. Fundação nativa.
-2. Jornada.
-3. Execução do treino.
-4. Persistência e API.
-5. Autenticação.
-6. Personal contextual.
-7. Polimento e testes.
+## Como é feito
 
-As demonstrações de exercícios precisam de revisão técnica. Não armazenar dados pessoais de saúde neste repositório público.
+- **JavaScript puro, em módulos ES**, sem framework e sem etapa de build. Cada pasta tem uma responsabilidade:
+  - `js/dominio/`: regras sem tela (datas, plano, sequência, desenhos dos exercícios). Tem testes.
+  - `js/dados/`: login, chamadas ao banco, guardado no aparelho (IndexedDB) e fila do que falta subir.
+  - `js/nucleo/`: peças gerais (criação de elementos, estado, movimento, tema, ícones).
+  - `js/componentes/`: partes de tela reaproveitadas (avatar, folha que sobe, cronômetro, editor de pessoa).
+  - `js/telas/`: cada tela e cada aba.
+- **CSS** em `css/`: `temas.css` tem as cores dos dois temas; as telas só usam variáveis.
+- **Banco:** Neon Postgres. O esquema e as funções estão em `banco/`. As tabelas ficam fora do alcance da internet; o app só chama funções que conferem o token do aparelho.
+- **Login:** Google, pelo Neon Auth. Depois do login, o aparelho recebe um token próprio, guardado nele, e não depende de cookie de terceiros (o Safari do iPhone bloqueia esses cookies).
+- **Fontes:** Bricolage Grotesque e Figtree, incluídas em `fontes/` (licença SIL Open Font License).
 
-Status: especificação inicial; implementação e testes ainda não realizados.
+## Rodar no computador
+
+```sh
+python3 -m http.server 8080
+```
+
+Abra `http://localhost:8080`. O login com Google só funciona nos endereços liberados no Neon Auth.
+
+## Testes
+
+```sh
+node --test testes/*.test.js
+```
+
+Criou, apagou ou renomeou algum arquivo em `css/`, `js/`, `fontes/` ou `icones/`? Rode `node ferramentas/atualizar-sw.mjs` para o app continuar abrindo sem internet. Um teste avisa se esquecer.
+
+## Publicação
+
+O workflow `.github/workflows/pages.yml` roda os testes e publica o app no GitHub Pages a cada mudança no `main`. O GitHub Pages precisa estar ligado no repositório, com a origem "GitHub Actions" (Settings › Pages).
+
+## Privacidade
+
+Este repositório é público. Nenhum nome, e-mail, foto ou treino da família entra aqui: esses dados ficam só no banco.
