@@ -1,3 +1,5 @@
+[hidden] { display: none !important; }
+
 @font-face {
   font-family: 'Bricolage Grotesque';
   src: url('../fontes/bricolage-grotesque.woff2') format('woff2');

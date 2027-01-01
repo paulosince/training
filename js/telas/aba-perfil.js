@@ -1,5 +1,6 @@
 // Aba Perfil: dias de descanso, tema, pessoas da família e conta.
-import { h } from '../nucleo/dom.js';
+import { h, svgDe } from '../nucleo/dom.js';
+import { ICONES } from '../nucleo/icones.js';
 import { trocarTela } from '../nucleo/movimento.js';
 import { aplicarTema, temaEscolhido, OPCOES_TEMA } from '../nucleo/tema.js';
 import { avatar } from '../componentes/avatar.js';
@@ -13,6 +14,9 @@ const SIGLAS = ['D', 'S', 'T', 'Q', 'Q', 'S', 'S'];
 export function abaPerfil({ ir }) {
   let pessoaAtual = null;
   const foto = h('span', { class: 'perfil-foto' });
+  const personalizar = () => editarPessoa(pessoaAtual);
+  const botaoFoto = h('button', { class: 'perfil-foto-botao', type: 'button', 'aria-label': 'Trocar sua foto', onclick: personalizar },
+    foto, h('span', { class: 'selo-camera', 'aria-hidden': 'true' }, svgDe(ICONES.camera)));
   const nome = h('h1', {});
   const sub = h('p', { class: 'perfil-sub' });
 
@@ -59,8 +63,8 @@ export function abaPerfil({ ir }) {
   }
 
   const el = h('section', { class: 'aba aba-perfil', 'aria-label': 'Perfil' },
-    h('header', { class: 'perfil-topo' }, foto, h('div', {}, nome, sub),
-      h('button', { class: 'botao botao-texto', type: 'button', onclick: () => editarPessoa(pessoaAtual) }, 'Editar')),
+    h('header', { class: 'perfil-topo' }, botaoFoto, h('div', {}, nome, sub)),
+    h('button', { class: 'botao botao-linha botao-largo', type: 'button', onclick: personalizar }, 'Personalizar perfil'),
     h('section', { class: 'cartao' },
       h('h2', { class: 'cartao-titulo' }, 'Dias de descanso'),
       h('div', { class: 'segmentos dias-semana' }, dias),
