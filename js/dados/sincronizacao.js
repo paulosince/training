@@ -4,8 +4,8 @@
 // - "fila": o que foi feito sem internet e ainda não subiu.
 // O app sempre mostra retrato + fila, então nada espera a internet.
 import { rpc } from './api.js';
-import { ler, gravar } from './armazenamento.js';
-import { obterJwt, sessaoGuardada } from './autenticacao.js';
+import { ler, gravar, limparTudo } from './armazenamento.js';
+import { obterJwt, sessaoGuardada, sair } from './autenticacao.js';
 
 const VAZIO = { pessoas: [], exercicios: [], planos: [], treinos_feitos: [] };
 const ouvintes = new Set();
@@ -119,6 +119,27 @@ export function salvarPessoa(pessoa) {
     p_id: pessoa.id ?? crypto.randomUUID(), p_nome: pessoa.nome, p_cor: pessoa.cor,
     p_foto: pessoa.foto ?? null, p_dias_descanso: pessoa.dias_descanso, p_ordem: pessoa.ordem ?? 0,
   });
+}
+
+/**
+ * Apaga do aparelho tudo o que é da família: retrato, fila, progresso e
+ * sessão. Usado ao sair e antes de entrar com outra conta, para os dados de
+ * uma família nunca aparecerem nem subirem na conta de outra.
+ */
+export async function esquecerDados() {
+  retrato = VAZIO;
+  fila = [];
+  situacao = { online: navigator.onLine, sincronizado: false, erro: null };
+  await limparTudo();
+  localStorage.removeItem('training.pessoa');
+  avisar();
+}
+
+/** Sai da conta. Antes, tenta subir o que ainda está na fila. */
+export async function sairDaConta({ subirAntes = true } = {}) {
+  if (subirAntes && fila.length) await sincronizar().catch(() => {});
+  await sair();
+  await esquecerDados();
 }
 
 export const criarConvite = () => chamar('criar_convite', {});

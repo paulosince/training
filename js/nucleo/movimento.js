@@ -18,6 +18,8 @@ export async function trocarTela(atualizar, direcao = 'frente') {
     return;
   }
   const transicao = document.startViewTransition(atualizar);
+  // Uma troca que começa antes da anterior acabar pula a animação da anterior: não é erro.
+  transicao.ready.catch(() => {});
   await transicao.finished.catch(() => {});
 }
 

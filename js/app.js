@@ -7,9 +7,9 @@ import { telaConvite } from './telas/convite.js';
 import { telaPerfis } from './telas/perfis.js';
 import { telaPrincipal } from './telas/principal.js';
 import {
-  carregarDoAparelho, dadosAtuais, ouvirDados, situacaoAtual, sincronizar,
+  carregarDoAparelho, dadosAtuais, ouvirDados, situacaoAtual, sincronizar, esquecerDados, sairDaConta,
 } from './dados/sincronizacao.js';
-import { concluirLogin, sessaoGuardada, voltandoDoLogin, sair } from './dados/autenticacao.js';
+import { concluirLogin, sessaoGuardada, voltandoDoLogin } from './dados/autenticacao.js';
 
 const raiz = document.getElementById('app');
 const aviso = h('div', { class: 'aviso', role: 'status', 'aria-live': 'polite' });
@@ -45,7 +45,7 @@ function mostrarAviso(situacao) {
 
 async function tratarErroDeSessao(erro) {
   if (erro?.sessaoInvalida) {
-    await sair();
+    await sairDaConta({ subirAntes: false });
     ir.entrar({ mensagem: 'Este aparelho saiu da conta. Entre de novo.' });
   } else if (erro?.semFamilia) {
     ir.convite();
@@ -63,6 +63,8 @@ export async function iniciar() {
   if (voltandoDoLogin()) {
     await mostrar(telaEntrar({ ocupado: true }), 'cima');
     try {
+      // Um login novo nunca herda dados de outra conta que usou o aparelho.
+      await esquecerDados();
       const sessao = await concluirLogin();
       if (!sessao.temFamilia) return ir.convite();
       await sincronizar();

@@ -1,7 +1,7 @@
 // Conta Google que ainda não faz parte de uma família: entra com um convite.
 import { h } from '../nucleo/dom.js';
-import { usarConvite, sincronizar } from '../dados/sincronizacao.js';
-import { marcarFamilia, sair } from '../dados/autenticacao.js';
+import { usarConvite, sincronizar, sairDaConta } from '../dados/sincronizacao.js';
+import { marcarFamilia } from '../dados/autenticacao.js';
 
 export function telaConvite({ ir }) {
   const codigo = h('input', { type: 'text', inputmode: 'text', autocomplete: 'off', autocapitalize: 'characters', maxlength: 12, placeholder: 'ABCD2345' });
@@ -35,6 +35,6 @@ export function telaConvite({ ir }) {
       h('h1', {}, 'Quase lá'),
       h('p', {}, 'Esta conta Google ainda não está numa família. Quem já usa o app gera um convite na aba Perfil; digite o código aqui.')),
     formulario,
-    h('button', { class: 'botao botao-texto', type: 'button', onclick: async () => { await sair(); ir.entrar(); } }, 'Usar outra conta Google'));
+    h('button', { class: 'botao botao-texto', type: 'button', onclick: async () => { await sairDaConta(); ir.entrar(); } }, 'Usar outra conta Google'));
   return { el, aoMostrar: () => codigo.focus({ preventScroll: true }) };
 }

@@ -8,7 +8,7 @@
 // - Se a sequência zera, dá para recuperá-la uma vez em até 7 dias fazendo
 //   dois treinos no mesmo dia, com pelo menos 4 horas entre eles.
 
-import { diaDaSemana, inicioDaSemana, menor, maior, somarDias } from './datas.js';
+import { diaDaSemana, inicioDaSemana, menor, somarDias } from './datas.js';
 import { filaDeTreinos } from './plano.js';
 
 export const CONGELAMENTOS_POR_SEMANA = 3;
@@ -85,30 +85,40 @@ export function calcularJornada({ planos, feitos, diasDescanso, hoje }) {
     }
   }
 
-  // Futuro: a fila do plano em uso, a partir de hoje.
-  const atual = versoes.at(-1) ?? null;
-  const fila = atual ? filas.get(atual.id) : [];
+  // Futuro: cada dia segue o plano que vale naquele dia. Um plano com início
+  // no futuro só entra a partir do início dele; até lá, continua o atual.
   const feitosHoje = feitosPorDia.get(hoje) ?? [];
-  let indice = atual ? feitosOrdenados.filter((f) => f.plano_id === atual.id).length : 0;
-  const proximo = atual && indice < fila.length ? { plano: atual, ...fila[indice] } : null;
+  const indices = new Map(versoes.map((v) => [v.id, feitosOrdenados.filter((f) => f.plano_id === v.id).length]));
+  const emUso = versaoNoDia(hoje);
+  const itemEmUso = emUso ? filas.get(emUso.id)[indices.get(emUso.id)] : null;
+  const proximo = itemEmUso ? { plano: emUso, ...itemEmUso } : null;
+  const proximoPlano = versoes.find((v) => v.inicio > hoje) ?? null;
+  const ultimaVersao = versoes.at(-1);
   let ultimoProjetado = hoje;
-  if (atual) {
-    let dia = maior(hoje, atual.inicio);
-    if (dia === hoje && feitosHoje.length) dia = somarDias(dia, 1);
-    while (indice < fila.length) {
-      if (descansa(dia)) {
-        dias.set(dia, { tipo: 'descanso', fase: fila[indice].fase });
-      } else {
-        const item = fila[indice];
-        dias.set(dia, {
-          tipo: 'treino', feito: false, quantidade: 0,
-          fase: item.fase, faseNome: item.faseNome, hoje: dia === hoje,
-        });
-        indice += 1;
-      }
-      ultimoProjetado = dia;
-      dia = somarDias(dia, 1);
+  let dia = feitosHoje.length ? somarDias(hoje, 1) : hoje;
+  while (ultimaVersao) {
+    const versao = versaoNoDia(dia);
+    const fila = versao ? filas.get(versao.id) : [];
+    const indice = versao ? indices.get(versao.id) : 0;
+    if (indice >= fila.length) {
+      // Sem plano valendo, ou o plano acabou: pula para o início do próximo, se houver.
+      const seguinte = versoes.find((v) => v.inicio > dia);
+      if (!seguinte) break;
+      dia = seguinte.inicio;
+      continue;
     }
+    const item = fila[indice];
+    if (descansa(dia)) {
+      dias.set(dia, { tipo: 'descanso', fase: item.fase });
+    } else {
+      dias.set(dia, {
+        tipo: 'treino', feito: false, quantidade: 0,
+        fase: item.fase, faseNome: item.faseNome, hoje: dia === hoje,
+      });
+      indices.set(versao.id, indice + 1);
+    }
+    ultimoProjetado = dia;
+    dia = somarDias(dia, 1);
   }
 
   return {
@@ -118,6 +128,8 @@ export function calcularJornada({ planos, feitos, diasDescanso, hoje }) {
       CONGELAMENTOS_POR_SEMANA - (congeladosNaSemana.get(inicioDaSemana(hoje)) ?? 0),
     recuperacao: pendente,
     proximo,
+    /** Plano que ainda vai começar, se houver. */
+    proximoPlano,
     feitosHoje,
     inicio: primeiroDia,
     fim: ultimoProjetado,

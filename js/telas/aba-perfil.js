@@ -5,8 +5,7 @@ import { aplicarTema, temaEscolhido, OPCOES_TEMA } from '../nucleo/tema.js';
 import { avatar } from '../componentes/avatar.js';
 import { editarPessoa } from '../componentes/editar-pessoa.js';
 import { abrirFolha } from '../componentes/folha.js';
-import { salvarPessoa, criarConvite } from '../dados/sincronizacao.js';
-import { sair } from '../dados/autenticacao.js';
+import { salvarPessoa, criarConvite, sairDaConta } from '../dados/sincronizacao.js';
 import { nomeDoDia } from '../dominio/datas.js';
 
 const SIGLAS = ['D', 'S', 'T', 'Q', 'Q', 'S', 'S'];
@@ -52,6 +51,13 @@ export function abaPerfil({ ir }) {
     }
   }
 
+  let pendentes = 0;
+  async function sairComCuidado() {
+    if (pendentes && !confirm(`${pendentes} ${pendentes === 1 ? 'registro ainda não subiu' : 'registros ainda não subiram'} por falta de internet e vão se perder se você sair agora. Sair mesmo assim?`)) return;
+    await sairDaConta();
+    ir.entrar();
+  }
+
   const el = h('section', { class: 'aba aba-perfil', 'aria-label': 'Perfil' },
     h('header', { class: 'perfil-topo' }, foto, h('div', {}, nome, sub),
       h('button', { class: 'botao botao-texto', type: 'button', onclick: () => editarPessoa(pessoaAtual) }, 'Editar')),
@@ -68,13 +74,14 @@ export function abaPerfil({ ir }) {
       h('button', { class: 'botao botao-linha botao-largo', type: 'button', onclick: convidar }, 'Convidar outra conta Google')),
     h('div', { class: 'perfil-acoes' },
       h('button', { class: 'botao botao-largo', type: 'button', onclick: () => ir.perfis() }, 'Trocar de perfil'),
-      h('button', { class: 'botao botao-texto', type: 'button', onclick: async () => { await sair(); ir.entrar(); } }, 'Sair da conta Google'),
+      h('button', { class: 'botao botao-texto', type: 'button', onclick: sairComCuidado }, 'Sair da conta Google'),
       estadoSync));
 
   return {
     el,
     atualizar({ pessoa, dados, situacao, jornada }) {
       pessoaAtual = pessoa;
+      pendentes = situacao.pendentes;
       foto.replaceChildren(avatar(pessoa, 72));
       nome.textContent = pessoa.nome;
       sub.textContent = jornada.proximo

@@ -175,6 +175,10 @@ export function abaTreino({ ir, aoConcluir }) {
     el,
     atualizar(estado) {
       const { pessoa, jornada } = estado;
+      if (!jornada.proximo && jornada.proximoPlano) {
+        return vazio(pessoa, 'Plano novo a caminho',
+          `O plano "${jornada.proximoPlano.conteudo.nome}" começa ${descreverDia(jornada.proximoPlano.inicio).toLowerCase()}.`);
+      }
       if (!jornada.proximo) {
         const temPlano = estado.dados.planos.some((p) => p.pessoa_id === pessoa.id);
         return vazio(pessoa, temPlano ? 'Plano concluído' : 'Sem treino ainda',

@@ -130,7 +130,7 @@ begin
   if coalesce(c->>'nome', '') = '' then
     raise exception 'O plano precisa de "nome".';
   end if;
-  if jsonb_typeof(c->'fases') <> 'array' or jsonb_array_length(c->'fases') = 0 then
+  if coalesce(jsonb_typeof(c->'fases'), '') <> 'array' or jsonb_array_length(c->'fases') = 0 then
     raise exception 'O plano precisa de pelo menos uma fase em "fases".';
   end if;
   for fase in select value from jsonb_array_elements(c->'fases') loop
@@ -138,13 +138,13 @@ begin
     if coalesce(fase->>'nome', '') = '' then
       raise exception 'A fase % precisa de "nome".', nf;
     end if;
-    if jsonb_typeof(fase->'treinos') <> 'array' or jsonb_array_length(fase->'treinos') = 0 then
+    if coalesce(jsonb_typeof(fase->'treinos'), '') <> 'array' or jsonb_array_length(fase->'treinos') = 0 then
       raise exception 'A fase % precisa de pelo menos um treino.', nf;
     end if;
     nt := 0;
     for t in select value from jsonb_array_elements(fase->'treinos') loop
       nt := nt + 1;
-      if jsonb_typeof(t->'exercicios') <> 'array' or jsonb_array_length(t->'exercicios') = 0 then
+      if coalesce(jsonb_typeof(t->'exercicios'), '') <> 'array' or jsonb_array_length(t->'exercicios') = 0 then
         raise exception 'O treino % da fase % precisa de exercícios.', nt, nf;
       end if;
       ne := 0;

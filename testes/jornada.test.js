@@ -92,3 +92,26 @@ test('sem plano não há fila nem sequência', () => {
   assert.equal(j.proximo, null);
   assert.equal(j.sequencia, 0);
 });
+
+test('plano com início no futuro não substitui o atual antes da hora', () => {
+  const novo = {
+    id: 'p2', inicio: '2027-02-01', criado_em: '2027-01-05T10:00:00Z',
+    conteudo: { formato: 1, nome: 'Novo', fases: [{ nome: 'Nova fase', treinos: [treino, treino] }] },
+  };
+  const longo = { ...plano, conteudo: { ...plano.conteudo, fases: [{ nome: 'A', treinos: Array(60).fill(treino) }] } };
+  const j = calcularJornada({ planos: [longo, novo], diasDescanso: [0], feitos: [feito('2027-01-04')], hoje: '2027-01-06' });
+  assert.equal(j.proximo.plano.id, 'p1');
+  assert.equal(j.proximoPlano.id, 'p2');
+  assert.equal(j.dias.get('2027-01-30').faseNome, 'A');
+  assert.equal(j.dias.get('2027-02-01').faseNome, 'Nova fase');
+  assert.equal(j.dias.get('2027-02-02').faseNome, 'Nova fase');
+  assert.equal(j.dias.get('2027-02-03'), undefined);
+});
+
+test('plano que ainda não começou não vira o treino de hoje', () => {
+  const futuro = { ...plano, inicio: '2027-01-11' };
+  const j = calcularJornada({ planos: [futuro], diasDescanso: [0], feitos: [], hoje: '2027-01-06' });
+  assert.equal(j.proximo, null);
+  assert.equal(j.proximoPlano.id, 'p1');
+  assert.equal(j.dias.get('2027-01-11').tipo, 'treino');
+});
