@@ -22,6 +22,13 @@ export async function prepararImagens() {
 }
 
 const guardadas = new Set();
+let ultimosCodigos = [];
+
+// Um service worker novo apaga o que o antigo guardou: baixa de novo.
+navigator.serviceWorker?.addEventListener('controllerchange', () => {
+  guardadas.clear();
+  guardarImagens(ultimosCodigos);
+});
 
 /**
  * Baixa em segundo plano as imagens dos exercícios dos planos, para o
@@ -29,7 +36,9 @@ const guardadas = new Set();
  * planos usam, porque GIFs e vídeos podem ser pesados.
  */
 export function guardarImagens(codigos) {
-  if (!navigator.onLine) return;
+  ultimosCodigos = [...codigos];
+  // Sem service worker no controle, o download não ficaria guardado.
+  if (!navigator.onLine || !navigator.serviceWorker?.controller) return;
   for (const codigo of codigos) {
     for (const arquivo of lista[codigo] ?? []) {
       if (guardadas.has(arquivo)) continue;
