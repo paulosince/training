@@ -57,3 +57,26 @@ Referências de técnica, sem cópia de imagens: [Mayo Clinic](https://www.mayoc
 - pendurado_na_barra
 
 Referências técnicas: [ACE exercícios com halteres](https://www.acefitness.org/resources/everyone/exercise-library/equipment/dumbbells/), [ACE kettlebell](https://www.acefitness.org/resources/pros/expert-articles/5269/how-to-get-started-with-kettlebells/), [ACE biblioteca](https://www.acefitness.org/resources/everyone/exercise-library/). Diagramas educativos originais. Movimentos avançados, como swing e barra fixa, exigem orientação do instrutor, especialmente com limitações físicas; não são recomendação individual.
+
+
+## Terceira rodada · elásticos · 01/01/2027
+
+- agachamento_elastico
+- extensao_joelho_elastico
+- caminhada_lateral_elastico
+- abducao_elastico
+- ponte_elastico
+- supino_elastico
+- crucifixo_elastico
+- remada_elastico
+- abertura_elastico
+- elevacao_lateral_elastico
+- rosca_elastico
+- triceps_elastico
+- rotacao_externa_elastico
+- pallof_elastico
+- puxada_elastico
+- coice_elastico
+- desenvolvimento_elastico
+
+Referências técnicas consultadas (diagramas originais, sem copiar imagens): [Mayo Clinic agachamento](https://www.mayoclinic.org/healthy-lifestyle/fitness/multimedia/squat/vid-20084672), [rosca](https://www.mayoclinic.org/healthy-lifestyle/fitness/multimedia/biceps-curl/vid-20084666), [caminhada lateral](https://www.mayoclinic.org/healthy-lifestyle/fitness/multimedia/hip-abduction-walk/vid-20084671), [ACE treino com elástico](https://www.acefitness.org/continuing-education/certified/july-2025/8897/the-ace-workout-builder-for-resistance-band-workouts/), [ACE catálogo elásticos](https://www.acefitness.org/resources/everyone/exercise-library/equipment/resistance-bands-cables/), [ACE crucifixo](https://www.acefitness.org/resources/everyone/exercise-library/160/standing-chest-fly/), [ACE anti-rotação](https://www.acefitness.org/resources/everyone/exercise-library/332/standing-anti-rotation-press/), [ACE tríceps](https://www.acefitness.org/resources/everyone/exercise-library/3/triceps-pressdown/), [ACE ponte com faixa](https://www.acefitness.org/resources/pros/expert-articles/6471/recruit-the-glutes-6-exercises-to-improve-mobility-and-strength/), [ACE coice](https://www.acefitness.org/resources/pros/expert-articles/4977/6-moves-for-stronger-glutes/), [NHS extensão de joelho](https://www.opalreturntowork.nhs.uk/exercises/seated-knee-extension/). As linhas douradas representam a faixa; âncoras devem ser estáveis, técnica/amplitude/carga e variações confirmadas pelo instrutor. Não são prescrição nem avaliação biomecânica individual. Puxada para o rosto ainda sem guia próprio.
