@@ -15,7 +15,11 @@ let lista = {};
 export async function prepararImagens() {
   try {
     const resposta = await fetch(`${PASTA}lista.json`);
-    if (resposta.ok) lista = await resposta.json();
+    if (resposta.ok) {
+      lista = await resposta.json();
+      // Se a lista chegou depois dos dados, baixa agora as imagens dos planos.
+      if (ultimosCodigos.length) guardarImagens(ultimosCodigos);
+    }
   } catch {
     // sem lista: bonecos desenhados na hora
   }
