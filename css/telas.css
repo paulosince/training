@@ -152,6 +152,10 @@
 .dia-nada .bola { color: var(--texto-3); }
 
 /* ---------- Treino ---------- */
+/* O cabeçalho fica fora da rolagem vertical, como o do calendário.
+   O avatar e os segmentos permanecem visíveis; só os exercícios rolam. */
+.aba-treino { overflow: hidden; display: flex; flex-direction: column; padding-bottom: 0; }
+.aba-treino > .treino-topo { flex-shrink: 0; }
 .treino-topo {
   padding: calc(24px + var(--seguro-topo)) 20px 20px; border-radius: 0 0 28px 28px;
   background: color-mix(in srgb, var(--c, var(--superficie)) var(--suave), transparent);
@@ -165,7 +169,9 @@
 .segmentos-treino { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 6px; }
 .segmento { height: 6px; border-radius: 3px; background: color-mix(in srgb, var(--c) 30%, transparent); transition: background-color var(--tempo-longo) var(--curva); }
 .segmento.feito { background: var(--c); }
-.lista-exercicios { padding: 16px 16px 0; display: flex; flex-direction: column; gap: 12px; }
+.lista-exercicios { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior-y: contain; padding: 16px 16px calc(110px + var(--seguro-baixo)); display: flex; flex-direction: column; gap: 12px; }
+.lista-exercicios > * { flex-shrink: 0; }
+.aba-treino > .treino-vazio { min-height: 0; overflow-y: auto; margin-bottom: calc(110px + var(--seguro-baixo)); }
 .exercicio { padding: 0; overflow: hidden; }
 .exercicio.atual { box-shadow: 0 0 0 2px color-mix(in srgb, var(--c) 60%, transparent); }
 .exercicio-cabeca {
