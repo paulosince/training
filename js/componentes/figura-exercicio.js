@@ -80,7 +80,7 @@ function quadrosMassinha(guia) {
   const src = PASTA + guia.arquivo;
   return guia.etapas.map((etapa, i) => h('div', { class: 'pose-massinha', role: 'img', 'aria-label': etapa,
     style: { backgroundImage: `url("${src}")`, backgroundSize: `${100*guia.etapas.length}% 100%`,
-      backgroundPosition: `${100*i/(guia.etapas.length-1)}% center` } }));
+      backgroundPosition: `${100*i/(guia.etapas.length-1)}% center`, aspectRatio: String(guia.proporcao) } }));
 }
 
 function quadros(codigo) {

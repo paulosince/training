@@ -9,6 +9,8 @@ for(const [codigo,g] of Object.entries(MASSINHA)){
  assert.equal(b.subarray(0,8).toString('hex'),'89504e470d0a1a0a');
  const w=b.readUInt32BE(16),h=b.readUInt32BE(20);
  assert.ok(w>=g.etapas.length*300&&h>=400);
- assert.ok(Math.abs((w/h)/g.etapas.length-2/3)<.12);
+ assert.ok(g.proporcao>=.45&&g.proporcao<=1.1);
+ assert.ok(Math.abs((w/h)/g.etapas.length-g.proporcao)<.01);
+ assert.ok(g.etapas.every(e=>typeof e==='string'&&e.length>0));
 }
 });
