@@ -42,5 +42,21 @@ export const MASSINHA = Object.freeze({
       "Eleve os calcanhares"
     ],
     "proporcao": 1
+  },
+  "elevacao_lateral_halteres": {
+    "arquivo": "massinha/elevacao_lateral_halteres.png",
+    "etapas": [
+      "Braços ao lado",
+      "Eleve até os ombros"
+    ],
+    "proporcao": 1
+  },
+  "remada_curvada_halteres": {
+    "arquivo": "massinha/remada_curvada_halteres.png",
+    "etapas": [
+      "Braços estendidos",
+      "Puxe junto ao tronco"
+    ],
+    "proporcao": 1
   }
 });
