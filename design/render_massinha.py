@@ -14,32 +14,32 @@ out.mkdir(parents=True,exist_ok=True)
 scene=bpy.context.scene
 scene.render.engine='CYCLES'
 scene.cycles.device='CPU'
-scene.cycles.samples=16
+scene.cycles.samples=64
 scene.cycles.use_denoising=True
 scene.render.threads_mode='FIXED'
 scene.render.threads=4
-scene.render.resolution_x=384
-scene.render.resolution_y=384
+scene.render.resolution_x=448
+scene.render.resolution_y=448
 scene.render.resolution_percentage=100
 scene.render.image_settings.file_format='PNG'
 scene.render.fps=16
 scene.world.use_nodes=True
 scene.world.node_tree.nodes['Background'].inputs[0].default_value=(.65,.60,.53,1)
-scene.world.node_tree.nodes['Background'].inputs[1].default_value=.45
-try: scene.view_settings.view_transform='AgX'
-except: scene.view_settings.view_transform='Filmic'
+scene.world.node_tree.nodes['Background'].inputs[1].default_value=.24
+scene.view_settings.view_transform='Standard'
+scene.view_settings.exposure=-.30
 def mat(name,col,rough=.75,texture=True):
     m=bpy.data.materials.new(name);m.diffuse_color=(*col,1);m.use_nodes=True
     n=m.node_tree.nodes;bs=n.get('Principled BSDF')
     bs.inputs['Base Color'].default_value=(*col,1);bs.inputs['Roughness'].default_value=rough
     if texture:
-        noise=n.new('ShaderNodeTexNoise');noise.inputs['Scale'].default_value=115;noise.inputs['Detail'].default_value=2
-        bump=n.new('ShaderNodeBump');bump.inputs['Strength'].default_value=.10;bump.inputs['Distance'].default_value=.002
+        noise=n.new('ShaderNodeTexNoise');noise.inputs['Scale'].default_value=85;noise.inputs['Detail'].default_value=2
+        bump=n.new('ShaderNodeBump');bump.inputs['Strength'].default_value=.025;bump.inputs['Distance'].default_value=.00025
         m.node_tree.links.new(noise.outputs['Fac'],bump.inputs['Height']);m.node_tree.links.new(bump.outputs['Normal'],bs.inputs['Normal'])
     return m
-skin=mat('argila pêssego',(.72,.38,.22));shirt=mat('coral',(.82,.22,.105));short=mat('grafite',(.085,.082,.075));hair=mat('castanho chocolate',(.16,.075,.038));beard=mat('barba',(.22,.105,.06))
+skin=mat('argila pêssego',(.56,.235,.11));shirt=mat('coral',(.68,.093,.040));short=mat('grafite',(.033,.034,.040));hair=mat('castanho chocolate',(.052,.020,.008));beard=mat('barba',(.095,.035,.014))
 ivory=mat('marfim',(.93,.86,.72));sole=mat('sola',(.75,.73,.67));eye=mat('olhos creme',(.94,.9,.83),.42,False);dark=mat('íris',(.08,.045,.025),.35,False);mouthmat=mat('sorriso',(.36,.11,.06),.65,False)
-floor=mat('estúdio creme',(.84,.75,.63),.9,False)
+floor=mat('estúdio creme',(.77,.67,.52),.9,False)
 def sphere(name,material):
     bpy.ops.mesh.primitive_uv_sphere_add(segments=40,ring_count=24)
     o=bpy.context.object;o.name=name;o.data.materials.append(material)
@@ -56,29 +56,46 @@ def segment(o,a,b,rx,ry,overlap=.025):
     place(o,(a+b)/2,(rx,ry,v.length/2+overlap),v.to_track_quat('Z','Y'))
 def add_fixed(name,m,p,s):
     o=sphere(name,m);place(o,p,s);return o
+def loft(name,material,profiles):
+    # Malha contínua: a camiseta não é uma pilha de esferas.
+    verts=[];faces=[];n=48
+    for z,rx,ry,cx in profiles:
+        for i in range(n):
+            t=2*pi*i/n
+            verts.append((cx+rx*cos(t),ry*sin(t),z))
+    for j in range(len(profiles)-1):
+        for i in range(n):
+            a=j*n+i;b=j*n+(i+1)%n
+            faces.append((a,b,b+n,a+n))
+    faces.append(tuple(reversed(range(n))))
+    faces.append(tuple((len(profiles)-1)*n+i for i in range(n)))
+    mesh=bpy.data.meshes.new(name);mesh.from_pydata(verts,[],faces);mesh.update()
+    o=bpy.data.objects.new(name,mesh);bpy.context.collection.objects.link(o);o.data.materials.append(material)
+    for p in mesh.polygons:p.use_smooth=True
+    sub=o.modifiers.new('bordas de massinha','SUBSURF');sub.levels=2;sub.render_levels=2
+    return o
 V=Vector
 pelvis=sphere('quadril shorts',short)
-torso=sphere('camiseta cintura',shirt)
-chest=sphere('camiseta ombros',shirt)
+torso=loft('camiseta esculpida',shirt,[(.015,.081,.130,0),(.025,.116,.16,0),(.065,.134,.174,0),(.13,.122,.155,0),(.21,.124,.153,.007),(.29,.134,.168,.009),(.36,.139,.192,.007),(.415,.126,.201,0),(.455,.103,.169,-.003),(.49,.065,.080,-.004),(.505,.050,.067,-.003)])
 neck=sphere('pescoço',skin)
 head=sphere('cabeça',skin)
 jaw=sphere('mandíbula',skin)
 facial=[]
 def face(name,m,offset,scale):
     o=sphere(name,m);facial.append((o,V(offset),scale));return o
-face('nariz',skin,(.104,0,-.004),(.040,.037,.038))
-face('maxilar barba',beard,(.042,0,-.091),(.092,.092,.052))
-face('lábios',mouthmat,(.120,0,-.065),(.010,.041,.009))
+face('nariz',skin,(.108,0,-.013),(.029,.028,.037))
+face('maxilar barba',beard,(.022,0,-.099),(.099,.090,.046))
+face('lábios',mouthmat,(.117,0,-.065),(.006,.028,.006))
 for side in [-1,1]:
     face('orelha',skin,(-.015,side*.106,-.003),(.034,.027,.052))
-    face('olho',eye,(.091,side*.050,.030),(.029,.035,.027))
-    face('pupila',dark,(.113,side*.053,.031),(.010,.014,.016))
-    face('sobrancelha',hair,(.094,side*.053,.068),(.016,.037,.010))
-face('cabelo base',hair,(-.022,0,.122),(.115,.115,.055))
-for i in range(9):
-    ang=(i/9)*2*pi
-    face('mecha',hair,(-.025+.063*cos(ang),.075*sin(ang),.143+.012*cos(ang*2)),(.056,.049,.042))
-face('topete',hair,(.045,0,.161),(.071,.096,.045))
+    face('olho',eye,(.088,side*.047,.035),(.018,.026,.018))
+    face('pupila',dark,(.103,side*.047,.036),(.007,.011,.012))
+    face('sobrancelha',hair,(.091,side*.048,.065),(.010,.028,.008))
+face('cabelo base',hair,(-.034,0,.103),(.111,.110,.078))
+for i in range(8):
+    ang=(i/8)*2*pi
+    face('mecha',hair,(-.040+.068*cos(ang),.065*sin(ang),.137+.017*cos(ang*2)),(.055,.047,.045))
+face('topete',hair,(.035,-.012,.154),(.068,.082,.044))
 legs=[];arms=[]
 for side in [-1,1]:
     y=side*.185
@@ -95,11 +112,11 @@ bpy.context.object.data.materials.append(floor)
 def light(name,pos,power,size,color):
     bpy.ops.object.light_add(type='AREA',location=pos);o=bpy.context.object;o.name=name;o.data.energy=power;o.data.shape='DISK';o.data.size=size;o.data.color=color
     o.rotation_euler=(V((0,0,.9))-o.location).to_track_quat('-Z','Y').to_euler()
-light('principal',(3,-4,5),650,4,(1,.88,.76))
-light('preenchimento',(1,4,3),400,3.5,(.83,.9,1))
-light('contorno',(-4,-1,4),500,3,(1,.86,.72))
-bpy.ops.object.camera_add(location=(3.0,-6.2,2.35))
-cam=bpy.context.object;cam.data.type='ORTHO';cam.data.ortho_scale=2.12
+light('principal',(3,-4,4),480,2.5,(1,.90,.83))
+light('preenchimento',(1,4,3),180,3.5,(.87,.93,1))
+light('contorno',(-4,-1,4),260,2.5,(1,.9,.8))
+bpy.ops.object.camera_add(location=(4.1,-5.8,2.5))
+cam=bpy.context.object;cam.data.type='ORTHO';cam.data.ortho_scale=2.03
 cam.rotation_euler=(V((.04,0,.91))-cam.location).to_track_quat('-Z','Y').to_euler();scene.camera=cam
 def knee_ik(ank,hip,l1=.44,l2=.43):
     v=hip-ank;d=v.length
@@ -109,19 +126,18 @@ def knee_ik(ank,hip,l1=.44,l2=.43):
     forward=V((1,0,0));f=(forward-n*forward.dot(n)).normalized()
     return ank+n*along+f*sqrt(max(0,l2*l2-along*along))
 N=48
-for i in range(N):
+for i in ([0,24] if os.environ.get('TRAINING_QA_ONLY')=='1' else range(N)):
     # Partida e retorno suaves; ângulos e trajetórias em tempo próprio.
     q=(1-cos(2*pi*i/N))/2
     hip=V((-.19*q,0,.948-.334*q))
     angle=math.radians(7+22*q)
     u=V((sin(angle),0,cos(angle)));r=u.to_track_quat('Z','Y')
-    place(pelvis,hip+u*.025,(.137,.175,.119),r)
-    place(torso,hip+u*.203,(.131,.157,.219),r)
-    place(chest,hip+u*.386,(.142,.205,.155),r)
+    place(pelvis,hip+u*.010,(.137,.174,.125),r)
+    place(torso,hip,(1,1,1),r)
     place(neck,hip+u*.526,(.061,.067,.087),r)
     h=hip+u*.655+V((.013,0,.018))
     place(head,h,(.116,.108,.147))
-    place(jaw,h+V((.015,0,-.074)),(.102,.095,.081))
+    place(jaw,h+V((.012,0,-.065)),(.105,.095,.085))
     for o,p,s in facial:place(o,h+p,s)
     for side,a,b,k,shin in legs:
         ankle=V((0,side*.185,.12));hh=hip+V((0,side*.105,0))

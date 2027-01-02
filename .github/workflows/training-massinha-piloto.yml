@@ -1,9 +1,9 @@
-name: Training · piloto de massinha 3D
+name: Training · massinha 3D refino visual
 on:
   workflow_dispatch:
   push:
     branches: [design/massinha-3d-piloto]
-    paths: ['.github/workflows/training-massinha-piloto.yml']
+    paths: ['.github/workflows/training-massinha-piloto.yml','design/render_massinha.py']
 permissions:
   contents: read
 jobs:
@@ -29,17 +29,17 @@ jobs:
           import os,pathlib,base64,hashlib
           p=pathlib.Path(os.environ['TRAINING_RENDER_DIR'])
           a=Image.open(p/'agachamento-massinha.webp')
-          assert a.is_animated and a.n_frames==48 and a.size==(384,384)
-          sheet=Image.new('RGB',(768,384))
+          assert a.is_animated and a.n_frames==48 and a.size==(448,448)
+          sheet=Image.new('RGB',(896,448))
           sheet.paste(Image.open(p/'frame000.png').convert('RGB'),(0,0))
-          sheet.paste(Image.open(p/'frame024.png').convert('RGB'),(384,0))
+          sheet.paste(Image.open(p/'frame024.png').convert('RGB'),(448,0))
           sheet.save(p/'comparativo.jpg',quality=89)
           for label,name in [('WEBP','agachamento-massinha.webp'),('QA','comparativo.jpg')]:
               data=(p/name).read_bytes();b=base64.b64encode(data).decode()
               cs=[b[i:i+4096] for i in range(0,len(b),4096)]
               print(f'TRAINING_{label}_META {len(data)} {hashlib.sha256(data).hexdigest()} {len(cs)}')
               for i,c in enumerate(cs):print(f'TRAINING_{label}_{i:04d} {c}')
-          print('TRAINING_VALIDADO 48 quadros, 3 segundos, 384x384, loop')
+          print('TRAINING_VALIDADO 48 quadros, 3 segundos, 448x448, loop')
           PY
       - uses: actions/upload-artifact@v4
         with:
