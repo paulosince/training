@@ -92,3 +92,7 @@ Remada baixa com triângulo e puxada alta: duas posições estáticas do mesmo p
 ## Massinha 3D · 02/01/2027 · movimentos sem carga
 
 Rotação dos ombros sentada (círculos pequenos nos dois sentidos), elevação lateral de perna e inseto morto (alternar braço e perna oposta). Ilustrações gerais, não prescrição individual. Referências: [Leeds NHS](https://www.learningdisabilityservice-leeds.nhs.uk/wp-content/uploads/2020/08/Upper-Body-Exercise.pdf), [Royal Berkshire NHS — quadril](https://www.royalberkshire.nhs.uk/media/qfljlxzd/physio-core-exercise-programme-matplusgynae.pdf), [Royal Berkshire NHS — inseto morto](https://www.royalberkshire.nhs.uk/media/grynpqee/strength-and-conditioning-exercise-class_jul23.pdf).
+
+## Elíptico · 02/01/2027
+
+Um quadro de postura e equipamento genérico Massinha 3D, com pés apoiados e mãos nos puxadores; as setas apenas ilustram o movimento contínuo. Sem animação nem carga prescrita. Referências [Mayo Clinic](https://www.mayoclinic.org/healthy-lifestyle/fitness/multimedia/elliptical-machine/img-20007790) e [ACE](https://www.acefitness.org/continuingeducation/courses/support_items/OLC-TCO-10/Session2.pdf#page=115). Descartadas poses duplicadas ou mecanicamente confusas.

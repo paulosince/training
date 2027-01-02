@@ -1230,5 +1230,13 @@
     "grupo": "costas",
     "equipamento": "maquina",
     "dica": "Ajuste o apoio das coxas, mantenha pés firmes e coluna neutra. Puxe a barra à frente, até a parte superior do peito, com os cotovelos descendo. Retorne devagar. Não puxe a barra atrás da nuca."
+  },
+  {
+    "codigo": "eliptico",
+    "nome": "Elíptico",
+    "tipo": "tempo",
+    "grupo": "cardio",
+    "equipamento": "maquina",
+    "dica": "Comece devagar, com resistência baixa, pés bem apoiados e postura confortável. Mantenha um ritmo em que consiga conversar; pare se sentir dor, falta de ar incomum ou tontura."
   }
 ]

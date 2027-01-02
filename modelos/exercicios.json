@@ -1707,5 +1707,16 @@
     "imagens": [
       "massinha/puxada_alta_maquina.png"
     ]
+  },
+  {
+    "codigo": "eliptico",
+    "nome": "Elíptico",
+    "tipo": "tempo",
+    "grupo": "cardio",
+    "equipamento": "maquina",
+    "dica": "Comece devagar, com resistência baixa, pés bem apoiados e postura confortável. Mantenha um ritmo em que consiga conversar; pare se sentir dor, falta de ar incomum ou tontura.",
+    "imagens": [
+      "massinha/eliptico.png"
+    ]
   }
 ]

@@ -227,7 +227,8 @@
                           "aviao",
                           "caminhada_em_linha",
                           "remada_baixa_polias",
-                          "puxada_alta_maquina"
+                          "puxada_alta_maquina",
+                          "eliptico"
                         ],
                         "description": "Código do catálogo (modelos/exercicios.json)."
                       },
@@ -431,7 +432,8 @@
                                 "alongamento_pescoco",
                                 "equilibrio_um_pe",
                                 "aviao",
-                                "caminhada_em_linha"
+                                "caminhada_em_linha",
+                                "eliptico"
                               ]
                             }
                           }
