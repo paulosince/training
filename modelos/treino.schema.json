@@ -225,7 +225,9 @@
                           "alongamento_pescoco",
                           "equilibrio_um_pe",
                           "aviao",
-                          "caminhada_em_linha"
+                          "caminhada_em_linha",
+                          "remada_baixa_polias",
+                          "puxada_alta_maquina"
                         ],
                         "description": "Código do catálogo (modelos/exercicios.json)."
                       },
@@ -358,7 +360,9 @@
                                 "balanco_perna_frontal",
                                 "balanco_perna_lateral",
                                 "quadril_90_90",
-                                "passagem_ombros_bastao"
+                                "passagem_ombros_bastao",
+                                "remada_baixa_polias",
+                                "puxada_alta_maquina"
                               ]
                             }
                           }

@@ -84,3 +84,7 @@ Referências técnicas consultadas (diagramas originais, sem copiar imagens): [M
 ## Massinha 3D · 01/01/2027
 
 Elevação lateral e remada curvada com halteres: duas posições estáticas do mesmo personagem, conferidas visualmente. Referências técnicas: [ACE elevação lateral](https://www.acefitness.org/resources/everyone/exercise-library/26/lateral-raise/) e [ACE remada com halteres](https://www.acefitness.org/resources/everyone/blog/5241/4-upper-body-movements-for-beginners/). Imagens educativas originais, sem prescrição individual.
+
+## Massinha 3D · 02/01/2027 · máquinas de costas
+
+Remada baixa com triângulo e puxada alta: duas posições estáticas do mesmo personagem, conferidas visualmente, aparelho genérico. Referências de técnica [ACE Remada sentada](https://www.acefitness.org/resources/everyone/exercise-library/48/seated-row/) e [ACE Puxada alta sentada](https://www.acefitness.org/resources/everyone/exercise-library/158/seated-lat-pulldown/). A orientação de carga, ajuste e amplitude é individualizada por profissional.

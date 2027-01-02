@@ -58,5 +58,21 @@ export const MASSINHA = Object.freeze({
       "Puxe junto ao tronco"
     ],
     "proporcao": 1
+  },
+  "remada_baixa_polias": {
+    "arquivo": "massinha/remada_baixa_polias.png",
+    "etapas": [
+      "Braços estendidos",
+      "Puxe até o abdômen"
+    ],
+    "proporcao": 1
+  },
+  "puxada_alta_maquina": {
+    "arquivo": "massinha/puxada_alta_maquina.png",
+    "etapas": [
+      "Braços elevados",
+      "Puxe até o peito"
+    ],
+    "proporcao": 1
   }
 });

@@ -38,7 +38,7 @@ Endereços públicos, para quem lê pela internet:
 
 Valores de `grupo`: `pernas`, `gluteos`, `peito`, `costas`, `ombros`, `bracos`, `abdomen`, `cardio`, `mobilidade`, `alongamento`, `equilibrio`.
 
-Valores de `equipamento`: `nenhum`, `halteres`, `elastico`, `kettlebell`, `cadeira` (cadeira, banco ou degrau firme), `barra` (barra fixa), `corda` (de pular), `bastao` (cabo de vassoura).
+Valores de `equipamento`: `nenhum`, `halteres`, `elastico`, `kettlebell`, `cadeira` (cadeira, banco ou degrau firme), `barra` (barra fixa), `corda` (de pular), `bastao` (cabo de vassoura), `polia` (estação de cabos), `maquina` (aparelho de musculação).
 
 ## Como gravar
 

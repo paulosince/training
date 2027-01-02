@@ -155,6 +155,8 @@ insert into treino.exercicios (codigo, nome, tipo, grupo, equipamento, dica) val
   ('alongamento_pescoco', 'Alongamento do pescoço', 'tempo', 'alongamento', 'nenhum', 'Incline a orelha em direção ao ombro e segure sem forçar. Troque.'),
   ('equilibrio_um_pe', 'Equilíbrio em um pé', 'tempo', 'equilibrio', 'nenhum', 'Fique num pé só, perto de um apoio. Troque de pé.'),
   ('aviao', 'Avião', 'tempo', 'equilibrio', 'nenhum', 'Em um pé, incline o tronco e leve a outra perna para trás, braços abertos. Troque.'),
-  ('caminhada_em_linha', 'Caminhada em linha', 'tempo', 'equilibrio', 'nenhum', 'Ande em linha reta encostando o calcanhar na ponta do outro pé.')
+  ('caminhada_em_linha', 'Caminhada em linha', 'tempo', 'equilibrio', 'nenhum', 'Ande em linha reta encostando o calcanhar na ponta do outro pé.'),
+  ('remada_baixa_polias', 'Remada baixa na polia', 'repeticoes', 'costas', 'polia', 'Sente-se de frente para a polia baixa, com os pés firmes e coluna neutra. Puxe o pegador triangular em direção ao abdômen, cotovelos perto do tronco. Retorne devagar, sem balançar o corpo.'),
+  ('puxada_alta_maquina', 'Puxada alta na máquina', 'repeticoes', 'costas', 'maquina', 'Ajuste o apoio das coxas, mantenha pés firmes e coluna neutra. Puxe a barra à frente, até a parte superior do peito, com os cotovelos descendo. Retorne devagar. Não puxe a barra atrás da nuca.')
 on conflict (codigo) do update set nome = excluded.nome, tipo = excluded.tipo, grupo = excluded.grupo,
   equipamento = excluded.equipamento, dica = excluded.dica;

@@ -1685,5 +1685,27 @@
     "imagens": [
       "caminhada_em_linha-1.svg"
     ]
+  },
+  {
+    "codigo": "remada_baixa_polias",
+    "nome": "Remada baixa na polia",
+    "tipo": "repeticoes",
+    "grupo": "costas",
+    "equipamento": "polia",
+    "dica": "Sente-se de frente para a polia baixa, com os pés firmes e coluna neutra. Puxe o pegador triangular em direção ao abdômen, cotovelos perto do tronco. Retorne devagar, sem balançar o corpo.",
+    "imagens": [
+      "massinha/remada_baixa_polias.png"
+    ]
+  },
+  {
+    "codigo": "puxada_alta_maquina",
+    "nome": "Puxada alta na máquina",
+    "tipo": "repeticoes",
+    "grupo": "costas",
+    "equipamento": "maquina",
+    "dica": "Ajuste o apoio das coxas, mantenha pés firmes e coluna neutra. Puxe a barra à frente, até a parte superior do peito, com os cotovelos descendo. Retorne devagar. Não puxe a barra atrás da nuca.",
+    "imagens": [
+      "massinha/puxada_alta_maquina.png"
+    ]
   }
 ]
