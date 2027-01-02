@@ -88,3 +88,7 @@ Elevação lateral e remada curvada com halteres: duas posições estáticas do 
 ## Massinha 3D · 02/01/2027 · máquinas de costas
 
 Remada baixa com triângulo e puxada alta: duas posições estáticas do mesmo personagem, conferidas visualmente, aparelho genérico. Referências de técnica [ACE Remada sentada](https://www.acefitness.org/resources/everyone/exercise-library/48/seated-row/) e [ACE Puxada alta sentada](https://www.acefitness.org/resources/everyone/exercise-library/158/seated-lat-pulldown/). A orientação de carga, ajuste e amplitude é individualizada por profissional.
+
+## Massinha 3D · 02/01/2027 · movimentos sem carga
+
+Rotação dos ombros sentada (círculos pequenos nos dois sentidos), elevação lateral de perna e inseto morto (alternar braço e perna oposta). Ilustrações gerais, não prescrição individual. Referências: [Leeds NHS](https://www.learningdisabilityservice-leeds.nhs.uk/wp-content/uploads/2020/08/Upper-Body-Exercise.pdf), [Royal Berkshire NHS — quadril](https://www.royalberkshire.nhs.uk/media/qfljlxzd/physio-core-exercise-programme-matplusgynae.pdf), [Royal Berkshire NHS — inseto morto](https://www.royalberkshire.nhs.uk/media/grynpqee/strength-and-conditioning-exercise-class_jul23.pdf).

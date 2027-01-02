@@ -74,5 +74,29 @@ export const MASSINHA = Object.freeze({
       "Puxe até o peito"
     ],
     "proporcao": 1
+  },
+  "rotacao_ombros": {
+    "arquivo": "massinha/rotacao_ombros.png",
+    "etapas": [
+      "Círculos pequenos",
+      "Inverta o sentido"
+    ],
+    "proporcao": 1
+  },
+  "elevacao_lateral_perna": {
+    "arquivo": "massinha/elevacao_lateral_perna.png",
+    "etapas": [
+      "Deitada de lado",
+      "Eleve a perna de cima"
+    ],
+    "proporcao": 1
+  },
+  "inseto_morto": {
+    "arquivo": "massinha/inseto_morto.png",
+    "etapas": [
+      "Braços e pernas elevados",
+      "Estenda braço e perna oposta"
+    ],
+    "proporcao": 1
   }
 });
