@@ -1,0 +1,50 @@
+name: Training · piloto de massinha 3D
+on:
+  workflow_dispatch:
+  push:
+    branches: [design/massinha-3d-piloto]
+    paths: ['.github/workflows/training-massinha-piloto.yml']
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - name: Instalar renderizador livre
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends blender ffmpeg python3-pil
+      - name: Renderizar ciclo de agachamento
+        env:
+          TRAINING_RENDER_DIR: ${{ runner.temp }}/training-render
+        run: |
+          set -euo pipefail
+          blender -b --factory-startup -t 4 -P design/render_massinha.py > "$RUNNER_TEMP/training-render.log" 2>&1 || { tail -100 "$RUNNER_TEMP/training-render.log"; exit 1; }
+          tail -15 "$RUNNER_TEMP/training-render.log"
+          ffmpeg -y -loglevel error -framerate 16 -i "$TRAINING_RENDER_DIR/frame%03d.png" -c:v libwebp_anim -quality 80 -loop 0 "$TRAINING_RENDER_DIR/agachamento-massinha.webp"
+          python3 - <<'PY'
+          from PIL import Image
+          import os,pathlib,base64,hashlib
+          p=pathlib.Path(os.environ['TRAINING_RENDER_DIR'])
+          a=Image.open(p/'agachamento-massinha.webp')
+          assert a.is_animated and a.n_frames==48 and a.size==(384,384)
+          sheet=Image.new('RGB',(768,384))
+          sheet.paste(Image.open(p/'frame000.png').convert('RGB'),(0,0))
+          sheet.paste(Image.open(p/'frame024.png').convert('RGB'),(384,0))
+          sheet.save(p/'comparativo.jpg',quality=89)
+          for label,name in [('WEBP','agachamento-massinha.webp'),('QA','comparativo.jpg')]:
+              data=(p/name).read_bytes();b=base64.b64encode(data).decode()
+              cs=[b[i:i+4096] for i in range(0,len(b),4096)]
+              print(f'TRAINING_{label}_META {len(data)} {hashlib.sha256(data).hexdigest()} {len(cs)}')
+              for i,c in enumerate(cs):print(f'TRAINING_{label}_{i:04d} {c}')
+          print('TRAINING_VALIDADO 48 quadros, 3 segundos, 384x384, loop')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: training-massinha-piloto
+          path: |
+            ${{ runner.temp }}/training-render/agachamento-massinha.webp
+            ${{ runner.temp }}/training-render/comparativo.jpg
+          retention-days: 3
