@@ -6,6 +6,7 @@
 // fora da lista ganha um boneco desenhado na hora.
 import { h, svgDe } from '../nucleo/dom.js';
 import { desenharPose, POSES } from '../dominio/figuras.js';
+import { MASSINHA } from '../dominio/massinha.js';
 
 const PASTA = 'imagens/exercicios/';
 const VIDEO = /\.(mp4|webm)$/i;
@@ -44,7 +45,7 @@ export function guardarImagens(codigos) {
   // Sem service worker no controle, o download não ficaria guardado.
   if (!navigator.onLine || !navigator.serviceWorker?.controller) return;
   for (const codigo of codigos) {
-    for (const arquivo of lista[codigo] ?? []) {
+    for (const arquivo of MASSINHA[codigo] ? [MASSINHA[codigo].arquivo] : (lista[codigo] ?? [])) {
       if (guardadas.has(arquivo)) continue;
       guardadas.add(arquivo);
       fetch(PASTA + arquivo).catch(() => guardadas.delete(arquivo));
@@ -75,7 +76,15 @@ function midia(arquivo) {
   return VIDEO.test(arquivo) ? video(src) : h('img', { src, alt: '', decoding: 'async', class: 'midia' });
 }
 
+function quadrosMassinha(guia) {
+  const src = PASTA + guia.arquivo;
+  return guia.etapas.map((etapa, i) => h('div', { class: 'pose-massinha', role: 'img', 'aria-label': etapa,
+    style: { backgroundImage: `url("${src}")`, backgroundSize: `${100*guia.etapas.length}% 100%`,
+      backgroundPosition: `${100*i/(guia.etapas.length-1)}% center` } }));
+}
+
 function quadros(codigo) {
+  if (MASSINHA[codigo]) return quadrosMassinha(MASSINHA[codigo]);
   const arquivos = lista[codigo];
   return arquivos?.length
     ? arquivos.map(midia)
@@ -84,10 +93,11 @@ function quadros(codigo) {
 
 export function quadrosDoExercicio(codigo, nome) {
   const itens = quadros(codigo);
-  return h('div', { class: `quadros quadros-${itens.length}`, role: 'img', 'aria-label': `Como fazer: ${nome}` },
+  const guia = MASSINHA[codigo];
+  return h('div', { class: `quadros quadros-${itens.length}${guia ? ' quadros-massinha' : ''}`, role: 'img', 'aria-label': `Como fazer: ${nome}` },
     itens.map((item, i) => h('figure', { class: 'quadro' },
       item,
-      itens.length > 1 ? h('span', { class: 'quadro-numero', 'aria-hidden': 'true' }, String(i + 1)) : null)));
+      guia ? h('figcaption', { class: 'etapa-massinha' }, guia.etapas[i]) : (itens.length > 1 ? h('span', { class: 'quadro-numero', 'aria-hidden': 'true' }, String(i + 1)) : null))));
 }
 
 export function miniaturaDoExercicio(codigo) {
